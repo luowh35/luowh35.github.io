@@ -33,11 +33,11 @@
   ],
   "positions": {
     "qm": {
-      "lesson": "21.1–21.2",
-      "title": "球谐函数",
-      "subtitle": "Spherical Harmonics",
-      "note": "qm-21-1",
-      "date": "2026-12-12"
+      "lesson": "21.3",
+      "title": "径向方程与有效势",
+      "subtitle": "The radial equation and the effective potential",
+      "note": "qm-21-3",
+      "date": "2026-12-14"
     }
   },
   "updates": []
