@@ -57,6 +57,8 @@ function locationText(){
 function shortcut(icon,title,desc,path){
  return `<a class="shortcut" href="#${path}">${svg(icon,21)}<span><strong>${title}</strong><small ${path==='study'?'id="spot"':''}>${desc}</small></span>${svg('next',16)}</a>`
 }
+const bioPast = ['我之前主要做水和材料的分子模拟。', 'I previously studied water and materials using molecular simulations.'];
+const bioNow = ['最近，我对水界面上的电荷转移很感兴趣。', 'I’m now interested in charge transfer at aqueous interfaces.'];
 function landing(){
  const features=papers.slice(0,2).map(p=>`<a class="featured" href="#research/${p.id}">
  <span class="byline">${p.year}<i></i>${p.venue}</span>
@@ -65,8 +67,8 @@ function landing(){
  <section class="identity"><div class="bio">
  <div class="prompt"><span>$</span> whoami</div>
  <h1>Wenhao Luo<i class="cursor" aria-hidden="true"></i></h1>
- <p class="role">${tr('理论化学博士生','PhD student in theoretical chemistry')} <span>@</span> <a href="${links.ens}" target="_blank" rel="noopener">ENS Paris</a></p>
- <p class="bio-copy">${tr('我用分子模拟和机器学习研究水与材料的微观结构，也为分子动力学软件 GPUMD 写代码。','I study water and materials using molecular simulations and machine learning. I also contribute to GPUMD, an open-source molecular dynamics package.')}</p>
+ <p class="role">${tr('博士生','PhD student')} <span>@</span> <a href="${links.ens}" target="_blank" rel="noopener">ENS Paris</a></p>
+ <p class="bio-copy">${tr(...bioPast)}${tr('', ' ')}${tr(...bioNow)}</p>
  <div class="net"><a href="${links.github}" target="_blank" rel="noopener">${svg('github',18)} GitHub ${svg('out',14)}</a><a href="${links.ens}" target="_blank" rel="noopener">${svg('university',18)} ${tr('ENS 主页','ENS profile')} ${svg('out',14)}</a></div>
  </div><div class="sculpture"><canvas id="knot" width="460" height="330" tabindex="0" role="img" aria-label="${tr('三叶结。拖动或按方向键旋转，双击或按 Home 键复位。','Trefoil knot. Drag or use arrow keys to rotate. Double-click or press Home to reset.')}"></canvas></div></section>
  <div class="landing-lists">
@@ -110,9 +112,8 @@ function lab(id){
 }
 function about(){
  return `<div class="page portfolio about">${pageIntro('about')}
- <p>${tr('我是 Wenhao Luo，在巴黎高等师范学院（ENS Paris）攻读理论化学博士，之前在中山大学学习凝聚态物理。','I’m Wenhao Luo, a PhD student in theoretical chemistry at École normale supérieure in Paris. I previously studied condensed matter physics at Sun Yat-sen University.')}</p>
- <p>${tr('水分子怎样离开液面？同样的铝原子和氧原子，为什么会排成不同的晶体？我用分子动力学模拟追踪原子怎样运动，用机器学习势计算原子之间的相互作用。','How does a water molecule leave the liquid surface? Why can the same aluminum and oxygen atoms form different crystals? I use molecular dynamics to follow atomic motion and machine learning to model the forces between atoms.')}</p>
- <p>${tr('做模拟时，我也会写代码解决计算上的问题。这个网站收录了我参与的开源项目、论文和学习过程中整理的中文笔记。','I also write simulation software. This site collects my open-source contributions, research papers, and study notes. The notes are written in Chinese.')}</p>
+ <p>${tr(...bioPast)}</p>
+ <p>${tr(...bioNow)}</p>
  ${sectionTitle(tr('找到我','Find me'))}
  <div class="contact-list">${ext(links.ens,tr('ENS Paris · 个人主页与联系方式','ENS Paris · Profile and contact'))}${ext(links.group,tr('巴黎高师理论化学组','Theoretical chemistry group'))}${ext(links.github,'GitHub · @luowh35')}</div>
  </div>`
