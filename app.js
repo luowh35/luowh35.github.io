@@ -248,7 +248,7 @@ function render(reset=true){
    return
  }
  const n=here(),paper=key==='research'&&papers.find(x=>x.id===id);
- document.title=key==='home'?'Wenhao Luo · '+tr('理论化学与分子模拟','Theoretical chemistry & molecular simulation'):(n?.title||paper&&tr(...paper.name)||labels[key]&&titleOf(key)||'404')+' · Wenhao Luo';
+ document.title=key==='home'?'Wenhao Luo · '+tr('理论化学与分子模拟','Theoretical chemistry & molecular simulation'):(n?.title||paper?.title||labels[key]&&titleOf(key)||'404')+' · Wenhao Luo';
  root.lang=isNotes?'zh-CN':document.documentElement.lang;
  let page;
  if(key==='home')page=landing();
@@ -308,7 +308,7 @@ function search(){
  const records=[],add=(label,kind,href,info='')=>records.push({label,kind,href,info});
  for(const key of ['research','projects','lab','study','about','notes','saved'])add(titleOf(key),tr('栏目','Page'),'#'+key,labels[key].join(' ')+(key==='projects'?' GPUMD 开源':''));
  if(v.length){
-   papers.forEach(p=>add(tr(...p.name),titleOf('research'),'#research/'+p.id,[...p.name,p.title,p.by,p.year,p.venue,...p.desc].join(' ')));
+   papers.forEach(p=>add(p.title,titleOf('research'),'#research/'+p.id,[p.keywords,p.by,p.year,p.venue,p.issue,p.url].join(' ')));
    modulesMD.forEach(m=>add(m.code+' · '+tr(...m.name),'GPUMD','#projects/'+m.code.replaceAll(' ','-'),[...m.name,...m.desc].join(' ')));
    experiments.forEach(d=>add(tr(...d.name),titleOf('lab'),'#lab/'+d.id,[...d.name,...d.desc].join(' ')));
    notes.forEach(n=>add(n.title,getCourse(n.course).code+' · '+n.lesson,openNote(n),n.text));

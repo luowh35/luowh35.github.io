@@ -8,28 +8,24 @@ const links={
 };
 const papers=[
  {id:'water',year:2026,venue:'AIP Advances',issue:'16, 045202',
-  name:['水分子怎样离开液面？','How does a water molecule escape the surface?'],
+  keywords:'水蒸发 水分子 液面 NEP-MB-pol',
   title:'Water evaporation with machine learning interatomic potentials trained on MB-pol',
   by:'Wen-Hao Luo, Lei Zhang, Ke Chen, Kun Cao',
-  desc:['我们用 MB-pol 数据训练机器学习势，追踪水分子从液面进入气相的过程。','We trained a potential on MB-pol data to follow water molecules as they leave the liquid surface and enter the vapor.'],
   url:'https://doi.org/10.1063/5.0311226'},
  {id:'alumina',year:2025,venue:'Physical Review Materials',issue:'9, 023801',pick:true,
-  name:['氧化铝的晶体结构与能量景观','Mapping the energy landscape of alumina'],
+  keywords:'氧化铝 晶体结构 能量景观',
   title:'Exploring the energy landscape of aluminas through machine learning interatomic potential',
   by:'Lei Zhang, Wenhao Luo, Renxi Liu, Mohan Chen, Zhongbo Yan, Kun Cao',
-  desc:['同一种化学成分能形成多种晶体。我们用机器学习势搜索氧化铝的候选结构，比较它们在不同温度和压力下的稳定性。','We used a machine-learned potential to search for crystal structures of alumina and compare their stability across temperatures and pressures.'],
   url:'https://doi.org/10.1103/PhysRevMaterials.9.023801'},
  {id:'step',year:2026,venue:'arXiv',issue:'2607.17129',
-  name:['用自旋张量学习磁性势能面','Learning magnetic energy surfaces with spin tensors'],
+  keywords:'自旋张量 等变势 磁性 势能面',
   title:'STEP: Spin Tensor Equivariant Potential for Data-Efficient Learning of Magnetic Potential Energy Surfaces',
   by:'Yuanqing Gao, Wen-Hao Luo, Lei Zhang, Jielong Zhang, Yan He, Kun Cao',
-  desc:['原子位置不变时，自旋转向也会改变能量。STEP 把自旋和局部原子环境一起编码，研究怎样用更少的训练数据学习这种关系。','Rotating a spin can change the energy even when the atoms stay fixed. STEP encodes spins together with their local environments to learn this dependence from fewer examples.'],
   url:'https://arxiv.org/abs/2607.17129'},
  {id:'spin',year:2026,venue:'arXiv',issue:'2601.20946',
-  name:['自旋角动量去了哪里？','Where does spin angular momentum go?'],
+  keywords:'自旋 角动量转移 爱因斯坦 德哈斯效应',
   title:'Spin angular momentum transfer in the Einstein-de Haas effect',
   by:'Xin Nie, Wenhao Luo, Kun Cao, Dao-Xin Yao',
-  desc:['把晶格振动和晶体整体转动分开，就能分别追踪它们在爱因斯坦–德哈斯效应中获得的角动量与动能。','Separating lattice vibrations from the overall rotation of a crystal lets us track the angular momentum and kinetic energy each receives in the Einstein–de Haas effect.'],
   url:'https://arxiv.org/abs/2601.20946'}
 ];
 const modulesMD=[
@@ -62,7 +58,7 @@ const bioEn = ['I previously studied water and materials using molecular simulat
 function landing(){
  const features=papers.slice(0,2).map(p=>`<a class="featured" href="#research/${p.id}">
  <span class="byline">${p.year}<i></i>${p.venue}</span>
- <strong>${tr(...p.name)}</strong>${svg('arrow',17)}</a>`).join('');
+ <strong lang="en">${esc(p.title)}</strong>${svg('arrow',17)}</a>`).join('');
  return `<div class="landing">
  <section class="identity"><div class="bio">
  <div class="prompt"><span>$</span> whoami</div>
@@ -72,7 +68,7 @@ function landing(){
  <div class="net"><a href="${links.github}" target="_blank" rel="noopener">${svg('github',18)} GitHub ${svg('out',14)}</a><a href="${links.ens}" target="_blank" rel="noopener">${svg('university',18)} ${tr('ENS 主页','ENS profile')} ${svg('out',14)}</a></div>
  </div><div class="sculpture"><canvas id="knot" width="460" height="330" tabindex="0" role="img" aria-label="${tr('三叶结。拖动或按方向键旋转，双击或按 Home 键复位。','Trefoil knot. Drag or use arrow keys to rotate. Double-click or press Home to reset.')}"></canvas></div></section>
  <div class="landing-lists">
- <section>${sectionTitle(tr('精选研究','Selected research'),more('research',tr('全部研究','View all')))}${features}</section>
+ <section>${sectionTitle(tr('代表论文','Selected publications'),more('research',tr('全部论文','View all')))}${features}</section>
  <section>${sectionTitle(tr('项目与笔记','Projects & notes'))}
  ${shortcut('code','GPUMD',tr('开源分子动力学软件','Molecular dynamics on GPUs'),'projects')}
  ${shortcut('trace',titleOf('lab'),tr('5 个物理演示','5 interactive demonstrations'),'lab')}
@@ -82,10 +78,9 @@ function landing(){
 function publication(p){
  const authors=esc(p.by).replace(/Wen-?Hao Luo|Wenhao Luo/gi,s=>'<b>'+s+'</b>');
  return `<article class="paper">
- <div class="byline">${p.year} <i></i> ${p.venue} ${p.issue}${p.pick?' <span>Editors’ Suggestion</span>':''}</div>
- <h2><a href="${p.url}" target="_blank" rel="noopener">${esc(p.title)} ${svg('out',19)}</a></h2>
+ <h2 lang="en"><a href="${p.url}" target="_blank" rel="noopener">${esc(p.title)} ${svg('out',17)}</a></h2>
  <p class="authors">${authors}</p>
- <p class="explain">${tr(...p.desc)}</p>
+ <div class="byline">${p.venue} ${p.issue} (${p.year})${p.pick?' <span>Editors’ Suggestion</span>':''}</div>
  </article>`
 }
 function research(){
