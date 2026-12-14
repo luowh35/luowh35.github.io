@@ -24,7 +24,15 @@ document.querySelectorAll('[data-icon]').forEach(x=>x.outerHTML=svg(x.dataset.ic
 const esc=s=>String(s??'').replace(/[<>"'&]/g,c=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[c]));
 const read=k=>{try{return localStorage.getItem('wn-'+k)}catch{return null}};
 function persist(k,v){try{localStorage.setItem('wn-'+k,v);return true}catch{return false}}
-let english=read('lang')==='en';
+const requestedLang=new URLSearchParams(location.search).get('lang');
+let english=(['en','zh'].includes(requestedLang)?requestedLang:read('lang'))==='en';
+const language=()=>english?'en':'zh';
+const localTitle=item=>english&&item.titleEn?item.titleEn:item.title;
+function languageURL(){
+ const url=new URL(location.href);
+ url.searchParams.set('lang',language());
+ return url.href
+}
 const tr=(zh,en)=>english?en:zh;
 const saved=new Set((read('saved')||'').split(',').filter(Boolean));
 let notes=[],courses=[],progress,active,position,main,topics,course,part='all',mode='lecture',notice,texLoaded;
@@ -37,15 +45,16 @@ const cmp=(a,b)=>a.lesson.localeCompare(b.lesson,'en',{numeric:true});
 const sortDate=(a,b)=>b.date.localeCompare(a.date)||b.rank-a.rank;
 function notify(s){clearTimeout(notice);$('#toast').textContent=s;notice=setTimeout(()=>$('#toast').textContent='',2100)}
 function star(n){
- const on=saved.has(n.id),msg=(on?'取消收藏':'收藏')+'《'+n.title+'》';
+ const on=saved.has(n.id),msg=tr((on?'取消收藏':'收藏')+'《'+n.title+'》',(on?'Remove bookmark for ':'Bookmark ')+n.title);
  return `<button data-save="${n.id}" class="icon bookmark" aria-pressed="${on}" aria-label="${esc(msg)}" title="${esc(msg)}">${svg('save',18)}</button>`
 }
 const light=()=>document.documentElement.dataset.theme==='light';
+const demoSrc=file=>file+'?theme='+(light()?'light':'dark')+'&lang='+language();
 function theme(redraw=true){
  const t=$('#theme');t.innerHTML=svg(light()?'moon':'sun',20);t.title=light()?tr('切换到深色','Dark mode'):tr('切换到浅色','Light mode');t.setAttribute('aria-label',t.title);
  if(!redraw)return;
  artist?.draw();
- document.querySelectorAll('iframe[data-demo]').forEach(i=>i.src=i.dataset.demo+'?theme='+(light()?'light':'dark'));
+ document.querySelectorAll('iframe[data-demo]').forEach(i=>i.src=demoSrc(i.dataset.demo));
  drawWave();
 }
 $('#theme').onclick=()=>{document.documentElement.dataset.theme=light()?'dark':'light';persist('theme',document.documentElement.dataset.theme);theme()};
@@ -80,7 +89,7 @@ let af;window.addEventListener('resize',()=>{cancelAnimationFrame(af);af=request
 function sectionTitle(label,extra=''){return `<div class="section-title"><h2><b>#</b> ${label}</h2>${extra}</div>`}
 function row(n){
  const c=getCourse(n.course),p=level(n)>level(progress.positions[n.course]||{lesson:'0'});
- return `<div class="note-row"><a href="${openNote(n)}"><span class="doc">${svg('file',20)}</span><span class="note-desc"><strong>${esc(n.title)}</strong><small>${esc(c.code)} <span>/</span> Lecture ${esc(n.lesson)}</small></span><time>${n.date?esc(n.date.replaceAll('-','.')):p?'预习':n.sections?'整讲':'专题'}</time></a>${star(n)}</div>`
+ return `<div class="note-row"><a href="${openNote(n)}"><span class="doc">${svg('file',20)}</span><span class="note-desc"><strong>${esc(n.title)}</strong><small>${esc(c.code)} <span>/</span> Lecture ${esc(n.lesson)}</small></span><time>${n.date?esc(n.date.replaceAll('-','.')):p?tr('预习','Preview'):n.sections?tr('整讲','Lecture'):tr('专题','Topic')}</time></a>${star(n)}</div>`
 }
 function home(){
  const n=get(position.note)||main.find(x=>x.course===active.id&&level(x)===level(position)),L=level(position);
@@ -88,16 +97,16 @@ function home(){
  const before=Math.max(1,Math.min(L-1,active.total-4));
  const nearby=main.filter(x=>x.course===active.id&&level(x)>=before&&level(x)<before+5);
  return `<section class="hero"><div class="intro">
- <div class="eyebrow"><em>正在学习</em><span>/</span> ${esc(active.code)} · ${esc(active.title)}</div>
- <h1>${esc(position.title)}<i class="cursor" aria-hidden="true"></i></h1>
- <p>Lecture ${esc(position.lesson)}${position.subtitle?' <span>·</span> '+esc(position.subtitle):''}</p>
- <div class="actions"><a class="btn primary" href="${n?openNote(n):'#notes'}">继续学习 ${svg('arrow',17)}</a><a class="btn" href="#notes">${svg('list',16)} 课程目录</a></div>
+ <div class="eyebrow"><em>${tr('正在学习','Studying')}</em><span>/</span> ${esc(active.code)} · ${esc(localTitle(active))}</div>
+ <h1>${esc(english&&position.subtitle?position.subtitle:position.title)}<i class="cursor" aria-hidden="true"></i></h1>
+ <p>Lecture ${esc(position.lesson)}${!english&&position.subtitle?' <span>·</span> '+esc(position.subtitle):''}</p>
+ <div class="actions"><a class="btn primary" href="${n?openNote(n):'#notes'}">${tr('继续学习','Continue')} ${svg('arrow',17)}</a><a class="btn" href="#notes">${svg('list',16)} ${tr('课程目录','Course index')}</a></div>
  </div><canvas id="wave" width="540" height="275" aria-hidden="true"></canvas></section>
- <div class="columns"><section>${sectionTitle('最近笔记','<a class="more" href="#notes">全部笔记 '+svg('arrow',15)+'</a>')}
+ <div class="columns"><section>${sectionTitle(tr('最近笔记','Recent notes'),more('notes',tr('全部笔记','View all')))}
  ${recents.map(row).join('')}</section>
- <aside>${sectionTitle('学习进度')}
+ <aside>${sectionTitle(tr('学习进度','Progress'))}
  <div class="meter"><div><strong>${esc(active.code)}</strong><span>Lecture <b>${L}</b> / ${active.total}</span></div>
- <div class="steps" role="img" aria-label="当前学习位置第 ${L} 讲，共 ${active.total} 讲">${Array.from({length:active.total},(_,i)=>`<i class="${i+1===L?'now':i<L?'past':''}"></i>`).join('')}</div></div>
+ <div class="steps" role="img" aria-label="${tr(`当前学习位置第 ${L} 讲，共 ${active.total} 讲`,`Lecture ${L} of ${active.total}`)}">${Array.from({length:active.total},(_,i)=>`<i class="${i+1===L?'now':i<L?'past':''}"></i>`).join('')}</div></div>
  <div class="nearby">${nearby.map(v=>`<a href="${openNote(v)}" class="${level(v)===L?'current':''}"><small>L${number(v.lesson)}</small><span>${esc(v.title)}</span>${level(v)===L?'<i></i>':svg('next',15)}</a>`).join('')}</div>
  </aside></div>`
 }
@@ -109,26 +118,26 @@ function library(){
  if(part!=='all'&&Number(part)!==i)return [];
  const arr=lectures.filter(n=>level(n)>=p.from&&level(n)<=p.to);
  if(!arr.length)return [];
- return `<section class="group"><h2><b>Part ${i+1}</b> ${esc(p.title)}</h2>${arr.map(n=>`<div class="lecture"><a href="${openNote(n)}"><span>L${number(n.lesson)}</span><strong>${esc(n.title)}${here&&level(n)===level(here)?'<em>当前</em>':here&&level(n)>level(here)?'<small>预习</small>':''}</strong><small>${n.sections.length} 节</small></a>${star(n)}</div>`).join('')}</section>`
+ return `<section class="group"><h2><b>Part ${i+1}</b> ${esc(localTitle(p))}</h2>${arr.map(n=>`<div class="lecture"><a href="${openNote(n)}"><span>L${number(n.lesson)}</span><strong>${esc(n.title)}${here&&level(n)===level(here)?'<em>'+tr('当前','Current')+'</em>':here&&level(n)>level(here)?'<small>'+tr('预习','Preview')+'</small>':''}</strong><small>${n.sections.length} ${tr('节','sections')}</small></a>${star(n)}</div>`).join('')}</section>`
  }).join('');
  const tab=(v,s)=>`<button data-mode="${v}" aria-pressed="${mode===v}">${s}</button>`;
- return `<div class="page listpage"><div class="crumb"><a href="#study">学习笔记</a> / 笔记库</div>
- <div class="titleline"><h1>${esc(c.title)}</h1>${courses.length>1?'<select id="course" aria-label="选择课程">'+courses.map(x=>`<option value="${x.id}" ${course===x.id?'selected':''}>${esc(x.code||x.title)}</option>`).join('')+'</select>':''}</div>
+ return `<div class="page listpage"><div class="crumb"><a href="#study">${titleOf('study')}</a> / ${titleOf('notes')}</div>
+ <div class="titleline"><h1>${esc(localTitle(c))}</h1>${courses.length>1?'<select id="course" aria-label="'+tr('选择课程','Choose a course')+'">'+courses.map(x=>`<option value="${x.id}" ${course===x.id?'selected':''}>${esc(x.code||localTitle(x))}</option>`).join('')+'</select>':''}</div>
  <p class="meta">${[c.code,c.term,c.teacher].filter(Boolean).map(esc).join(' · ')}</p>
- <div class="filters">${tab('lecture','整讲笔记 '+lectures.length)}${tab('topics','专题笔记 '+extras.length)}
- ${mode==='lecture'&&parts.length>1?`<select aria-label="按课程部分筛选" id="part"><option value="all">全部章节</option>${parts.map((p,i)=>`<option value="${i}" ${String(i)===part?'selected':''}>Part ${i+1} · ${esc(p.title)}</option>`).join('')}</select>`:''}</div>
- ${mode==='lecture'?groups||'<p class="empty">暂时没有整讲笔记。</p>':extras.map(row).join('')||'<p class="empty">暂无专题笔记。</p>'}</div>`
+ <div class="filters">${tab('lecture',tr('整讲笔记 ','Lectures ')+lectures.length)}${tab('topics',tr('专题笔记 ','Topics ')+extras.length)}
+ ${mode==='lecture'&&parts.length>1?`<select aria-label="${tr('按课程部分筛选','Filter by course part')}" id="part"><option value="all">${tr('全部章节','All parts')}</option>${parts.map((p,i)=>`<option value="${i}" ${String(i)===part?'selected':''}>Part ${i+1} · ${esc(localTitle(p))}</option>`).join('')}</select>`:''}</div>
+ ${mode==='lecture'?groups||'<p class="empty">'+tr('暂时没有整讲笔记。','No lecture notes yet.')+'</p>':extras.map(row).join('')||'<p class="empty">'+tr('暂无专题笔记。','No topic notes yet.')+'</p>'}</div>`
 }
 function favorites(){
  const arr=notes.filter(n=>saved.has(n.id));
- return `<section class="page listpage"><div class="crumb"><a href="#study">学习笔记</a> / 收藏</div><h1>我的收藏</h1><p class="meta">共 ${arr.length} 篇 · 仅保存在当前浏览器</p>${arr.map(row).join('')||'<p class="empty">点击笔记旁的书签，即可在这里找到它。</p><a class="btn" href="#notes">浏览笔记库 '+svg('arrow')+'</a>'}</section>`
+ return `<section class="page listpage"><div class="crumb"><a href="#study">${titleOf('study')}</a> / ${titleOf('saved')}</div><h1>${tr('我的收藏','Bookmarks')}</h1><p class="meta">${tr('共 '+arr.length+' 篇',arr.length+(arr.length===1?' note':' notes'))} · ${tr('仅保存在当前浏览器','Saved in this browser only')}</p>${arr.map(row).join('')||'<p class="empty">'+tr('点击笔记旁的书签，即可在这里找到它。','Use the bookmark icon next to a note to save it here.')+'</p><a class="btn" href="#notes">'+tr('浏览笔记库','Browse notes')+' '+svg('arrow')+'</a>'}</section>`
 }
 const demos={
- 'lec-03':['compton','调整散射角，观察光子与电子的动量变化'],
- 'lec-10':['ring','圆环定态的相位与概率密度'],
- 'lec-11':['box','移动能量，寻找满足边界条件的波'],
- 'lec-12':['shooting','打靶法与无穷远处的边界条件'],
- 'lec-21':['angular','旋转球谐函数，比较相位与角概率密度']
+ 'lec-03':['compton','调整散射角，观察光子与电子的动量变化','Change the scattering angle and follow the recoil'],
+ 'lec-10':['ring','圆环定态的相位与概率密度','Phase and probability density on a ring'],
+ 'lec-11':['box','移动能量，寻找满足边界条件的波','Find the energies that fit between the walls'],
+ 'lec-12':['shooting','打靶法与无穷远处的边界条件','Vary the trial energy and watch the tail'],
+ 'lec-21':['angular','旋转球谐函数，比较相位与角概率密度','Rotate a spherical harmonic and compare phase with density']
 };
 demos['qm-21-1']=demos['qm-21-2']=demos['lec-21'];demos['qm-03']=demos['lec-03'];
 function inline(s){
@@ -155,42 +164,44 @@ function renderMath(){
  });
  texLoaded.then(()=>{document.querySelectorAll('[data-tex]').forEach(x=>{const value=x.textContent;delete x.dataset.tex;
  try{window.katex.render(value,x,{displayMode:x.tagName==='DIV',strict:'ignore',throwOnError:false,trust:false,maxExpand:500,maxSize:10})}catch{x.textContent=value}
- })}).catch(()=>notify('公式加载失败，暂时显示 LaTeX 源码'))
+ })}).catch(()=>notify(tr('公式加载失败，暂时显示 LaTeX 源码','Could not load equations. Showing LaTeX source.')))
 }
-function video(url,txt){return /^https:\/\/ocw\.mit\.edu\//.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener" title="在 MIT OCW 打开视频">${txt} ${svg('out',15)}</a>`:''}
+function video(url,txt){return /^https:\/\/ocw\.mit\.edu\//.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener" title="${tr('在 MIT OCW 打开视频','Watch on MIT OCW')}">${txt} ${svg('out',15)}</a>`:''}
 function reader(n){
  const c=getCourse(n.course),whole=!!n.sections;
  const series=(whole?main:topics).filter(x=>x.course===n.course),index=series.indexOf(n),demo=demos[n.id];
  const related=notes.filter(x=>x.course===n.course&&level(x)===level(n)&&x!==n);
  const prev=series[index-1],next=series[index+1],p=progress.positions[n.course];
  const headings=[...n.body.matchAll(/^##\s+(.+)$/gm)].map(x=>x[1]);
- const toc=`<div class="toc"><h3>本篇目录</h3>${headings.map((txt,i)=>`<button data-go="s${i}">${inline(txt)}</button>`).join('')}</div>`;
- const title=whole?c.code+'｜Lecture '+n.lesson+' 知识梳理':c.code+' / Lecture '+n.lesson;
- return `<div class="page reading"><div class="crumb"><a href="#study">学习笔记</a> / <a href="#notes" data-catalog="${whole?'lecture':'topics'}">笔记库</a> / ${esc(c.title)}</div>
- <div class="readgrid"><article><div class="articlelabel">${esc(title)}${p&&level(n)>level(p)?' · 预习':''}</div><h1>${esc(n.title)}</h1>
- <div class="articleactions"><span>${whole?n.sections.length+' 个小节':'专题笔记'}${n.date?' · '+esc(n.date):''}</span>
- ${star(n)}<button class="icon" id="share" aria-label="复制笔记链接" title="复制笔记链接">${svg('link')}</button><button class="icon" id="download" aria-label="下载 Markdown" title="下载 Markdown">${svg('download')}</button></div>
- <p class="lead">${inline(n.summary)}</p>
- <details class="mobiletoc"><summary>本篇目录</summary>${toc}</details>
- ${demo?`<details class="demo"><summary>${svg('next',16)} 互动演示 · ${demo[1]}</summary></details>`:''}
- <div class="prose">${prose(n.body)}</div>
- <section class="resources">${sectionTitle('原课视频')}${whole?n.sections.map(s=>video(s.url,`<span>${esc(s.no)}</span>${esc(s.name)}`)).join(''):video(n.source,'MIT OCW · '+esc(n.lesson)+' '+esc(n.title))}</section>
- ${related.length?`<section class="resources">${sectionTitle('同讲笔记')}${related.sort(cmp).map(x=>`<a href="${openNote(x)}"><span>${esc(x.lesson)}</span>${esc(x.title)} ${svg('arrow',15)}</a>`).join('')}</section>`:''}
+ const toc=`<div class="toc"><h3>${tr('本篇目录','On this page')}</h3>${headings.map((txt,i)=>`<button data-go="s${i}">${inline(txt)}</button>`).join('')}</div>`;
+ const title=whole?c.code+tr('｜Lecture '+n.lesson+' 知识梳理',' · Lecture '+n.lesson):c.code+' / Lecture '+n.lesson;
+ const shareLabel=tr('复制笔记链接','Copy note link'),downloadLabel=tr('下载 Markdown','Download Markdown');
+ return `<div class="page reading"><div class="crumb"><a href="#study">${titleOf('study')}</a> / <a href="#notes" data-catalog="${whole?'lecture':'topics'}">${titleOf('notes')}</a> / ${esc(localTitle(c))}</div>
+ <div class="readgrid"><article><div class="articlelabel">${esc(title)}${p&&level(n)>level(p)?tr(' · 预习',' · Preview'):''}</div><h1>${esc(n.title)}</h1>
+ <div class="articleactions"><span>${whole?n.sections.length+tr(' 个小节',' sections'):tr('专题笔记','Topic note')}${n.date?' · '+esc(n.date):''}</span>
+ ${star(n)}<button class="icon" id="share" aria-label="${shareLabel}" title="${shareLabel}">${svg('link')}</button><button class="icon" id="download" aria-label="${downloadLabel}" title="${downloadLabel}">${svg('download')}</button></div>
+ ${n.originalOnly?'<p class="meta">This note is available in Chinese.</p>':''}
+ <p class="lead" lang="${n.originalOnly?'zh-CN':root.lang}">${inline(n.summary)}</p>
+ <details class="mobiletoc"><summary>${tr('本篇目录','On this page')}</summary>${toc}</details>
+ ${demo?`<details class="demo"><summary>${svg('next',16)} ${tr('互动演示','Interactive')} · ${tr(demo[1],demo[2])}</summary></details>`:''}
+ <div class="prose" lang="${n.originalOnly?'zh-CN':root.lang}">${prose(n.body)}</div>
+ <section class="resources">${sectionTitle(tr('原课视频','MIT lecture videos'))}${whole?n.sections.map(s=>video(s.url,`<span>${esc(s.no)}</span>${esc(s.name)}`)).join(''):video(n.source,'MIT OCW · '+esc(n.lesson)+' '+esc(n.title))}</section>
+ ${related.length?`<section class="resources">${sectionTitle(tr('同讲笔记','Related notes'))}${related.sort(cmp).map(x=>`<a href="${openNote(x)}"><span>${esc(x.lesson)}</span>${esc(x.title)} ${svg('arrow',15)}</a>`).join('')}</section>`:''}
  <div class="neighbors">${prev?`<a href="${openNote(prev)}">← ${esc(prev.lesson)}<strong>${esc(prev.title)}</strong></a>`:'<span></span>'}${next?`<a href="${openNote(next)}">${esc(next.lesson)} →<strong>${esc(next.title)}</strong></a>`:''}</div></article>
- <aside>${toc}<a class="toc-video" href="#notes" data-catalog="lecture">${svg('list',15)} 课程目录</a></aside></div></div>`
+ <aside>${toc}<a class="toc-video" href="#notes" data-catalog="lecture">${svg('list',15)} ${tr('课程目录','Course index')}</a></aside></div></div>`
 }
 
 function initReader(n){
  renderMath();
  $('#download').onclick=()=>{
-  const text='# '+n.title+'\n\n'+n.summary+'\n\n'+n.body+'\n\n## 原课视频\n\n'+(n.sections||[{no:n.lesson,name:n.title,url:n.source}]).map(s=>'- ['+s.no+' '+s.name+']('+s.url+')').join('\n')+'\n';
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));a.download=n.id+'-'+n.title+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+  const text='# '+n.title+'\n\n'+n.summary+'\n\n'+n.body+'\n\n## '+tr('原课视频','MIT lecture videos')+'\n\n'+(n.sections||[{no:n.lesson,name:n.title,url:n.source}]).map(s=>'- ['+s.no+' '+s.name+']('+s.url+')').join('\n')+'\n';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));a.download=n.id+'-'+n.title.replace(/[\\/:*?"<>|]/g,'-')+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
  };
- $('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);notify('已复制笔记链接')}catch{prompt('复制笔记链接',location.href)}};
+ $('#share').onclick=async()=>{try{await navigator.clipboard.writeText(languageURL());notify(tr('已复制笔记链接','Note link copied'))}catch{prompt(tr('复制笔记链接','Copy note link'),languageURL())}};
  const d=$('.demo');
  if(d)d.ontoggle=()=>{
    if(!d.open){d.querySelector('iframe')?.remove();return}
-   const [key,title]=demos[n.id],i=document.createElement('iframe');i.title=title;i.dataset.demo=key+'.html';i.src=i.dataset.demo+'?theme='+(light()?'light':'dark');i.setAttribute('sandbox','allow-scripts');d.append(i)
+   const [key,zh,en]=demos[n.id],i=document.createElement('iframe');i.title=tr(zh,en);i.lang=document.documentElement.lang;i.dataset.demo=key+'.html';i.src=demoSrc(i.dataset.demo);i.setAttribute('sandbox','allow-scripts');d.append(i)
  };
 }
 window.addEventListener('message',e=>{
@@ -203,23 +214,48 @@ const progressReady=fetchJSON('progress.json',{cache:'no-cache'}).then(data=>{
  courses=data.courses;progress=data;course=data.active;active=getCourse(course);position=data.positions[course];
  const spot=$('#spot');if(spot)spot.textContent=locationText()
 }).catch(()=>{progress=null});
+// Keep links, publication dates, progress and bookmark IDs common to both languages.
+let editions;
+function selectEdition(){
+ if(!editions)return;
+ if(!editions[language()]){
+  main=topics=undefined;notes=[];loadingNotes=null;return
+ }
+ notes=editions[language()];
+ main=notes.filter(n=>n.sections).sort(cmp);
+ topics=notes.filter(n=>!n.sections).sort(cmp)
+}
+function indexNotes(base,translations){
+ const all=new Map(base.map(n=>[n.id,n]));
+ for(const n of progress.updates||[])all.set(n.id,n);
+ editions={zh:[],en:[]};
+ for(const n of all.values()){
+   const t=n.en||translations?.[n.id],c=getCourse(n.course);
+   const sections=n.sections?.map((s,i)=>({...s,name:t?.sections?.[i]||s.name}));
+   const translated=t?{...n,title:t.title,summary:t.summary,body:t.body,sections}:n;
+   const text=[c.code,c.title,c.titleEn,'lecture '+n.lesson,'l'+n.lesson,'第'+n.lesson+'讲',
+     ...[n,translated].flatMap(x=>[x.title,x.summary,x.body,...(x.sections||[]).map(s=>s.name)])].join(' ').toLowerCase();
+   const date=progress.published?.[n.id]||n.date;
+   editions.zh.push({...n,date,text});
+   editions.en.push({...translated,date,text,originalOnly:!t})
+ }
+ if(!translations)editions.en=null;
+ selectEdition()
+}
 function needNotes(){
- if(!loadingNotes)loadingNotes=Promise.all([fetchJSON('notes.json'),progressReady]).then(async ([base])=>{
+ if(!loadingNotes)loadingNotes=Promise.all([fetchJSON('notes.json'),fetchJSON('notes.en.json').catch(()=>null),progressReady]).then(async ([base,translations])=>{
   if(!progress){
    const data=await fetchJSON('progress.json',{cache:'reload'});
    courses=data.courses;progress=data;course=data.active;active=getCourse(course);position=data.positions[course]
   }
-  notes=[...new Map([...base,...progress.updates].map(n=>[n.id,n])).values()];
-  notes.forEach(n=>{
-   if(progress.published?.[n.id]) n.date=progress.published[n.id];
-   const c=getCourse(n.course);n.text=[c.code,c.title,n.title,n.summary,n.body,'lecture '+n.lesson,'l'+n.lesson,'第'+n.lesson+'讲',...(n.sections||[]).map(s=>s.name)].join(' ').toLowerCase()});
-  main=notes.filter(n=>n.sections).sort(cmp);topics=notes.filter(n=>!n.sections).sort(cmp);
+  if(!translations&&english)throw Error('English notes unavailable');
+  indexNotes(base,translations);
   loadError=false
  }).catch(err=>{loadError=true;loadingNotes=null;console.warn(err)});
  return loadingNotes
 }
 function noteMenu(p){
- return `<div class="study-menu"><div>${['study','notes','saved'].map((k,i)=>`<a href="#${k}" ${p===k?'aria-current="page"':''}>${i===0?tr('学习进度','Overview'):titleOf(k)}</a>`).join('')}</div>${english?'<small>Notes in Chinese</small>':''}</div>`
+ return `<div class="study-menu"><div>${['study','notes','saved'].map((k,i)=>`<a href="#${k}" ${p===k?'aria-current="page"':''}>${i===0?tr('学习进度','Overview'):titleOf(k)}</a>`).join('')}</div></div>`
 }
 function chromeText(){
  const lang=$('#lang'),s=$('#search');
@@ -249,7 +285,7 @@ function render(reset=true){
  }
  const n=here(),paper=key==='research'&&papers.find(x=>x.id===id);
  document.title=key==='home'?'Wenhao Luo · '+tr('理论化学与分子模拟','Theoretical chemistry & molecular simulation'):(n?.title||paper?.title||labels[key]&&titleOf(key)||'404')+' · Wenhao Luo';
- root.lang=isNotes?'zh-CN':document.documentElement.lang;
+ root.lang=document.documentElement.lang;
  let page;
  if(key==='home')page=landing();
  else if(key==='about')page=about();
@@ -277,7 +313,16 @@ function render(reset=true){
    item.classList.add('focus-paper');item.scrollIntoView({block:'center'})
  }
 }
-$('#lang').onclick=()=>{english=!english;persist('lang',english?'en':'zh');chromeText();render(false);theme(false)};
+$('#lang').onclick=()=>{
+ const openDemo=$('.demo[open]'),openToc=$('.mobiletoc[open]');
+ english=!english;
+ persist('lang',language());
+ history.replaceState(history.state,'',languageURL());
+ selectEdition();loadError=false;
+ chromeText();render(false);theme(false);
+ if(openDemo&&$('.demo'))$('.demo').open=true;
+ if(openToc&&$('.mobiletoc'))$('.mobiletoc').open=true
+};
 window.addEventListener('hashchange',()=>render());
 document.addEventListener('click',e=>{
  const link=e.target.closest('a'),b=e.target.closest('button');
@@ -293,7 +338,7 @@ document.addEventListener('click',e=>{
   const ok=persist('saved',[...saved].join(','));
   if(current()==='saved')render(false);
   else{b.outerHTML=star(get(id));root.querySelector('[data-save="'+id+'"]')?.focus({preventScroll:true})}
-  notify(ok?(saved.has(id)?'已收藏到当前浏览器':'已取消收藏'):'仅本次打开有效，浏览器禁用了本地存储')
+  notify(ok?(saved.has(id)?tr('已收藏到当前浏览器','Bookmark saved'):tr('已取消收藏','Bookmark removed')):tr('仅本次打开有效，浏览器禁用了本地存储','Storage disabled. Saved for this session only.'))
  }
  if(b.dataset.mode){mode=b.dataset.mode;part='all';render(false)}
  if(b.dataset.go){$('.mobiletoc').open=false;document.getElementById(b.dataset.go)?.scrollIntoView()}
@@ -316,7 +361,7 @@ function search(){
  const matches=records.filter(x=>{const s=(x.label+' '+x.kind+' '+x.info).toLowerCase();return v.every(w=>s.includes(w))});
  const score=x=>v.reduce((r,w)=>r+Number(x.label.toLowerCase().includes(w)),0);
  if(v.length)matches.sort((a,b)=>score(b)-score(a));
- $('#results').innerHTML='<small>'+(v.length?matches.length+tr(' 条结果',' results'):tr('前往','Jump to'))+'</small>'+matches.slice(0,100).map(x=>`<a href="${esc(x.href)}"><span>${esc(x.label)}</span><small>${esc(x.kind)}</small></a>`).join('')+(v.length&&!main?`<small>${loadError?tr('笔记暂时无法加载','Notes unavailable'):tr('正在检索笔记…','Searching notes…')}</small>`:'');
+ $('#results').innerHTML='<small>'+(v.length?matches.length+tr(' 条结果',matches.length===1?' result':' results'):tr('前往','Jump to'))+'</small>'+matches.slice(0,100).map(x=>`<a href="${esc(x.href)}"><span>${esc(x.label)}</span><small>${esc(x.kind)}</small></a>`).join('')+(v.length&&!main?`<small>${loadError?tr('笔记暂时无法加载','Notes unavailable'):tr('正在检索笔记…','Searching notes…')}</small>`:'');
  selected=0;selectMatch(0)
 }
 function selectMatch(delta){
@@ -338,5 +383,5 @@ document.addEventListener('keydown',e=>{
  if(e.key==='/'||(e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey))){e.preventDefault();showSearch()}
  else if(e.key==='Escape'&&here()){location.hash='notes'}
 });
-async function fetchJSON(url,options){const res=await fetch(url,options);if(!res.ok)throw Error('读取失败');return res.json()}
+async function fetchJSON(url,options){const res=await fetch(url,options);if(!res.ok)throw Error(tr('读取失败','Could not load data'));return res.json()}
 chromeText();theme(false);render();

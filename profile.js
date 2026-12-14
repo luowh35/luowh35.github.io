@@ -100,10 +100,10 @@ function projects(){
 }
 function lab(id){
  const x=experiments.find(d=>d.id===id)||experiments[0];
- return `<section class="page portfolio lab">${pageIntro('lab',tr('选择一个实验，在下方调整参数。','Select an experiment and adjust its controls. The interactive labels and lecture notes are in Chinese.'))}
+ return `<section class="page portfolio lab">${pageIntro('lab',tr('选择一个实验，在下方调整参数。','Select an experiment and adjust its controls.'))}
  <div class="lab-links">${experiments.map(d=>`<a href="#lab/${d.id}" ${d===x?'aria-current="page"':''}>${tr(...d.name)}</a>`).join('')}</div>
  <div class="labhead"><p>${tr(...x.desc)}</p><a class="more" href="#note/lec-${number(x.lesson)}">Lecture ${x.lesson} ${svg('arrow',16)}</a></div>
- <div class="demo"><iframe data-demo="${x.id}.html" sandbox="allow-scripts" src="${x.id}.html?theme=${light()?'light':'dark'}" title="${tr(...x.name)}" lang="zh-CN"></iframe></div></section>`
+ <div class="demo"><iframe data-demo="${x.id}.html" sandbox="allow-scripts" src="${demoSrc(x.id+'.html')}" title="${tr(...x.name)}" lang="${document.documentElement.lang}"></iframe></div></section>`
 }
 function about(){
  return `<div class="page portfolio about">${pageIntro('about')}

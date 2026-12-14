@@ -12,19 +12,23 @@
         {
           "from": 1,
           "to": 9,
-          "title": "基本概念"
+          "title": "基本概念",
+          "titleEn": "Basic concepts"
         },
         {
           "from": 10,
           "to": 18,
-          "title": "一维势中的量子力学"
+          "title": "一维势中的量子力学",
+          "titleEn": "One-dimensional potentials"
         },
         {
           "from": 19,
           "to": 24,
-          "title": "散射、角动量与中心势"
+          "title": "散射、角动量与中心势",
+          "titleEn": "Scattering, angular momentum and central potentials"
         }
-      ]
+      ],
+      "titleEn": "Quantum Physics I"
     }
   ],
   "positions": {

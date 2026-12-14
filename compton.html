@@ -6,6 +6,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>光子散射与电子反冲</title>
 <script>
+const useEnglish=new URLSearchParams(location.search).get("lang")==="en";
+const tr=(zh,en)=>useEnglish?en:zh;
+if(useEnglish){document.documentElement.lang="en";document.title="Photon scattering and electron recoil"}
 if (new URLSearchParams(location.search).get('theme') === 'light') document.documentElement.dataset.theme = 'light';
 if (parent !== window) document.documentElement.dataset.embedded = '';
 </script>
@@ -64,15 +67,15 @@ svg text{user-select:none}
 <body>
 <div id="compton-scattering-demo">
   
-  <h3>光子散射与电子反冲</h3>
-  <div class="text-small text-muted">初始静止的自由电子 · 入射波长 70.900 pm · 方向示意，箭长不表示动量</div>
+  <h3 data-en="Photon scattering and electron recoil">光子散射与电子反冲</h3>
+  <div class="text-small text-muted" data-en="Free electron initially at rest · Incident wavelength 70.900 pm · Arrows show direction only.">初始静止的自由电子 · 入射波长 70.900 pm · 方向示意，箭长不表示动量</div>
   <div class="cs-control">
-    <div class="cs-label"><label for="cs-angle" class="form-label">光子散射角 θ</label><output id="cs-angle-value" class="tabular-nums" for="cs-angle">90°</output></div>
-    <input id="cs-angle" class="form-range" type="range" min="0" max="180" step="1" value="90" aria-label="光子散射角，单位度">
+    <div class="cs-label"><label for="cs-angle" class="form-label" data-en="Scattering angle θ">光子散射角 θ</label><output id="cs-angle-value" class="tabular-nums" for="cs-angle">90°</output></div>
+    <input id="cs-angle" class="form-range" type="range" min="0" max="180" step="1" value="90" aria-label="光子散射角，单位度" data-label-en="Photon scattering angle in degrees">
   </div>
   <svg id="cs-svg" class="cs-diagram" role="img" aria-labelledby="cs-title cs-desc">
-    <title id="cs-title">光子与自由电子散射的方向和能量</title>
-    <desc id="cs-desc">改变光子散射角可以看到散射光子能量、电子反冲方向及波长变化。</desc>
+    <title id="cs-title" data-en="Directions and energies after photon–electron scattering">光子与自由电子散射的方向和能量</title>
+    <desc id="cs-desc" data-en="Adjust the angle to see the scattered photon energy, recoil direction and wavelength shift.">改变光子散射角可以看到散射光子能量、电子反冲方向及波长变化。</desc>
     <defs>
       <marker id="cs-photon-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="var(--viz-series-1)"></path></marker>
       <marker id="cs-electron-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="var(--viz-series-2)"></path></marker>
@@ -89,10 +92,15 @@ svg text{user-select:none}
     <text id="cs-theta-label" class="text-small"></text>
   </svg>
   <div class="cs-details tabular-nums" aria-live="polite" aria-atomic="true">
-    <span>散射波长 <span id="cs-wavelength">73.326</span> pm</span>
-    <span>波长增加 <span id="cs-shift">2.426</span> pm</span>
+    <span><span data-en="Scattered wavelength ">散射波长 </span><span id="cs-wavelength">73.326</span> pm</span>
+    <span><span data-en="Shift ">波长增加 </span><span id="cs-shift">2.426</span> pm</span>
   </div>
   <script>
+if(useEnglish){
+ document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset.en);
+ document.querySelectorAll("[data-label-en]").forEach(el=>el.setAttribute("aria-label",el.dataset.labelEn));
+}
+
     (() => {
       const root = document.getElementById('compton-scattering-demo');
       const get = id => root.querySelector('#' + id);
@@ -147,18 +155,18 @@ svg text{user-select:none}
         setPath('cs-angle-arc', degrees === 0 ? '' : `M ${ox + r} ${oy} A ${r} ${r} 0 0 0 ${ox + r * Math.cos(theta)} ${oy - r * Math.sin(theta)}`);
         get('cs-electron-dot').setAttribute('cx', ox);
         get('cs-electron-dot').setAttribute('cy', oy);
-        label('cs-incoming-label', Math.max(62, ox - length * .7), oy + 34, '入射光子', `${initialEnergy.toFixed(3)} keV`);
-        label('cs-outgoing-label', Math.max(57, Math.min(width - 57, px)), py - 36, '散射光子', `${finalEnergy.toFixed(3)} keV`);
+        label('cs-incoming-label', Math.max(62, ox - length * .7), oy + 34, tr('入射光子',"Incident"), `${initialEnergy.toFixed(3)} keV`);
+        label('cs-outgoing-label', Math.max(57, Math.min(width - 57, px)), py - 36, tr('散射光子',"Scattered"), `${finalEnergy.toFixed(3)} keV`);
         if (degrees === 0) {
-          label('cs-recoil-label', ox + 45, oy + 88, '电子保持静止', '动能 0.000 keV');
+          label('cs-recoil-label', ox + 45, oy + 88, tr('电子保持静止',"e⁻ at rest"), tr('动能 0.000 keV',"K = 0.000 keV"));
         } else {
-          label('cs-recoil-label', Math.max(68, Math.min(width - 68, ex + 12)), ey + 26, '反冲电子', `动能 ${kineticEnergy.toFixed(3)} keV`);
+          label('cs-recoil-label', Math.max(68, Math.min(width - 68, ex + 12)), ey + 26, tr('反冲电子',"Recoil e⁻"), tr(`动能 ${kineticEnergy.toFixed(3)} keV`,`K = ${kineticEnergy.toFixed(3)} keV`));
         }
         label('cs-theta-label', ox + 48 * Math.cos(theta / 2), oy - 48 * Math.sin(theta / 2) - 4, degrees > 0 ? 'θ' : '', '');
         get('cs-angle-value').value = `${degrees}°`;
         get('cs-wavelength').textContent = wavelength.toFixed(3);
         get('cs-shift').textContent = shift.toFixed(3);
-        get('cs-desc').textContent = `光子散射角${degrees}度。入射光子能量${initialEnergy.toFixed(3)} keV，散射光子能量${finalEnergy.toFixed(3)} keV，电子获得动能${kineticEnergy.toFixed(3)} keV。波长从70.900 pm增加至${wavelength.toFixed(3)} pm。`;
+        get('cs-desc').textContent = tr(`光子散射角${degrees}度。入射光子能量${initialEnergy.toFixed(3)} keV，散射光子能量${finalEnergy.toFixed(3)} keV，电子获得动能${kineticEnergy.toFixed(3)} keV。波长从70.900 pm增加至${wavelength.toFixed(3)} pm。`,`Scattering angle ${degrees}°. The photon energy changes from ${initialEnergy.toFixed(3)} keV to ${finalEnergy.toFixed(3)} keV. The electron gains ${kineticEnergy.toFixed(3)} keV of kinetic energy. The wavelength changes from 70.900 pm to ${wavelength.toFixed(3)} pm.`);
       }
       slider.addEventListener('input', draw);
       let lastWidth = root.getBoundingClientRect().width;

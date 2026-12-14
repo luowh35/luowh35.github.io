@@ -6,6 +6,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>球面上的波函数与角概率密度</title>
 <script>
+const useEnglish=new URLSearchParams(location.search).get("lang")==="en";
+const tr=(zh,en)=>useEnglish?en:zh;
+if(useEnglish){document.documentElement.lang="en";document.title="Wavefunctions on the sphere and angular probability density"}
 if (new URLSearchParams(location.search).get('theme') === 'light') document.documentElement.dataset.theme = 'light';
 if (parent !== window) document.documentElement.dataset.embedded = '';
 </script>
@@ -75,46 +78,51 @@ svg text{user-select:none}
 </head>
 <body>
 <div id="angular-modes">
-  <div class="viz-controls" role="group" aria-label="选择角向波函数">
+  <div class="viz-controls" role="group" aria-label="选择角向波函数" data-label-en="Choose an angular wavefunction">
     <button class="btn" type="button" aria-pressed="false" data-k="s">s</button>
-    <button class="btn" type="button" aria-pressed="true" data-k="z" aria-label="p z，球谐函数 Y 一零">p<sub>z</sub></button>
+    <button class="btn" type="button" aria-pressed="true" data-k="z" aria-label="p z，球谐函数 Y 一零" data-label-en="p z, spherical harmonic with l = 1 and m = 0">p<sub>z</sub></button>
     <button class="btn" type="button" aria-pressed="false" data-k="x" aria-label="p x">p<sub>x</sub></button>
-    <button class="btn" type="button" aria-pressed="false" data-k="p" aria-label="球谐函数 l 为一 m 为正一">Y₁⁺¹</button>
-    <button class="btn" type="button" aria-pressed="false" data-k="m" aria-label="球谐函数 l 为一 m 为负一">Y₁⁻¹</button>
-    <button class="btn" type="button" aria-pressed="false" data-k="d" aria-label="d z 平方">d<sub>z²</sub></button>
+    <button class="btn" type="button" aria-pressed="false" data-k="p" aria-label="球谐函数 l 为一 m 为正一" data-label-en="Spherical harmonic with l = 1 and m = +1">Y₁⁺¹</button>
+    <button class="btn" type="button" aria-pressed="false" data-k="m" aria-label="球谐函数 l 为一 m 为负一" data-label-en="Spherical harmonic with l = 1 and m = −1">Y₁⁻¹</button>
+    <button class="btn" type="button" aria-pressed="false" data-k="d" aria-label="d z 平方" data-label-en="d z squared">d<sub>z²</sub></button>
   </div>
   <div class="am-head">
-    <div>球面上的波函数</div>
-    <div>角概率密度</div>
+    <div data-en="Wavefunction">球面上的波函数</div>
+    <div data-en="Angular density">角概率密度</div>
   </div>
-  <canvas role="img" aria-label="两幅联动的三维角分布图，可拖动旋转"></canvas>
+  <canvas role="img" aria-label="两幅联动的三维角分布图，可拖动旋转" data-label-en="Two linked 3D angular plots. Drag to rotate."></canvas>
   <div class="am-key text-small">
     <div class="am-legend">
       <div class="am-scale"></div>
-      <div class="am-captions"><span>负</span><span>0</span><span>正</span></div>
+      <div class="am-captions"><span data-en="−">负</span><span>0</span><span data-en="+">正</span></div>
     </div>
-    <div class="am-rkey"><span class="am-dot"></span>长度 ∝ |Y|²</div>
+    <div class="am-rkey"><span class="am-dot"></span><span data-en="Radius ∝ |Y|²">长度 ∝ |Y|²</span></div>
   </div>
-  <div class="am-help">拖动图形可同步旋转两幅图。</div>
+  <div class="am-help" data-en="Drag either plot to rotate both.">拖动图形可同步旋转两幅图。</div>
   <div class="viz-row am-base">
     <div class="am-result" aria-live="polite"></div>
-    <div class="viz-row"><button type="button" class="btn btn-ghost" data-pose="side">斜视</button><button type="button" class="btn btn-ghost" data-pose="top">俯视</button></div>
+    <div class="viz-row"><button type="button" class="btn btn-ghost" data-pose="side" data-en="Side view">斜视</button><button type="button" class="btn btn-ghost" data-pose="top" data-en="Top view">俯视</button></div>
   </div>
   <span class="am-chip" aria-hidden="true"></span>
 </div>
 
 <script>
+if(useEnglish){
+ document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset.en);
+ document.querySelectorAll("[data-label-en]").forEach(el=>el.setAttribute("aria-label",el.dataset.labelEn));
+}
+
 (()=>{
 const box=document.getElementById("angular-modes"),find=s=>box.querySelector(s),cv=find("canvas"),ctx=cv.getContext("2d"),legend=find(".am-legend"),chip=find(".am-chip");
 const {sin,cos,PI,abs,sqrt,round,min,max,ceil,floor,atan2}=Math;
 let mode="z",yaw=0.52,tilt=0.33,frame=0,grab=null;
 const labels={
- s:["0","0","各个方向的波函数都相同，角概率密度是球形。"],
- z:["2ℏ²","0","赤道为节点，南北两侧异号。角概率密度沿 z 轴成两瓣。"],
- x:["2ℏ²","±ℏ 各 50%","yz 平面为节点，角概率密度沿 x 轴成两瓣。"],
- p:["2ℏ²","+ℏ","绕 z 轴沿方位角正向一圈相位增加二π，角概率密度在赤道最大。"],
- m:["2ℏ²","−ℏ","绕 z 轴沿方位角正向一圈相位减少二π，角概率密度与正一态相同。"],
- d:["6ℏ²","0","有两条纬线节点，角概率密度形成沿 z 轴的两瓣和赤道上的环。"]
+ s:["0","0",tr("各个方向的波函数都相同，角概率密度是球形。","The wavefunction is constant in all directions. The angular density is spherical.")],
+ z:["2ℏ²","0",tr("赤道为节点，南北两侧异号。角概率密度沿 z 轴成两瓣。","The equator is a node. The two hemispheres have opposite signs and the density has two lobes along z.")],
+ x:["2ℏ²",tr("±ℏ 各 50%","±ℏ (50% each)"),tr("yz 平面为节点，角概率密度沿 x 轴成两瓣。","The yz plane is a node. The density has two lobes along x.")],
+ p:["2ℏ²","+ℏ",tr("绕 z 轴沿方位角正向一圈相位增加二π，角概率密度在赤道最大。","The phase increases by 2π in one positive turn about z. Density is highest at the equator.")],
+ m:["2ℏ²","−ℏ",tr("绕 z 轴沿方位角正向一圈相位减少二π，角概率密度与正一态相同。","The phase decreases by 2π in one positive turn about z. The density is identical to that for m = +1.")],
+ d:["6ℏ²","0",tr("有两条纬线节点，角概率密度形成沿 z 轴的两瓣和赤道上的环。","Two nodal circles separate the lobes along z from a ring at the equator.")]
 };
 const unit=document.createElement("canvas").getContext("2d");
 function rgb(v){
@@ -126,13 +134,13 @@ function setMode(k){
  box.querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-pressed",String(k===b.dataset.k)));
  const phase=k==="p"||k==="m";
  legend.classList.toggle("am-ph",phase);
- const keys=phase?["0","π/2","π","3π/2","2π"]:["负","0","正"];
+ const keys=phase?["0","π/2","π","3π/2","2π"]:[tr("负","−"),"0",tr("正","+")];
  find(".am-captions").replaceChildren(...keys.map(v=>{let s=document.createElement("span");s.textContent=v;return s}));
- legend.setAttribute("aria-label",phase?"相位，从零到二π":"带符号的角向振幅");
+ legend.setAttribute("aria-label",phase?tr("相位，从零到二π","Phase from zero to 2π"):tr("带符号的角向振幅","Signed angular amplitude"));
  const [sq,pr,desc]=labels[k];
  const sub = document.createElement('sub'); sub.textContent = 'z';
- find(".am-result").replaceChildren("测量结果  L² = " + sq + "  ·  L", sub, " = " + pr);
- cv.setAttribute("aria-label",desc+" 两图可同步拖动旋转。");
+ find(".am-result").replaceChildren(tr("测量结果  L² = ","Outcomes  L² = ") + sq + "  ·  L", sub, " = " + pr);
+ cv.setAttribute("aria-label",desc+tr(" 两图可同步拖动旋转。"," Drag either plot to rotate both."));
  drawSoon();
 }
 function drawSoon(){if(!frame)frame=requestAnimationFrame(draw)}

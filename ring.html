@@ -6,6 +6,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>圆环上的定态与叠加态</title>
 <script>
+const useEnglish=new URLSearchParams(location.search).get("lang")==="en";
+const tr=(zh,en)=>useEnglish?en:zh;
+if(useEnglish){document.documentElement.lang="en";document.title="Stationary states and superpositions on a ring"}
 if (new URLSearchParams(location.search).get('theme') === 'light') document.documentElement.dataset.theme = 'light';
 if (parent !== window) document.documentElement.dataset.embedded = '';
 </script>
@@ -66,38 +69,43 @@ svg text{user-select:none}
 <body>
 <div id="lecture10-stationary-ring">
   
-  <h3 class="l10-title">波函数变化，概率密度一定变化吗？</h3>
+  <h3 class="l10-title" data-en="Does a changing wavefunction imply a changing density?">波函数变化，概率密度一定变化吗？</h3>
   <div class="l10-controls">
     <div class="l10-field">
-      <div class="l10-label-row"><label class="form-label" for="l10-state">圆环上的量子态</label></div>
+      <div class="l10-label-row"><label class="form-label" for="l10-state" data-en="State on the ring">圆环上的量子态</label></div>
       <select id="l10-state" class="form-select">
-        <option value="stationary">单一定态：n = 1</option>
-        <option value="superposition">等权叠加：n = 0 与 n = 1</option>
+        <option value="stationary" data-en="Stationary, n = 1">单一定态：n = 1</option>
+        <option value="superposition" data-en="Equal superposition (0, 1)">等权叠加：n = 0 与 n = 1</option>
       </select>
     </div>
     <div class="l10-field">
       <div class="l10-label-row">
-        <label class="form-label" for="l10-time">时间 τ = E₁t/ℏ</label>
+        <label class="form-label" for="l10-time" data-en="Time τ = E₁t/ℏ">时间 τ = E₁t/ℏ</label>
         <output id="l10-time-value" class="tabular-nums" for="l10-time" aria-live="polite">0.00π</output>
       </div>
-      <input id="l10-time" class="form-range" type="range" min="0" max="200" step="1" value="0" aria-label="无量纲时间，从零到二倍圆周率" aria-valuetext="0.00π">
+      <input id="l10-time" class="form-range" type="range" min="0" max="200" step="1" value="0" aria-label="无量纲时间，从零到二倍圆周率" data-label-en="Dimensionless time from 0 to 2π" aria-valuetext="0.00π">
     </div>
   </div>
   <svg id="l10-real-chart" class="l10-chart" role="img" aria-labelledby="l10-real-title l10-real-desc">
-    <title id="l10-real-title">波函数实部随位置和时间的变化</title>
-    <desc id="l10-real-desc">圆环上单一定态的实部随时间变化，但这不是概率密度。</desc>
+    <title id="l10-real-title" data-en="Real part of the wavefunction in space and time">波函数实部随位置和时间的变化</title>
+    <desc id="l10-real-desc" data-en="The real part of this stationary state varies in time while its density stays fixed.">圆环上单一定态的实部随时间变化，但这不是概率密度。</desc>
     <rect id="l10-real-frame" class="l10-frame" data-chart-frame></rect>
     <g id="l10-real-axes"></g>
     <path id="l10-real-curve" class="l10-curve l10-real-curve"></path>
   </svg>
   <svg id="l10-density-chart" class="l10-chart" role="img" aria-labelledby="l10-density-title l10-density-desc">
-    <title id="l10-density-title">概率密度随位置和时间的变化</title>
-    <desc id="l10-density-desc">单一定态的无量纲概率密度在圆环上处处为一，并且不随时间变化。</desc>
+    <title id="l10-density-title" data-en="Probability density in space and time">概率密度随位置和时间的变化</title>
+    <desc id="l10-density-desc" data-en="The dimensionless density stays at one everywhere on the ring.">单一定态的无量纲概率密度在圆环上处处为一，并且不随时间变化。</desc>
     <rect id="l10-density-frame" class="l10-frame" data-chart-frame></rect>
     <g id="l10-density-axes"></g>
     <path id="l10-density-curve" class="l10-curve l10-density-curve"></path>
   </svg>
   <script>
+if(useEnglish){
+ document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset.en);
+ document.querySelectorAll("[data-label-en]").forEach(el=>el.setAttribute("aria-label",el.dataset.labelEn));
+}
+
     (() => {
       const root = document.getElementById('lecture10-stationary-ring');
       const element = id => root.querySelector('#' + id);
@@ -115,8 +123,8 @@ svg text{user-select:none}
       const realDomain = padDomain([-1, 1, 0, Math.SQRT2]);
       const densityDomain = padDomain([0, 1, 2]);
       const plots = [
-        { name: 'real', label: '实部 Re(√L Ψ)', domain: realDomain, ticks: [-1, 0, 1] },
-        { name: 'density', label: '概率密度 L|Ψ|²', domain: densityDomain, ticks: [0, 1, 2] }
+        { name: 'real', label: tr('实部 Re(√L Ψ)',"Real part Re(√L Ψ)"), domain: realDomain, ticks: [-1, 0, 1] },
+        { name: 'density', label: tr('概率密度 L|Ψ|²',"Probability density L|Ψ|²"), domain: densityDomain, ticks: [0, 1, 2] }
       ];
       function sample(mode, tau) {
         return support.map(u => {
@@ -179,17 +187,17 @@ svg text{user-select:none}
             add(axes, 'text', { x: x(tick), y: bottom + 18, 'text-anchor': index === 0 ? 'start' : index === xTicks.length - 1 ? 'end' : 'middle', class: 'tabular-nums' }, tick);
           });
           add(axes, 'text', { x: left, y: 16, class: 'axis-title', 'data-axis': 'y', 'text-anchor': 'start' }, plot.label);
-          add(axes, 'text', { x: (left + right) / 2, y: height - 5, class: 'axis-title', 'data-axis': 'x', 'text-anchor': 'middle' }, '位置 x/L');
+          add(axes, 'text', { x: (left + right) / 2, y: height - 5, class: 'axis-title', 'data-axis': 'x', 'text-anchor': 'middle' }, tr('位置 x/L',"Position x/L"));
           const d = values.map((point, index) => `${index ? 'L' : 'M'}${x(point.u).toFixed(2)},${y(point[plot.name]).toFixed(2)}`).join(' ');
           path.setAttribute('d', d);
           fitLabels(svg, width);
         });
         element('l10-real-desc').textContent = mode === 'stationary'
-          ? `单一定态，时间为${timeText}。波函数实部随时间变化；实部并不是概率密度。`
-          : `零能量态与第一激发能量态等权叠加，时间为${timeText}。波函数实部随时间变化。`;
+          ? tr(`单一定态，时间为${timeText}。波函数实部随时间变化；实部并不是概率密度。`,`Stationary state at ${timeText}. The real part varies with time while the probability density stays fixed.`)
+          : tr(`零能量态与第一激发能量态等权叠加，时间为${timeText}。波函数实部随时间变化。`,`Equal superposition of the zero-energy and first excited states at ${timeText}. The real part varies with time.`);
         element('l10-density-desc').textContent = mode === 'stationary'
-          ? '单一定态的无量纲概率密度处处等于一，对所有时间均保持不变。'
-          : `不同能量态叠加，时间为${timeText}。无量纲概率密度在零到二之间变化，峰值随时间沿圆环移动。`;
+          ? tr('单一定态的无量纲概率密度处处等于一，对所有时间均保持不变。',"In a single stationary traveling wave the dimensionless density equals one everywhere at all times.")
+          : tr(`不同能量态叠加，时间为${timeText}。无量纲概率密度在零到二之间变化，峰值随时间沿圆环移动。`,`Superposition at ${timeText}. The dimensionless density ranges from zero to two and its peak moves around the ring.`);
       }
       stateControl.addEventListener('change', draw);
       timeControl.addEventListener('input', draw);
