@@ -1,6 +1,10 @@
 'use strict';
 const $=s=>document.querySelector(s), root=$('#root'), finder=$('#finder');
 const paths={
+ code:'<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',
+ trace:'<path d="M2 12h4.5L9 4l5 16 3-10 1.5 2H22"/>',
+ book:'<path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/>',
+ university:'<path d="M2 8l10-5 10 5H2Zm3 3v6m4.7-6v6m4.6-6v6m4.7-6v6M3 20h18"/>',
   search:'<circle cx="10.6" cy="10.6" r="7.5"/><path d="m16.1 16.1 5 5"/>',
   sun:'<circle cx="12" cy="12" r="4.1"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
   moon:'<path d="M20.7 13a9 9 0 0 1-10-10 9.2 9.2 0 1 0 10 10Z"/>',
@@ -20,6 +24,8 @@ document.querySelectorAll('[data-icon]').forEach(x=>x.outerHTML=svg(x.dataset.ic
 const esc=s=>String(s??'').replace(/[<>"'&]/g,c=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[c]));
 const read=k=>{try{return localStorage.getItem('wn-'+k)}catch{return null}};
 function persist(k,v){try{localStorage.setItem('wn-'+k,v);return true}catch{return false}}
+let english=read('lang')==='en';
+const tr=(zh,en)=>english?en:zh;
 const saved=new Set((read('saved')||'').split(',').filter(Boolean));
 let notes=[],courses=[],progress,active,position,main,topics,course,part='all',mode='lecture',notice,texLoaded;
 const get=id=>notes.find(n=>n.id===id);
@@ -35,12 +41,14 @@ function star(n){
  return `<button data-save="${n.id}" class="icon bookmark" aria-pressed="${on}" aria-label="${esc(msg)}" title="${esc(msg)}">${svg('save',18)}</button>`
 }
 const light=()=>document.documentElement.dataset.theme==='light';
-function theme(){
- const t=$('#theme');t.innerHTML=svg(light()?'moon':'sun',20);t.title=light()?'切换到深色':'切换到浅色';t.setAttribute('aria-label',t.title);
+function theme(redraw=true){
+ const t=$('#theme');t.innerHTML=svg(light()?'moon':'sun',20);t.title=light()?tr('切换到深色','Dark mode'):tr('切换到浅色','Light mode');t.setAttribute('aria-label',t.title);
+ if(!redraw)return;
+ artist?.draw();
  document.querySelectorAll('iframe[data-demo]').forEach(i=>i.src=i.dataset.demo+'?theme='+(light()?'light':'dark'));
  drawWave();
 }
-$('#theme').onclick=()=>{document.documentElement.dataset.theme=light()?'dark':'light';persist('theme',document.documentElement.dataset.theme);theme()};theme();
+$('#theme').onclick=()=>{document.documentElement.dataset.theme=light()?'dark':'light';persist('theme',document.documentElement.dataset.theme);theme()};
 $('#up').onclick=()=>window.scrollTo(0,0);
 // Static perspective plot. Repaint only when its display size or palette changes.
 function drawWave(){
@@ -104,7 +112,7 @@ function library(){
  return `<section class="group"><h2><b>Part ${i+1}</b> ${esc(p.title)}</h2>${arr.map(n=>`<div class="lecture"><a href="${openNote(n)}"><span>L${number(n.lesson)}</span><strong>${esc(n.title)}${here&&level(n)===level(here)?'<em>当前</em>':here&&level(n)>level(here)?'<small>预习</small>':''}</strong><small>${n.sections.length} 节</small></a>${star(n)}</div>`).join('')}</section>`
  }).join('');
  const tab=(v,s)=>`<button data-mode="${v}" aria-pressed="${mode===v}">${s}</button>`;
- return `<div class="page listpage"><div class="crumb"><a href="#home">首页</a> / 笔记库</div>
+ return `<div class="page listpage"><div class="crumb"><a href="#study">学习笔记</a> / 笔记库</div>
  <div class="titleline"><h1>${esc(c.title)}</h1>${courses.length>1?'<select id="course" aria-label="选择课程">'+courses.map(x=>`<option value="${x.id}" ${course===x.id?'selected':''}>${esc(x.code||x.title)}</option>`).join('')+'</select>':''}</div>
  <p class="meta">${[c.code,c.term,c.teacher].filter(Boolean).map(esc).join(' · ')}</p>
  <div class="filters">${tab('lecture','整讲笔记 '+lectures.length)}${tab('topics','专题笔记 '+extras.length)}
@@ -113,7 +121,7 @@ function library(){
 }
 function favorites(){
  const arr=notes.filter(n=>saved.has(n.id));
- return `<section class="page listpage"><div class="crumb"><a href="#home">首页</a> / 收藏</div><h1>我的收藏</h1><p class="meta">共 ${arr.length} 篇 · 仅保存在当前浏览器</p>${arr.map(row).join('')||'<p class="empty">点击笔记旁的书签，即可在这里找到它。</p><a class="btn" href="#notes">浏览笔记库 '+svg('arrow')+'</a>'}</section>`
+ return `<section class="page listpage"><div class="crumb"><a href="#study">学习笔记</a> / 收藏</div><h1>我的收藏</h1><p class="meta">共 ${arr.length} 篇 · 仅保存在当前浏览器</p>${arr.map(row).join('')||'<p class="empty">点击笔记旁的书签，即可在这里找到它。</p><a class="btn" href="#notes">浏览笔记库 '+svg('arrow')+'</a>'}</section>`
 }
 const demos={
  'lec-03':['compton','调整散射角，观察光子与电子的动量变化'],
@@ -158,7 +166,7 @@ function reader(n){
  const headings=[...n.body.matchAll(/^##\s+(.+)$/gm)].map(x=>x[1]);
  const toc=`<div class="toc"><h3>本篇目录</h3>${headings.map((txt,i)=>`<button data-go="s${i}">${inline(txt)}</button>`).join('')}</div>`;
  const title=whole?c.code+'｜Lecture '+n.lesson+' 知识梳理':c.code+' / Lecture '+n.lesson;
- return `<div class="page reading"><div class="crumb"><a href="#home">首页</a> / <a href="#notes" data-catalog="${whole?'lecture':'topics'}">笔记库</a> / ${esc(c.title)}</div>
+ return `<div class="page reading"><div class="crumb"><a href="#study">学习笔记</a> / <a href="#notes" data-catalog="${whole?'lecture':'topics'}">笔记库</a> / ${esc(c.title)}</div>
  <div class="readgrid"><article><div class="articlelabel">${esc(title)}${p&&level(n)>level(p)?' · 预习':''}</div><h1>${esc(n.title)}</h1>
  <div class="articleactions"><span>${whole?n.sections.length+' 个小节':'专题笔记'}${n.date?' · '+esc(n.date):''}</span>
  ${star(n)}<button class="icon" id="share" aria-label="复制笔记链接" title="复制笔记链接">${svg('link')}</button><button class="icon" id="download" aria-label="下载 Markdown" title="下载 Markdown">${svg('download')}</button></div>
@@ -190,14 +198,86 @@ window.addEventListener('message',e=>{
 });
 function current(){return location.hash.slice(1)||'home'}
 function here(){return current().startsWith('note/')?get(current().slice(5)):undefined}
-function render(reset=true){
- if(!progress)return;
- finder.close();const n=here(),p=current(),nav=n?'notes':p;
- document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- document.title=(n?.title||({home:'学习概览',notes:'笔记库',saved:'收藏'})[p]||'笔记')+' · Wenhao’s Notes';
- root.innerHTML=n?reader(n):p==='home'?home():p==='notes'?library():p==='saved'?favorites():'<div class="page"><p>没有找到这篇笔记。</p><a class="btn" href="#notes">返回笔记库</a></div>';
- if(n)initReader(n);if(p==='home')drawWave();if(reset)window.scrollTo(0,0)
+let artist=null, loadingNotes, loadError=false;
+const progressReady=fetchJSON('progress.json',{cache:'no-cache'}).then(data=>{
+ courses=data.courses;progress=data;course=data.active;active=getCourse(course);position=data.positions[course];
+ const spot=$('#spot');if(spot)spot.textContent=locationText()
+}).catch(()=>{progress=null});
+function needNotes(){
+ if(!loadingNotes)loadingNotes=Promise.all([fetchJSON('notes.json'),progressReady]).then(async ([base])=>{
+  if(!progress){
+   const data=await fetchJSON('progress.json',{cache:'reload'});
+   courses=data.courses;progress=data;course=data.active;active=getCourse(course);position=data.positions[course]
+  }
+  notes=[...new Map([...base,...progress.updates].map(n=>[n.id,n])).values()];
+  notes.forEach(n=>{
+   if(progress.published?.[n.id]) n.date=progress.published[n.id];
+   const c=getCourse(n.course);n.text=[c.code,c.title,n.title,n.summary,n.body,'lecture '+n.lesson,'l'+n.lesson,'第'+n.lesson+'讲',...(n.sections||[]).map(s=>s.name)].join(' ').toLowerCase()});
+  main=notes.filter(n=>n.sections).sort(cmp);topics=notes.filter(n=>!n.sections).sort(cmp);
+  loadError=false
+ }).catch(err=>{loadError=true;loadingNotes=null;console.warn(err)});
+ return loadingNotes
 }
+function noteMenu(p){
+ return `<div class="study-menu"><div>${['study','notes','saved'].map((k,i)=>`<a href="#${k}" ${p===k?'aria-current="page"':''}>${i===0?tr('学习进度','Overview'):titleOf(k)}</a>`).join('')}</div>${english?'<small>Notes in Chinese</small>':''}</div>`
+}
+function chromeText(){
+ const lang=$('#lang'),s=$('#search');
+ document.documentElement.lang=english?'en':'zh-CN';
+ lang.textContent=tr('EN','中');lang.title=tr('Switch to English','切换至中文');lang.setAttribute('aria-label',lang.title);
+ s.title=tr('全站搜索','Search')+' (/ · ⌘ K)';s.setAttribute('aria-label',tr('全站搜索','Search'));
+ $('#query').placeholder=tr('搜索论文、项目和笔记','Search papers, projects and notes');
+ $('#query').setAttribute('aria-label',tr('关键词','Keywords'));
+ $('#finder').setAttribute('aria-label',tr('全站搜索','Search'));
+ $('#cancel').setAttribute('aria-label',tr('关闭搜索','Close search'));
+ $('#up').textContent=tr('回到顶部 ↑','Top ↑');$('#src').textContent=tr('网站源码 ↗','Source ↗');
+ $('nav').setAttribute('aria-label',tr('主导航','Navigation'));
+ document.querySelectorAll('nav a').forEach(a=>a.textContent=titleOf(a.hash.slice(1)));
+}
+function render(reset=true){
+ if(artist){artist.stop();artist=null}
+ finder.close();
+ const p=current(),[key,id]=p.split('/'),isNotes=['note','study','saved','notes'].includes(key);
+ const nav=isNotes?'study':key==='lab'?'projects':key;
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(reset)window.scrollTo(0,0);
+ if(isNotes&&!main){
+   root.innerHTML=loadError?`<section class="page"><p>${tr('笔记暂时无法载入。','Could not load notes.')}</p><button class="btn" id="retry">${tr('重试','Retry')}</button></section>`:`<p class="loading">${tr('正在读取笔记…','Loading notes…')}</p>`;
+   if(loadError)$('#retry').onclick=()=>{loadError=false;render()};
+   else needNotes().then(()=>{if(p===current())render(false)});
+   return
+ }
+ const n=here(),paper=key==='research'&&papers.find(x=>x.id===id);
+ document.title=key==='home'?'Wenhao Luo · '+tr('理论化学与分子模拟','Theoretical chemistry & molecular simulation'):(n?.title||paper&&tr(...paper.name)||labels[key]&&titleOf(key)||'404')+' · Wenhao Luo';
+ root.lang=isNotes?'zh-CN':document.documentElement.lang;
+ let page;
+ if(key==='home')page=landing();
+ else if(key==='about')page=about();
+ else if(key==='research')page=research();
+ else if(key==='projects')page=projects();
+ else if(key==='lab')page=lab(id);
+ else if(n)page=reader(n);
+ else if(key==='study')page=noteMenu(key)+home();
+ else if(key==='notes')page=noteMenu(key)+library();
+ else if(key==='saved')page=noteMenu(key)+favorites();
+ else page=`<div class="page"><h1>404</h1><a href="#home">← ${titleOf('home')}</a></div>`;
+ root.innerHTML=page;
+ if(n)initReader(n);
+ if(key==='study')drawWave();
+ if(key==='home'){
+   const canvas=$('#knot');canvas.title=canvas.getAttribute('aria-label');
+   artist=mountKnot(canvas)
+ }
+ if(key==='projects'&&id){
+   const item=[...document.querySelectorAll('.module')].find(x=>x.dataset.code.replaceAll(' ','-')===id);
+   if(item){item.classList.add('focus-module');item.scrollIntoView({block:'center'})}
+ }
+ if(paper){
+   const item=document.querySelectorAll('.paper')[papers.indexOf(paper)];
+   item.classList.add('focus-paper');item.scrollIntoView({block:'center'})
+ }
+}
+$('#lang').onclick=()=>{english=!english;persist('lang',english?'en':'zh');chromeText();render(false);theme(false)};
 window.addEventListener('hashchange',()=>render());
 document.addEventListener('click',e=>{
  const link=e.target.closest('a'),b=e.target.closest('button');
@@ -225,15 +305,25 @@ document.addEventListener('change',e=>{
 let selected=0;
 function search(){
  const v=$('#query').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
- const matches=notes.filter(x=>(v.length||x.date)&&v.every(w=>x.text.includes(w))).sort((a,b)=>{if(!v.length)return sortDate(a,b);return v.reduce((acc,w)=>acc+Number(b.title.includes(w))-Number(a.title.includes(w)),0)||cmp(a,b)});
- $('#results').innerHTML='<small>'+(v.length?matches.length+' 条结果':'最近笔记')+'</small>'+matches.slice(0,v.length?100:5).map(n=>`<a href="${openNote(n)}"><span>${esc(n.title)}</span><small>${esc(getCourse(n.course).code)} · ${esc(n.lesson)}</small></a>`).join('');
+ const records=[],add=(label,kind,href,info='')=>records.push({label,kind,href,info});
+ for(const key of ['research','projects','lab','study','about','notes','saved'])add(titleOf(key),tr('栏目','Page'),'#'+key,labels[key].join(' ')+(key==='projects'?' GPUMD 开源':''));
+ if(v.length){
+   papers.forEach(p=>add(tr(...p.name),titleOf('research'),'#research/'+p.id,[...p.name,p.title,p.by,p.year,p.venue,...p.desc].join(' ')));
+   modulesMD.forEach(m=>add(m.code+' · '+tr(...m.name),'GPUMD','#projects/'+m.code.replaceAll(' ','-'),[...m.name,...m.desc].join(' ')));
+   experiments.forEach(d=>add(tr(...d.name),titleOf('lab'),'#lab/'+d.id,[...d.name,...d.desc].join(' ')));
+   notes.forEach(n=>add(n.title,getCourse(n.course).code+' · '+n.lesson,openNote(n),n.text));
+ }
+ const matches=records.filter(x=>{const s=(x.label+' '+x.kind+' '+x.info).toLowerCase();return v.every(w=>s.includes(w))});
+ const score=x=>v.reduce((r,w)=>r+Number(x.label.toLowerCase().includes(w)),0);
+ if(v.length)matches.sort((a,b)=>score(b)-score(a));
+ $('#results').innerHTML='<small>'+(v.length?matches.length+tr(' 条结果',' results'):tr('前往','Jump to'))+'</small>'+matches.slice(0,100).map(x=>`<a href="${esc(x.href)}"><span>${esc(x.label)}</span><small>${esc(x.kind)}</small></a>`).join('')+(v.length&&!main?`<small>${loadError?tr('笔记暂时无法加载','Notes unavailable'):tr('正在检索笔记…','Searching notes…')}</small>`:'');
  selected=0;selectMatch(0)
 }
 function selectMatch(delta){
  const options=finder.querySelectorAll('#results a');if(!options.length)return;selected=(selected+delta+options.length)%options.length;
  options.forEach((a,i)=>a.classList.toggle('selected',i===selected));if(delta)options[selected].scrollIntoView({block:'nearest'});else $('#results').scrollTop=0
 }
-function showSearch(){if(!progress)return;$('#query').value='';search();finder.showModal();$('#query').focus()}
+function showSearch(){$('#query').value='';search();finder.showModal();$('#query').focus();if(!main)needNotes().then(()=>{if(finder.open)search()})}
 $('#search').onclick=showSearch;$('#cancel').onclick=()=>finder.close();
 finder.onclick=e=>{if(e.target===finder||e.target.closest('a'))finder.close()};
 $('#query').oninput=search;
@@ -249,20 +339,4 @@ document.addEventListener('keydown',e=>{
  else if(e.key==='Escape'&&here()){location.hash='notes'}
 });
 async function fetchJSON(url,options){const res=await fetch(url,options);if(!res.ok)throw Error('读取失败');return res.json()}
-async function boot(){
- try{
-  const [base,data]=await Promise.all([fetchJSON('notes.json'),fetchJSON('progress.json',{cache:'no-cache'})]);
-  courses=data.courses;progress=data;course=data.active;active=getCourse(course);position=data.positions[course];
-  notes=[...new Map([...base,...data.updates].map(n=>[n.id,n])).values()];
-  notes.forEach(n=>{
-   if(data.published?.[n.id]) n.date=data.published[n.id];
-   const c=getCourse(n.course);n.text=[c.code,c.title,n.title,n.summary,n.body,'lecture '+n.lesson,'l'+n.lesson,'第'+n.lesson+'讲',...(n.sections||[]).map(s=>s.name)].join(' ').toLowerCase()});
-  main=notes.filter(n=>n.sections).sort(cmp);topics=notes.filter(n=>!n.sections).sort(cmp);
-  render()
- }catch(err){
-  console.warn(err);
-  root.innerHTML='<section class="page"><p>笔记暂时无法载入，请检查网络连接。</p><button class="btn" id="retry">重试</button></section>';$('#retry').onclick=()=>location.reload()
- }
-}
-boot();
-
+chromeText();theme(false);render();

@@ -184,3 +184,148 @@ nav a{font-size:14px}
 @media(max-width:375px){.note-row time{display:none}.btn{font-size:13px;padding:0 12px}.tools{gap:2px}.wrap{width:calc(100% - 32px)}.intro p{font-size:12px}.articleactions{gap:0}.articleactions span{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+/* Personal home and public work */
+.bar{gap:clamp(42px,8vw,120px)}
+.brand{color:var(--fg);font-size:22px}
+nav{gap:clamp(23px,2.8vw,40px)}
+.tools{gap:9px}
+#search{width:34px;border:none;justify-content:center;padding:0;background:transparent;margin:0;color:var(--mid)}
+#search svg{width:19px;height:19px}
+#search:hover{background:var(--soft);color:var(--green)}
+#lang{font-weight:600;letter-spacing:-.4px;font-size:14px}
+#src{margin-left:auto;margin-right:28px}
+.identity{display:grid;grid-template-columns:55% 45%;align-items:center;padding:38px 0 42px;border-bottom:1px solid var(--border);min-height:402px}
+.prompt{font-size:15px;letter-spacing:.01em;color:var(--muted)}
+.prompt span,.role span,.path a,.byline span,.portfolio code,.labhead a{color:var(--green)}
+.identity h1{font-family:var(--mono);font-size:clamp(44px,5.25vw,69px);font-weight:700;letter-spacing:-.074em;line-height:1.13;margin:13px 0 14px}
+.identity .cursor{width:.32em;height:.77em;margin-left:.19em;vertical-align:-.053em}
+.bio .role{font:500 19px/1.6 var(--mono),var(--cn);color:var(--fg)}
+.bio-copy{font:16px/1.87 var(--cn);max-width:29em;color:var(--mid);margin:14px 0 0;text-wrap:pretty}
+.net,.net a,.external,.references,.byline,.lab-links,.lab-links a,.labhead,.shortcut,.study-menu,.study-menu>div,.contact-list{display:flex;align-items:center}
+.net{gap:12px;margin-top:27px}
+.net a{gap:9px;font-size:14px;height:40px;padding:0 14px;border:1px solid #37423d;border-radius:4px;color:var(--fg)}
+.net svg:last-child{color:var(--muted)}
+.net a:hover{border-color:var(--green);color:var(--green)}
+.sculpture{display:grid;place-items:center;min-width:0;padding-left:9%}
+#knot{width:100%;height:clamp(275px,25.9vw,342px);display:block;cursor:grab;touch-action:pan-y;outline-offset:5px}
+#knot:focus-visible{outline:1px dashed var(--dim)}
+#knot:active{cursor:grabbing}
+.landing-lists{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,1fr);gap:clamp(48px,6.7vw,95px);padding:36px 0 58px}
+.featured{display:grid;grid-template-columns:minmax(0,1fr) 24px;align-items:center;gap:7px 14px;padding:24px 0;border-bottom:1px solid var(--border);min-height:114px}
+.byline{gap:11px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.byline i{width:3px;height:3px;background:var(--faint);border-radius:50%}
+.featured strong{grid-row:2;grid-column:1;font-size:18px;font-weight:550;line-height:1.5}
+.featured>svg{grid-column:2;grid-row:1/3;justify-self:end}
+.shortcut{min-height:76px;border-bottom:1px solid var(--border);gap:17px;padding:11px 0}
+.shortcut>svg:first-child{color:var(--green);margin-left:2px}
+.shortcut>svg:last-child,.featured>svg{color:var(--faint);margin-left:auto;transition:transform .15s}
+.shortcut:hover>svg:last-child,.featured:hover>svg{color:var(--green);transform:translateX(2px)}
+.shortcut strong,.shortcut small{display:block}
+.shortcut strong{font:550 16px/1.45 var(--mono),var(--cn)}
+.shortcut small{margin-top:4px;font-size:13px}
+.portfolio{max-width:850px;margin:auto;padding-top:42px}
+.page-intro{margin-bottom:38px}
+.page-intro .path{color:var(--muted);font-size:14px;margin-bottom:12px}
+.page-intro h1{font-size:36px;letter-spacing:-.03em}
+.page-intro p,.project-summary,.module p,.explain,.labhead p,.about>p{font:16px/1.88 var(--cn);color:var(--mid);text-wrap:pretty}
+.page-intro p,.project-summary{margin-top:12px}
+.portfolio .section-title{margin-top:42px}
+.paper{padding:27px 0 30px}
+.paper+.paper{border-top:1px solid var(--border)}
+.paper h2{margin:12px 0 8px;font-size:21px;letter-spacing:-.015em}
+.paper h2 svg{display:inline-block;color:var(--green);vertical-align:-2px}
+.paper .authors{font:14px/1.7 var(--cn);color:var(--muted)}
+.authors b{font-weight:600;color:var(--fg)}
+.explain{margin-top:14px;font-size:15px}
+.focus-paper .byline{color:var(--green)}
+.external{width:fit-content;font-size:14px;gap:6px;color:var(--mid)}
+.external:hover{color:var(--green)}
+.project-summary{margin:21px 0}
+.module{display:grid;grid-template-columns:minmax(180px,27%) auto;gap:24px;border-top:1px solid var(--border);padding:24px 0}
+.module h2{margin-bottom:5px;font-size:17px}
+.module code{font:13px var(--mono)}
+.module p{font-size:15px}
+.references{gap:24px;margin-top:9px}
+.module .external{font-size:13px;color:var(--muted)}.module .external:hover{color:var(--green)}
+.lab-links{gap:10px;flex-wrap:wrap}
+.lab-links a{font-size:14px;gap:10px;padding:8px 13px;border:1px solid var(--border);border-radius:4px}
+.lab-links a[aria-current],.lab-links a:hover{background:var(--active);border-color:var(--dim);color:var(--green)}
+.labhead{gap:20px;justify-content:space-between;margin:28px 0 16px}
+.labhead p{font-size:15px}
+.labhead a{flex-shrink:0}
+.about{max-width:745px}
+.about>p{font-size:17px;line-height:2;margin:20px 0}
+.contact-list{flex-direction:column;align-items:stretch}
+.contact-list a{width:100%;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--border)}
+.study-menu{padding:16px 0;justify-content:space-between;font-size:14px;color:var(--muted);border-bottom:1px solid var(--border)}
+.study-menu>div{gap:26px}
+.study-menu [aria-current]{color:var(--green)}
+:root[lang=en] .bio .role{font:500 17px/1.5 var(--cn)}
+:root[lang=en] .bio-copy{font-size:16px;line-height:1.7}
+:root[lang=en] .landing .section-title h2{font-family:var(--mono);letter-spacing:-.9px}
+:root[lang=en] .landing .featured strong{font-size:17px}
+:root[lang=en] .shortcut small{font-size:12px}
+@media(min-width:1500px){.identity{padding:58px 0}}
+@media(max-width:980px){
+ .bar{gap:42px}nav{gap:24px}.sculpture{padding-left:4%}
+ .landing-lists{gap:40px;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
+ .bio-copy{max-width:24em;font-size:15px}
+ .identity{min-height:0}
+ .featured strong{font-size:17px}
+ :root[lang=en] .landing .section-title h2{font-size:16px}
+}
+@media(max-width:840px){
+ .bar{gap:24px}nav{gap:20px}.tools{gap:4px}
+ .brand{gap:7px;font-size:20px}.brand svg{width:25px}nav a{font-size:14px}
+ .identity{grid-template-columns:56% 44%}
+ .role{font-size:17px}.bio-copy{max-width:22em}
+ .shortcut{gap:12px}.shortcut small{font-size:12px}
+ .landing-lists{gap:30px}
+ :root[lang=en] .landing .more{font-size:12px}
+}
+@media(min-width:651px) and (max-width:735px){
+ nav{gap:16px}.bar{gap:21px}.tools{gap:0}
+ .bio-copy{max-width:20em}.landing-lists{grid-template-columns:1fr}
+ :root[lang=en] nav{gap:13px}:root[lang=en] nav a{font-size:13px}
+}
+@media(max-width:650px){
+ .bar{gap:0}.tools{gap:7px}nav{gap:0;justify-content:space-between}
+ #lang{margin-right:-5px}
+ .identity{display:block;padding:36px 0 30px;position:relative}
+ .identity h1{font-size:clamp(33px,8.9vw,47px);letter-spacing:-.07em;margin:12px 0}
+ .bio .role{font-size:16px}
+ .bio-copy{margin-top:12px;max-width:100%;font-size:15px}
+ .net{margin-top:22px;gap:10px}
+ .net a{height:38px;font-size:13px;padding:0 11px;gap:7px}
+ .prompt{font-size:13px}
+ .sculpture{position:absolute;top:24px;right:0;width:25%;max-width:120px;padding:0}
+ #knot{height:clamp(68px,21vw,110px)}
+ .landing-lists{grid-template-columns:minmax(0,1fr);gap:32px;padding:29px 0 40px}
+ .featured{padding:17px 0;min-height:0}
+ .featured strong{font-size:16px}
+ .byline{font-size:12px;gap:8px}
+ .shortcut{min-height:72px;gap:15px}
+ .shortcut strong{font-size:15px}
+ .portfolio{padding-top:27px}
+ .page-intro{margin-bottom:24px}
+ .page-intro h1{font-size:29px}
+ .portfolio .section-title{margin-top:26px}
+ .paper h2{font-size:18px}.paper .authors{font-size:13px}
+ .module{grid-template-columns:1fr;gap:10px;padding:18px 0}
+ .module h2{display:inline;margin-right:12px}
+ .labhead{align-items:flex-start;flex-direction:column;gap:9px}
+ .about>p{font-size:16px}.study-menu{font-size:13px}.study-menu small{display:none}
+ #src{margin-right:15px}footer{font-size:11px}
+ :root[lang=en] nav a{font-size:13px}
+ :root[lang=en] .bio .role{font-size:15px}
+ :root[lang=en] .bio-copy{font-size:15px}
+}
+@media(max-width:360px){
+ .sculpture{width:22%}.identity h1{font-size:30px}
+ :root[lang=en] nav a{font-size:12px}
+ :root[lang=en] .bio .role{font-size:14px}
+ .net a{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.shortcut>svg:last-child,.featured>svg{transition:none}}
+
+.focus-module h2{color:var(--green)}
