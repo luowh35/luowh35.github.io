@@ -76,7 +76,7 @@ function row(n){
 }
 function home(){
  const n=get(position.note)||main.find(x=>x.course===active.id&&level(x)===level(position)),L=level(position);
- const recents=notes.filter(x=>x.date).sort(sortDate).slice(0,5);
+ const recents=notes.filter(x=>x.date).sort(sortDate).slice(0,4);
  const before=Math.max(1,Math.min(L-1,active.total-4));
  const nearby=main.filter(x=>x.course===active.id&&level(x)>=before&&level(x)<before+5);
  return `<section class="hero"><div class="intro">
@@ -126,7 +126,7 @@ demos['qm-21-1']=demos['qm-21-2']=demos['lec-21'];demos['qm-03']=demos['lec-03']
 function inline(s){
  return s.split(/(\$[^$\n]+\$|\*\*[^*\n]+\*\*|`[^`\n]+`)/g).map((w,i)=>{
   if(!(i%2))return esc(w);
-  if(w[0]==='$')return '<span data-tex>'+esc(w.slice(1,-1))+'</span>';
+  if(w[0]==='$')return '<span data-tex>'+esc(w.slice(1,-1))+'</span>&#8288;';
   return w[0]==='*'?'<strong>'+esc(w.slice(2,-2))+'</strong>':'<code>'+esc(w.slice(1,-1))+'</code>'
  }).join('')
 }
@@ -254,7 +254,9 @@ async function boot(){
   const [base,data]=await Promise.all([fetchJSON('notes.json'),fetchJSON('progress.json',{cache:'no-cache'})]);
   courses=data.courses;progress=data;course=data.active;active=getCourse(course);position=data.positions[course];
   notes=[...new Map([...base,...data.updates].map(n=>[n.id,n])).values()];
-  notes.forEach(n=>{const c=getCourse(n.course);n.text=[c.code,c.title,n.title,n.summary,n.body,'lecture '+n.lesson,'l'+n.lesson,'第'+n.lesson+'讲',...(n.sections||[]).map(s=>s.name)].join(' ').toLowerCase()});
+  notes.forEach(n=>{
+   if(data.published?.[n.id]) n.date=data.published[n.id];
+   const c=getCourse(n.course);n.text=[c.code,c.title,n.title,n.summary,n.body,'lecture '+n.lesson,'l'+n.lesson,'第'+n.lesson+'讲',...(n.sections||[]).map(s=>s.name)].join(' ').toLowerCase()});
   main=notes.filter(n=>n.sections).sort(cmp);topics=notes.filter(n=>!n.sections).sort(cmp);
   render()
  }catch(err){
