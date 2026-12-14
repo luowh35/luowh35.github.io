@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>球面上的波函数与角概率密度</title>
+<script>
+if (new URLSearchParams(location.search).get('theme') === 'light') document.documentElement.dataset.theme = 'light';
+if (parent !== window) document.documentElement.dataset.embedded = '';
+</script>
+<style>
+:root{
+  color-scheme:dark;--background:#0b0e0e;--foreground:#e8ebe8;--accent:#83f49f;
+  --card:#161b1b;--muted:#323b39;--hint:#a3afaa;--border:#46534e;
+  --green:var(--accent);--red:#ff9175;--viz-series-1:var(--accent);--viz-series-2:#ffa57d;
+  --viz-series-3:#82c3ff;--viz-series-4:#c49bff;--viz-series-6:#62d697;
+  --font-size-base:14px;accent-color:var(--accent);background:var(--background);color:var(--foreground);
+  font:var(--font-size-base)/1.65 "SFMono-Regular",Consolas,"Liberation Mono",Menlo,"PingFang SC","Microsoft YaHei",monospace;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;font-variant-numeric:tabular-nums
+}
+:root[data-theme=light]{
+  color-scheme:light;--background:#f8faf8;--foreground:#16241b;--accent:#08753e;--card:#f0f4f1;
+  --muted:#dbe5e0;--hint:#51615b;--border:#9aafa3;--red:#b03619;
+  --viz-series-2:#bf4b22;--viz-series-3:#1262b2;--viz-series-4:#7c31bc;--viz-series-6:#178351
+}
+:root[data-embedded]{overflow:hidden}
+*{box-sizing:border-box}
+body{display:flow-root;margin:0;padding:clamp(10px,2vw,16px);min-width:0}
+h3{margin:0 0 8px;line-height:1.55;font-size:16px;font-weight:600;text-wrap:pretty}
+button,select,input{font:inherit;color:inherit;min-width:0;max-width:100%;margin:0}
+button,select{cursor:pointer;background:var(--card);border:1px solid var(--border);padding:5px 12px;border-radius:4px;line-height:1.4;min-height:36px}
+button:hover,select:hover{border-color:var(--accent)}
+button[aria-pressed=true]{color:var(--background);background:var(--accent);border-color:var(--accent);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+select{display:block;width:100%}
+input[type=range]{display:block;width:100%;height:34px;cursor:pointer}
+output{color:var(--accent);white-space:nowrap}
+.tabular-nums{font-variant-numeric:tabular-nums}
+.text-small{font-size:12px}
+.text-muted{color:var(--hint)}
+svg{max-width:100%}
+svg text{user-select:none}
+@media(max-width:420px){
+  :root{--font-size-base:13px}
+  h3{font-size:15px}
+  button{padding-inline:9px}
+  select{padding-inline:5px;font-size:16px}
+}
+#angular-modes .am-head,#angular-modes .am-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;text-align:center}
+#angular-modes .am-head{margin-top:calc(var(--font-size-base) * 1);font-weight:500}
+#angular-modes canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+#angular-modes canvas:active{cursor:grabbing}
+#angular-modes .am-key{margin-bottom:calc(var(--font-size-base) * .5)}
+#angular-modes .am-legend{width:min(79%,185px);margin:auto}
+#angular-modes .am-scale{height:calc(var(--font-size-base) * .5);border-radius:8px;background:linear-gradient(90deg,var(--viz-series-2),var(--card),var(--viz-series-1))}
+#angular-modes .am-legend.am-ph .am-scale{background:linear-gradient(90deg,var(--viz-series-1),var(--viz-series-3),var(--viz-series-2),var(--viz-series-4),var(--viz-series-1))}
+#angular-modes .am-captions{display:flex;justify-content:space-between;margin-top:calc(var(--font-size-base) * .25)}
+#angular-modes .am-dot{background:var(--viz-series-6);display:inline-block;width:.8em;height:.8em;border-radius:100%}
+#angular-modes .am-rkey{display:flex;gap:calc(var(--font-size-base) * .4);align-items:center;justify-content:center}
+#angular-modes .am-base{justify-content:space-between}
+#angular-modes .am-result{white-space:normal}
+#angular-modes .am-chip{display:none}
+#angular-modes .viz-controls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,1vw,8px)}
+#angular-modes .viz-controls button{padding-inline:2px;white-space:nowrap;font-size:14px}
+#angular-modes .viz-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#angular-modes .am-base{margin-top:12px;gap:10px 16px}
+#angular-modes .am-result{font-size:13px}
+#angular-modes .am-legend.am-ph{width:min(96%,202px)}
+#angular-modes .am-scale{border-radius:1px}
+#angular-modes .am-help{font-size:12px;color:var(--hint)}
+#angular-modes sub{font-size:.77em;line-height:0}
+@media(max-width:380px){#angular-modes .am-captions{font-size:11px}}
+</style>
+</head>
+<body>
+<div id="angular-modes">
+  <div class="viz-controls" role="group" aria-label="选择角向波函数">
+    <button class="btn" type="button" aria-pressed="false" data-k="s">s</button>
+    <button class="btn" type="button" aria-pressed="true" data-k="z" aria-label="p z，球谐函数 Y 一零">p<sub>z</sub></button>
+    <button class="btn" type="button" aria-pressed="false" data-k="x" aria-label="p x">p<sub>x</sub></button>
+    <button class="btn" type="button" aria-pressed="false" data-k="p" aria-label="球谐函数 l 为一 m 为正一">Y₁⁺¹</button>
+    <button class="btn" type="button" aria-pressed="false" data-k="m" aria-label="球谐函数 l 为一 m 为负一">Y₁⁻¹</button>
+    <button class="btn" type="button" aria-pressed="false" data-k="d" aria-label="d z 平方">d<sub>z²</sub></button>
+  </div>
+  <div class="am-head">
+    <div>球面上的波函数</div>
+    <div>角概率密度</div>
+  </div>
+  <canvas role="img" aria-label="两幅联动的三维角分布图，可拖动旋转"></canvas>
+  <div class="am-key text-small">
+    <div class="am-legend">
+      <div class="am-scale"></div>
+      <div class="am-captions"><span>负</span><span>0</span><span>正</span></div>
+    </div>
+    <div class="am-rkey"><span class="am-dot"></span>长度 ∝ |Y|²</div>
+  </div>
+  <div class="am-help">拖动图形可同步旋转两幅图。</div>
+  <div class="viz-row am-base">
+    <div class="am-result" aria-live="polite"></div>
+    <div class="viz-row"><button type="button" class="btn btn-ghost" data-pose="side">斜视</button><button type="button" class="btn btn-ghost" data-pose="top">俯视</button></div>
+  </div>
+  <span class="am-chip" aria-hidden="true"></span>
+</div>
+
+<script>
+(()=>{
+const box=document.getElementById("angular-modes"),find=s=>box.querySelector(s),cv=find("canvas"),ctx=cv.getContext("2d"),legend=find(".am-legend"),chip=find(".am-chip");
+const {sin,cos,PI,abs,sqrt,round,min,max,ceil,floor,atan2}=Math;
+let mode="z",yaw=0.52,tilt=0.33,frame=0,grab=null;
+const labels={
+ s:["0","0","各个方向的波函数都相同，角概率密度是球形。"],
+ z:["2ℏ²","0","赤道为节点，南北两侧异号。角概率密度沿 z 轴成两瓣。"],
+ x:["2ℏ²","±ℏ 各 50%","yz 平面为节点，角概率密度沿 x 轴成两瓣。"],
+ p:["2ℏ²","+ℏ","绕 z 轴沿方位角正向一圈相位增加二π，角概率密度在赤道最大。"],
+ m:["2ℏ²","−ℏ","绕 z 轴沿方位角正向一圈相位减少二π，角概率密度与正一态相同。"],
+ d:["6ℏ²","0","有两条纬线节点，角概率密度形成沿 z 轴的两瓣和赤道上的环。"]
+};
+const unit=document.createElement("canvas").getContext("2d");
+function rgb(v){
+ chip.style.color="var(--"+v+")";unit.fillStyle=getComputedStyle(chip).color;unit.fillRect(0,0,1,1);
+ return Array.from(unit.getImageData(0,0,1,1).data).slice(0,3)
+}
+function setMode(k){
+ mode=k;
+ box.querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-pressed",String(k===b.dataset.k)));
+ const phase=k==="p"||k==="m";
+ legend.classList.toggle("am-ph",phase);
+ const keys=phase?["0","π/2","π","3π/2","2π"]:["负","0","正"];
+ find(".am-captions").replaceChildren(...keys.map(v=>{let s=document.createElement("span");s.textContent=v;return s}));
+ legend.setAttribute("aria-label",phase?"相位，从零到二π":"带符号的角向振幅");
+ const [sq,pr,desc]=labels[k];
+ const sub = document.createElement('sub'); sub.textContent = 'z';
+ find(".am-result").replaceChildren("测量结果  L² = " + sq + "  ·  L", sub, " = " + pr);
+ cv.setAttribute("aria-label",desc+" 两图可同步拖动旋转。");
+ drawSoon();
+}
+function drawSoon(){if(!frame)frame=requestAnimationFrame(draw)}
+function draw(){
+ frame=0;
+ const width=cv.getBoundingClientRect().width;
+ if(width<1)return;
+ const scale=grab?1.2:min(2,max(1.4,window.devicePixelRatio||1)),w=round(width*scale/2),h=round(min(width*.49,322)*scale),R=min(w,h)*.377;
+ cv.width=w*2;cv.height=h;cv.style.height=h/scale+"px";
+ const cx=w/2,cy=h/2,ca=cos(yaw),sa=sin(yaw),ce=cos(tilt),se=sin(tilt);
+ const X=[ca,sa,0],Y=[se*sa,-se*ca,-ce],Z=[ce*sa,-ce*ca,se];
+ const dot=(v,x,y,z)=>v[0]*x+v[1]*y+v[2]*z;
+ const proj=(x,y,z)=>[dot(X,x,y,z),dot(Y,x,y,z),dot(Z,x,y,z)];
+ const fg=rgb("foreground"),bg=rgb("background"),a=rgb("viz-series-1"),b=rgb("viz-series-2"),c=rgb("viz-series-3"),d=rgb("viz-series-4"),ink=rgb("viz-series-6"),pal=[a,c,b,d,a];
+ const neutral=bg.map((k,i)=>.95*k+.05*fg[i]);
+ const tm=(v,alpha)=>"rgba("+v.join(",")+","+alpha+")";
+ const colored=mode==="p"||mode==="m",dark=bg[0]+bg[1]+bg[2]<390;
+ const img=ctx.createImageData(2*w,h),data=img.data;
+ for(let iy=max(0,floor(cy-R));iy<=cy+R;iy++){
+  const yy=(iy+.5-cy)/R,half=sqrt(max(0,1-yy*yy));
+  for(let ix=ceil(cx-R*half-.5);ix<=cx+R*half-.5;ix++){
+   const xx=(ix+.5-cx)/R,zz=sqrt(max(0,1-xx*xx-yy*yy));
+   const x=X[0]*xx+Y[0]*yy+Z[0]*zz,y=X[1]*xx+Y[1]*yy+Z[1]*zz,z=Y[2]*yy+Z[2]*zz;
+   const val=mode==="s"?1:mode==="z"?z:mode==="x"?x:mode==="d"?(3*z*z-1)*.5:sqrt(max(0,1-z*z));
+   let p=val<0?b:a,q=p,t=0;
+   if(colored){
+    const hue=(atan2(-y,mode==="p"?-x:x)*2/PI+4)%4,lo=floor(hue);
+    p=pal[lo];q=pal[lo+1];t=hue-lo;
+   }
+   const norm=abs(val),shade=(.15*(1-zz)+.08*(xx+yy)),offset=4*(iy*2*w+ix);
+   for(let j=0;j<3;j++){
+    const base=neutral[j]+(p[j]+t*(q[j]-p[j])-neutral[j])*norm;
+    data[offset+j]=base+(shade>0?((dark?bg[j]:fg[j])-base)*shade:(base-(dark?fg[j]:bg[j]))*shade*1.35);
+   }
+   data[offset+3]=255;
+  }
+ }
+ const depth=new Float32Array(w*h).fill(-3);
+ function tri(u,v,o){
+  const x0=u[0],y0=u[1],bx=v[0]-x0,by=v[1]-y0,dx=o[0]-x0,dy=o[1]-y0,det=bx*dy-by*dx;
+  if(abs(det)<1e-8)return;
+  const xa=ceil(min(x0,v[0],o[0])),xb=floor(max(x0,v[0],o[0])),ya=ceil(min(y0,v[1],o[1])),yb=floor(max(y0,v[1],o[1]));
+  const rdet=1/det;
+  for(let iy=ya;iy<=yb;iy++)for(let ix=xa;ix<=xb;ix++){
+   const f=((ix-x0)*dy-(iy-y0)*dx)*rdet,g=((iy-y0)*bx-(ix-x0)*by)*rdet;
+   if(f<-.00001||g<-.00001||f+g>1.00001)continue;
+   const j=iy*w+ix,z=u[2]+(v[2]-u[2])*f+(o[2]-u[2])*g;
+   if(depth[j]>=z)continue;
+   depth[j]=z;
+   const light=u[3]+(v[3]-u[3])*f+(o[3]-u[3])*g,at=4*(iy*2*w+w+ix);
+   for(let k=0;k<3;k++)data[at+k]=light<=1?ink[k]*light:ink[k]+(light-1)*((dark?fg[k]:bg[k])-ink[k]);
+   data[at+3]=255;
+  }
+ }
+ const swap=mode==="x";
+ let last=[];
+ const N=grab?74:128,M=grab?104:192;
+ for(let i=0;i<=N;i++){
+  const th=PI*i/N,s=sin(th),t=cos(th);
+  const amp=mode==="s"?1:colored?s:mode==="d"?(3*t*t-1)/2:t;
+  const rad=amp*amp,dr=2*amp*(mode==="s"?0:colored?t:mode==="d"?-3*t*s:-s);
+  const nn=max(1e-12,Math.hypot(rad,dr)),a1=(s*rad-t*dr)/nn,a2=(t*rad+s*dr)/nn;
+  let row=[];
+  for(let j=0;j<=M;j++){
+   const phi=j*2*PI/M,f=cos(phi),g=sin(phi);
+   const [xx,yy,zz]=swap?proj(t,s*f,s*g):proj(s*f,s*g,t);
+   const [nx,ny,nz]=swap?proj(a2,a1*f,a1*g):proj(a1*f,a1*g,a2);
+   const diffuse=max(0,-.48*nx-.57*ny+.66*nz);
+   const spec=Math.pow(max(0,-.265*nx-.31*ny+.913*nz),21);
+   const light=.5+.51*diffuse+.39*spec+.075*(1-abs(nz))+.045*zz;
+   row.push([cx+xx*R*rad,cy+yy*R*rad,zz*rad,light]);
+   if(i&&j){tri(last[j-1],row[j-1],row[j]);tri(last[j-1],last[j],row[j])}
+  }
+  last=row;
+ }
+ ctx.putImageData(img,0,0);
+ function grid(point){
+  ctx.beginPath();let active=false;
+  for(let i=0;i<=250;i++){
+   const [u,v,z]=point(i/250);
+   if(z<0){active=false;continue}
+   if(active)ctx.lineTo(cx+u*R,cy+v*R);else ctx.moveTo(cx+u*R,cy+v*R);
+   active=true;
+  }
+  ctx.stroke()
+ }
+ ctx.lineWidth=.72*scale;ctx.strokeStyle=tm(fg,.19);
+ for(let j=0;j<12;j++){const az=j*PI/6;grid(i=>proj(sin(PI*i)*cos(az),sin(PI*i)*sin(az),cos(PI*i)))}
+ for(let j=1;j<6;j++){const a=j*PI/6;grid(i=>proj(sin(a)*cos(2*PI*i),sin(a)*sin(2*PI*i),cos(a)))}
+ ctx.strokeStyle=tm(fg,.33);ctx.beginPath();ctx.arc(cx,cy,R,0,2*PI);ctx.stroke();
+ ctx.textAlign="center";ctx.textBaseline="middle";
+ const font=getComputedStyle(find(".am-key"));ctx.font="italic "+parseFloat(font.fontSize)*scale+"px "+font.fontFamily;
+ const skip=[];
+ for(const j of [2,0,1]){
+  const norm=Math.hypot(X[j],Y[j]);if(norm<.29)continue;
+  const ix=X[j]/norm,iy=Y[j]/norm,rx=ix*(R+min(R*.22,16*scale)),ry=iy*(R+min(R*.22,16*scale));
+  if(skip.some(a=>Math.hypot(a[0]-rx,a[1]-ry)<15*scale))continue;
+  skip.push([rx,ry]);
+  for(const off of [0,w]){
+   ctx.save();ctx.translate(off+cx,cy);
+   ctx.strokeStyle=tm(fg,.5);ctx.lineWidth=.85*scale;ctx.beginPath();ctx.moveTo(ix*R,iy*R);ctx.lineTo(rx-ix*7*scale,ry-iy*7*scale);ctx.stroke();
+   ctx.fillStyle=tm(fg,.91);ctx.fillText("xyz"[j],rx,ry);
+   ctx.restore()
+  }
+ }
+ ctx.globalCompositeOperation="destination-over";ctx.strokeStyle=tm(fg,.26);ctx.lineWidth=.8*scale;
+ for(let k=0;k<3;k++){
+  let n=Math.hypot(X[k],Y[k]);if(n<.29)continue;
+  const dx=X[k]*R/n,dy=Y[k]*R/n;
+  ctx.beginPath();ctx.moveTo(w+cx-dx,cy-dy);ctx.lineTo(w+cx+dx,cy+dy);ctx.stroke()
+ }
+ ctx.globalCompositeOperation="source-over";
+}
+box.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("click",()=>setMode(el.dataset.k)));
+box.querySelectorAll("[data-pose]").forEach(el=>el.addEventListener("click",()=>{
+ const top=el.dataset.pose==="top";yaw=top?0:.52;tilt=top?PI/2:.33;drawSoon()
+}));
+cv.addEventListener("pointerdown",e=>{if(grab)return;cv.setPointerCapture(e.pointerId);grab={x:e.clientX,y:e.clientY,a:yaw,t:tilt,id:e.pointerId}});
+cv.addEventListener("pointermove",e=>{
+ if(!grab||e.pointerId!==grab.id)return;
+ const r=cv.clientHeight*.38;yaw=grab.a-(e.clientX-grab.x)/r;tilt=min(PI/2,max(-PI/2,grab.t+(e.clientY-grab.y)/r));drawSoon();
+});
+cv.addEventListener("lostpointercapture",()=>{grab=null;drawSoon()});
+let lastWidth = 0;
+new ResizeObserver(([entry]) => {
+ const width = entry.contentRect.width;
+ if (width !== lastWidth) { lastWidth = width; drawSoon() }
+}).observe(box);
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",drawSoon);
+new MutationObserver(drawSoon).observe(document.documentElement,{attributes:true,attributeFilter:["class","style","data-theme"]});
+setMode("z")
+})();
+</script>
+<script>
+(() => {
+  if (parent === window) return;
+  let previous = 0;
+  const report = () => {
+    const size = document.body.offsetHeight;
+    if (size > 0 && size !== previous) {
+      previous = size;
+      parent.postMessage({size}, '*');
+    }
+  };
+  new ResizeObserver(report).observe(document.body);
+  report();
+})();
+</script>
+</body>
+</html>

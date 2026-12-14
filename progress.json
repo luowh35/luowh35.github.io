@@ -1,0 +1,40 @@
+{
+  "active": "qm",
+  "courses": [
+    {
+      "id": "qm",
+      "code": "MIT 8.04",
+      "title": "量子力学 I",
+      "term": "Spring 2016",
+      "teacher": "Barton Zwiebach",
+      "total": 24,
+      "parts": [
+        {
+          "from": 1,
+          "to": 9,
+          "title": "基本概念"
+        },
+        {
+          "from": 10,
+          "to": 18,
+          "title": "一维势中的量子力学"
+        },
+        {
+          "from": 19,
+          "to": 24,
+          "title": "散射、角动量与中心势"
+        }
+      ]
+    }
+  ],
+  "positions": {
+    "qm": {
+      "lesson": "21.1–21.2",
+      "title": "球谐函数",
+      "subtitle": "Spherical Harmonics",
+      "note": "qm-21-1",
+      "date": "2026-12-12"
+    }
+  },
+  "updates": []
+}

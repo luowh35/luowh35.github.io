@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>谐振子的试射法</title>
+<script>
+if (new URLSearchParams(location.search).get('theme') === 'light') document.documentElement.dataset.theme = 'light';
+if (parent !== window) document.documentElement.dataset.embedded = '';
+</script>
+<style>
+:root{
+  color-scheme:dark;--background:#0b0e0e;--foreground:#e8ebe8;--accent:#83f49f;
+  --card:#161b1b;--muted:#323b39;--hint:#a3afaa;--border:#46534e;
+  --green:var(--accent);--red:#ff9175;--viz-series-1:var(--accent);--viz-series-2:#ffa57d;
+  --viz-series-3:#82c3ff;--viz-series-4:#c49bff;--viz-series-6:#62d697;
+  --font-size-base:14px;accent-color:var(--accent);background:var(--background);color:var(--foreground);
+  font:var(--font-size-base)/1.65 "SFMono-Regular",Consolas,"Liberation Mono",Menlo,"PingFang SC","Microsoft YaHei",monospace;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;font-variant-numeric:tabular-nums
+}
+:root[data-theme=light]{
+  color-scheme:light;--background:#f8faf8;--foreground:#16241b;--accent:#08753e;--card:#f0f4f1;
+  --muted:#dbe5e0;--hint:#51615b;--border:#9aafa3;--red:#b03619;
+  --viz-series-2:#bf4b22;--viz-series-3:#1262b2;--viz-series-4:#7c31bc;--viz-series-6:#178351
+}
+:root[data-embedded]{overflow:hidden}
+*{box-sizing:border-box}
+body{display:flow-root;margin:0;padding:clamp(10px,2vw,16px);min-width:0}
+h3{margin:0 0 8px;line-height:1.55;font-size:16px;font-weight:600;text-wrap:pretty}
+button,select,input{font:inherit;color:inherit;min-width:0;max-width:100%;margin:0}
+button,select{cursor:pointer;background:var(--card);border:1px solid var(--border);padding:5px 12px;border-radius:4px;line-height:1.4;min-height:36px}
+button:hover,select:hover{border-color:var(--accent)}
+button[aria-pressed=true]{color:var(--background);background:var(--accent);border-color:var(--accent);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+select{display:block;width:100%}
+input[type=range]{display:block;width:100%;height:34px;cursor:pointer}
+output{color:var(--accent);white-space:nowrap}
+.tabular-nums{font-variant-numeric:tabular-nums}
+.text-small{font-size:12px}
+.text-muted{color:var(--hint)}
+svg{max-width:100%}
+svg text{user-select:none}
+@media(max-width:420px){
+  :root{--font-size-base:13px}
+  h3{font-size:15px}
+  button{padding-inline:9px}
+  select{padding-inline:5px;font-size:16px}
+}
+#lecture12-shooting-demo { color: var(--foreground); }
+    #lecture12-shooting-demo .l12-heading { margin-bottom: calc(var(--font-size-base) * .5); }
+    #lecture12-shooting-demo .l12-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: calc(var(--font-size-base) * 1); margin-bottom: calc(var(--font-size-base) * .5); }
+    #lecture12-shooting-demo .l12-field { min-width: 0; }
+    #lecture12-shooting-demo .l12-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: calc(var(--font-size-base) * .5); }
+    #lecture12-shooting-demo .l12-chart { display: block; width: 100%; overflow: hidden; }
+    #lecture12-shooting-demo .l12-chart text { fill: var(--foreground); font-size: 12px; font-weight: 400; }
+    #lecture12-shooting-demo .l12-frame { fill: none; stroke: var(--border); stroke-width: 1; }
+    #lecture12-shooting-demo .l12-curve { fill: none; stroke: var(--viz-series-1); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    #lecture12-shooting-demo .l12-potential { fill: none; stroke: var(--foreground); stroke-width: 1.8; stroke-linejoin: round; }
+    #lecture12-shooting-demo .l12-energy { fill: none; stroke: var(--viz-series-1); stroke-width: 1.7; }
+    #lecture12-shooting-demo .l12-detail { margin-top: calc(var(--font-size-base) * .25); }
+    @media (max-width: 420px) {
+      #lecture12-shooting-demo .l12-controls { grid-template-columns: minmax(0, 1fr); gap: calc(var(--font-size-base) * .5); }
+    }
+#l12-endpoint-value{color:var(--accent)}
+</style>
+</head>
+<body>
+<div id="lecture12-shooting-demo">
+  
+  <h3 class="l12-heading">试射：微小的能量偏差怎样改变尾部？</h3>
+  <div class="l12-controls">
+    <div class="l12-field">
+      <div class="l12-label-row">
+        <label class="form-label" for="l12-energy-input">试射能量 E（无量纲）</label>
+        <output id="l12-energy-value" class="tabular-nums" for="l12-energy-input" aria-live="polite">0.450</output>
+      </div>
+      <input id="l12-energy-input" class="form-range" type="range" min="400" max="600" step="1" value="450" aria-label="试射能量，从零点四到零点六" aria-valuetext="0.450">
+    </div>
+    <div><button id="l12-exact-button" type="button" class="btn">取 E = 0.500</button></div>
+  </div>
+  <svg id="l12-potential-chart" class="l12-chart" role="img" aria-labelledby="l12-potential-title l12-potential-desc">
+    <title id="l12-potential-title">抛物线势能、试射能量与经典转折点</title>
+    <desc id="l12-potential-desc">光滑偶势。两个转折点之间为经典允许区，两侧为经典禁阻区。</desc>
+    <g id="l12-potential-regions"></g>
+    <rect id="l12-potential-frame" class="l12-frame" data-chart-frame></rect>
+    <g id="l12-potential-axes"></g>
+    <path id="l12-potential-curve" class="l12-potential"></path>
+    <path id="l12-energy-line" class="l12-energy"></path>
+    <g id="l12-turning-points"></g>
+    <g id="l12-potential-labels"></g>
+  </svg>
+  <svg id="l12-wave-chart" class="l12-chart" role="img" aria-labelledby="l12-wave-title l12-wave-desc">
+    <title id="l12-wave-title">同一偶态初值产生的未归一化试射解</title>
+    <desc id="l12-wave-desc">波函数在原点取一，导数取零。向右积分并按偶对称延拓到左侧。图中展示的是未归一化试射解。</desc>
+    <g id="l12-wave-regions"></g>
+    <rect id="l12-wave-frame" class="l12-frame" data-chart-frame></rect>
+    <g id="l12-wave-axes"></g>
+    <path id="l12-wave-curve" class="l12-curve"></path>
+  </svg>
+  <div class="l12-detail text-small tabular-nums" aria-live="polite">右端试射值 ψ(3)：<span id="l12-endpoint-value">+1.5255</span></div>
+  <script>
+    (() => {
+      const root = document.getElementById('lecture12-shooting-demo');
+      const element = id => root.querySelector('#' + id);
+      const control = element('l12-energy-input');
+      const namespace = 'http://www.w3.org/2000/svg';
+      const extent = 3;
+      const steps = 600;
+      const step = extent / steps;
+      let currentEnergy = .45;
+      let animation = null;
+      function solve(energy, n = steps) {
+        const h = extent / n;
+        let psi = 1;
+        let slope = 0;
+        const positive = [{ x: 0, psi, slope }];
+        for (let i = 0; i < n; i++) {
+          const x = i * h;
+          const midpoint = x + h / 2;
+          const end = x + h;
+          const k1p = slope;
+          const k1s = (x * x - 2 * energy) * psi;
+          const k2p = slope + h * k1s / 2;
+          const k2s = (midpoint * midpoint - 2 * energy) * (psi + h * k1p / 2);
+          const k3p = slope + h * k2s / 2;
+          const k3s = (midpoint * midpoint - 2 * energy) * (psi + h * k2p / 2);
+          const k4p = slope + h * k3s;
+          const k4s = (end * end - 2 * energy) * (psi + h * k3p);
+          psi += h * (k1p + 2 * k2p + 2 * k3p + k4p) / 6;
+          slope += h * (k1s + 2 * k2s + 2 * k3s + k4s) / 6;
+          positive.push({ x: end, psi, slope });
+        }
+        return positive;
+      }
+      function mirror(positive) {
+        return positive.slice(1).reverse().map(p => ({ x: -p.x, psi: p.psi, slope: -p.slope })).concat(positive);
+      }
+      function padded(low, high, fraction = .07) {
+        const padding = (high - low) * fraction;
+        return [low - padding, high + padding];
+      }
+      let minimum = 0;
+      let maximum = 1;
+      for (let index = 400; index <= 600; index++) {
+        solve(index / 1000).forEach(p => {
+          minimum = Math.min(minimum, p.psi);
+          maximum = Math.max(maximum, p.psi);
+        });
+      }
+      const waveDomain = padded(minimum, maximum);
+      const potentialSamples = Array.from({ length: 301 }, (_, i) => {
+        const x = -extent + 2 * extent * i / 300;
+        return { x, value: x * x / 2 };
+      });
+      const potentialDomain = padded(Math.min(...potentialSamples.map(p => p.value), .4), Math.max(...potentialSamples.map(p => p.value), .6));
+      function add(group, tag, attributes, text) {
+        const item = document.createElementNS(namespace, tag);
+        Object.entries(attributes).forEach(([key, value]) => item.setAttribute(key, value));
+        if (text !== undefined) item.textContent = text;
+        group.appendChild(item);
+        return item;
+      }
+      function signed(value) {
+        return (value >= 0 ? '+' : '−') + Math.abs(value).toFixed(4);
+      }
+      function fitLabels(svg, width) {
+        svg.querySelectorAll('text').forEach(item => {
+          if (typeof item.getBBox !== 'function') return;
+          const box = item.getBBox();
+          const x = Number(item.getAttribute('x'));
+          if (box.x < 4) item.setAttribute('x', x + 4 - box.x);
+          else if (box.x + box.width > width - 4) item.setAttribute('x', x - (box.x + box.width - width + 4));
+        });
+      }
+      function draw() {
+        const width = Math.max(280, Math.round(root.getBoundingClientRect().width));
+        const height = 218;
+        const left = width < 420 ? 34 : 48;
+        const right = width - 14;
+        const top = 28;
+        const bottom = height - 48;
+        const xScale = x => left + 3 + (x + extent) * (right - left - 6) / (2 * extent);
+        const turning = Math.sqrt(2 * currentEnergy);
+        const positive = solve(currentEnergy);
+        const wave = mirror(positive);
+        const panels = [
+          { name: 'potential', domain: potentialDomain, ticks: [0, 2, 4], title: 'V、E（无量纲）' },
+          { name: 'wave', domain: waveDomain, ticks: [-2, 0, 1, 3], title: '偶态试射解 ψ（未归一化）' }
+        ];
+        panels.forEach(panel => {
+          const svg = element('l12-' + panel.name + '-chart');
+          const frame = element('l12-' + panel.name + '-frame');
+          const axes = element('l12-' + panel.name + '-axes');
+          const regions = element('l12-' + panel.name + '-regions');
+          const yScale = value => bottom - (value - panel.domain[0]) * (bottom - top) / (panel.domain[1] - panel.domain[0]);
+          svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+          svg.setAttribute('height', height);
+          frame.setAttribute('x', left);
+          frame.setAttribute('y', top);
+          frame.setAttribute('width', right - left);
+          frame.setAttribute('height', bottom - top);
+          axes.replaceChildren();
+          regions.replaceChildren();
+          add(regions, 'rect', { x: left, y: top, width: xScale(-turning) - left, height: bottom - top, fill: 'var(--muted)', opacity: .52 });
+          add(regions, 'rect', { x: xScale(turning), y: top, width: right - xScale(turning), height: bottom - top, fill: 'var(--muted)', opacity: .52 });
+          [-turning, turning].forEach(x => add(regions, 'line', { x1: xScale(x), y1: top, x2: xScale(x), y2: bottom, stroke: 'var(--border)', 'stroke-width': 1 }));
+          panel.ticks.forEach(tick => {
+            add(axes, 'line', { x1: left, y1: yScale(tick), x2: right, y2: yScale(tick), stroke: 'var(--border)', 'stroke-width': 1, opacity: tick === 0 ? .9 : .35 });
+            add(axes, 'text', { x: left - 10, y: yScale(tick) + 4, 'text-anchor': 'end', class: 'tabular-nums' }, tick);
+          });
+          const xTicks = width < 420 ? [-3, 0, 3] : [-3, -2, -1, 0, 1, 2, 3];
+          xTicks.forEach((tick, index) => {
+            add(axes, 'line', { x1: xScale(tick), y1: bottom, x2: xScale(tick), y2: bottom + 4, stroke: 'var(--border)', 'stroke-width': 1 });
+            add(axes, 'text', { x: xScale(tick), y: bottom + 18, 'text-anchor': index === 0 ? 'start' : index === xTicks.length - 1 ? 'end' : 'middle', class: 'tabular-nums' }, tick);
+          });
+          add(axes, 'text', { x: left, y: 16, class: 'axis-title', 'data-axis': 'y', 'text-anchor': 'start' }, panel.title);
+          add(axes, 'text', { x: (left + right) / 2, y: height - 5, class: 'axis-title', 'data-axis': 'x', 'text-anchor': 'middle' }, '位置 x（无量纲）');
+          if (panel.name === 'potential') {
+            element('l12-potential-curve').setAttribute('d', potentialSamples.map((p, i) => `${i ? 'L' : 'M'}${xScale(p.x).toFixed(2)},${yScale(p.value).toFixed(2)}`).join(' '));
+            element('l12-energy-line').setAttribute('d', `M${left + 2},${yScale(currentEnergy).toFixed(2)} L${right - 2},${yScale(currentEnergy).toFixed(2)}`);
+            const points = element('l12-turning-points');
+            const labels = element('l12-potential-labels');
+            points.replaceChildren();
+            labels.replaceChildren();
+            [-turning, turning].forEach((x, index) => {
+              add(points, 'circle', { cx: xScale(x), cy: yScale(currentEnergy), r: 3.5, fill: 'var(--viz-series-1)' });
+              add(labels, 'text', { x: xScale(x) + (index === 0 ? -6 : 6), y: yScale(currentEnergy) - 9, 'text-anchor': index === 0 ? 'end' : 'start' }, index === 0 ? '−xₜ' : '+xₜ');
+            });
+            add(labels, 'text', { x: (left + xScale(-turning)) / 2, y: top + 17, 'text-anchor': 'middle' }, '禁阻区');
+            add(labels, 'text', { x: xScale(0), y: top + 17, 'text-anchor': 'middle' }, '允许区');
+            add(labels, 'text', { x: (xScale(turning) + right) / 2, y: top + 17, 'text-anchor': 'middle' }, '禁阻区');
+            add(labels, 'text', { x: xScale(2.48) - 8, y: yScale(2.48 * 2.48 / 2) + 5, 'text-anchor': 'end' }, 'V');
+            add(labels, 'text', { x: right - 6, y: yScale(currentEnergy) - 8, 'text-anchor': 'end' }, 'E');
+          } else {
+            element('l12-wave-curve').setAttribute('d', wave.map((p, i) => `${i ? 'L' : 'M'}${xScale(p.x).toFixed(2)},${yScale(p.psi).toFixed(2)}`).join(' '));
+          }
+          fitLabels(svg, width);
+        });
+        element('l12-energy-value').value = currentEnergy.toFixed(3);
+        control.setAttribute('aria-valuetext', currentEnergy.toFixed(3));
+        element('l12-endpoint-value').textContent = signed(positive[positive.length - 1].psi);
+        element('l12-potential-desc').textContent = `无量纲势能为位置平方的一半。试射能量为${currentEnergy.toFixed(3)}，经典转折点为正负${turning.toFixed(3)}。转折点之间是允许区，两侧是禁阻区。`;
+        element('l12-wave-desc').textContent = `同一偶态初值：波函数在零点为一、导数为零。未归一化试射解的显示范围为负三到三；右端值为${positive[positive.length - 1].psi.toFixed(4)}，右端斜率为${positive[positive.length - 1].slope.toFixed(4)}。`;
+      }
+      control.addEventListener('input', () => {
+        if (animation !== null) cancelAnimationFrame(animation);
+        animation = null;
+        currentEnergy = Number(control.value) / 1000;
+        draw();
+      });
+      element('l12-exact-button').addEventListener('click', () => {
+        if (animation !== null) cancelAnimationFrame(animation);
+        control.value = '500';
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          currentEnergy = .5;
+          animation = null;
+          draw();
+          return;
+        }
+        const startEnergy = currentEnergy;
+        const startTime = performance.now();
+        function advance(time) {
+          const fraction = Math.min(1, (time - startTime) / 180);
+          const eased = 1 - Math.pow(1 - fraction, 3);
+          currentEnergy = startEnergy + (.5 - startEnergy) * eased;
+          draw();
+          if (fraction < 1) animation = requestAnimationFrame(advance);
+          else animation = null;
+        }
+        animation = requestAnimationFrame(advance);
+      });
+      let lastWidth = root.getBoundingClientRect().width;
+      new ResizeObserver(([entry]) => {
+        const width = entry.contentRect.width;
+        if (width !== lastWidth && width > 0) { lastWidth = width; draw() }
+      }).observe(root);
+      draw();
+    })();
+  </script>
+</div>
+<script>
+(() => {
+  if (parent === window) return;
+  let previous = 0;
+  const report = () => {
+    const size = document.body.offsetHeight;
+    if (size > 0 && size !== previous) {
+      previous = size;
+      parent.postMessage({size}, '*');
+    }
+  };
+  new ResizeObserver(report).observe(document.body);
+  report();
+})();
+</script>
+</body>
+</html>

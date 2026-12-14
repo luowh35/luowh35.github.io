@@ -1,0 +1,1009 @@
+[
+  {
+    "type": "note",
+    "id": "lec-01",
+    "course": "qm",
+    "lesson": "1",
+    "title": "线性、复数与量子叠加",
+    "summary": "同样制备的单个光子，为什么通过偏振片时结果有随机性，在干涉仪里又能每次都走向同一出口？",
+    "date": "",
+    "rank": 1,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/quantum-mechanics-as-a-framework/",
+    "sections": [
+      {
+        "no": "1.1",
+        "name": "量子力学的框架与线性",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/quantum-mechanics-as-a-framework/"
+      },
+      {
+        "no": "1.2",
+        "name": "线性、非线性与薛定谔方程",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/linearity-and-nonlinear-theories/"
+      },
+      {
+        "no": "1.3",
+        "name": "复数为何不可少",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/necessity-of-complex-numbers/"
+      },
+      {
+        "no": "1.4",
+        "name": "光子与测量的随机性",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/photons-and-the-loss-of-determinism/"
+      },
+      {
+        "no": "1.5",
+        "name": "叠加与马赫–曾德尔干涉仪",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/the-nature-of-superposition/"
+      }
+    ],
+    "body": "## 1.1 线性的检验方法\n\n给一根弦的两个振动模式各拍一段录像。把每个时刻的位移逐点相加，得到的新运动是否仍满足弦的运动方程？这就是叠加原理（superposition principle）的一个直观检验。\n\n量子力学提供了一套描述状态、演化和测量的框架。给定具体系统后，要先选定控制演化的算符。检验算符 $L$ 是否线性，只需看任意常数 $a,b$ 与任意允许的函数 $f,g$ 是否满足\n\n$$L(af+bg)=aL(f)+bL(g).$$\n\n若 $Lf=Lg=0$，它们的线性组合也满足原方程。这里方程右边的零很重要。若两个解都对应同一个非零驱动力，直接相加会让驱动力也加倍。\n\n## 1.2 势能是二次函数，方程依然可以线性\n\n固定势场中的含时薛定谔方程（Schrödinger equation）写成\n\n$$i\\hbar\\partial_t\\psi=\\hat H\\psi.$$\n\n把左右两边移到一起，得到 $L=i\\hbar\\partial_t-\\hat H$。若哈密顿算符 $\\hat H$ 对波函数线性，两个解相加后依旧满足方程。即使势能是 $V(x)=kx^2/2$，它作用在 $\\psi$ 上也只是乘以给定函数 $V(x)$。检验线性时要盯住未知量 $\\psi$。若出现 $\\psi^2$，代入两个解的和就会产生交叉项 $2\\psi_1\\psi_2$。\n\n## 1.3 复数给概率幅一个方向\n\n在复平面内，$z=re^{i\\phi}$ 可以画成长度为 $r$、方位角为 $\\phi$ 的向量。单独看它的模平方 $z^*z=r^2$，角度消失了。把两个概率幅先相加再取模平方，夹角便会进入结果。两个长度相同、方向相反的幅可以完全抵消。若一开始就丢掉相位，这个预言也会丢失。\n\n## 1.4 偏振片与单次测量\n\n让线偏振光与理想偏振片的透射轴成 $\\alpha$ 角。电场在透射方向上的投影为原来的 $\\cos\\alpha$ 倍，透射的强度比例为 $\\cos^2\\alpha$。现在把光源调弱，逐个发送频率相同的光子。透过的光子频率不变，每个仍携带完整的能量 $h\\nu$。于是同一个强度比例对应单光子通过的概率。\n\n当 $\\alpha=45^\\circ$ 时，重复许多次大约有一半通过。对某一次测量，量子态给出的是概率分布。即使已知初态，这次结果也未必唯一。\n\n## 1.5 两条路径与一个暗出口\n\n在马赫–曾德尔干涉仪（Mach–Zehnder interferometer）中，第一块分束器让两条路径都有概率幅，第二块把它们重新合并。调好相位后，两条路径通向某个出口的幅恰好相反。那个出口会一直保持暗，即便每次只有一个光子在装置内。\n\n若在中途做一次能完全区分两条路径的测量，会破坏两路之间的相干性，暗出口也可能出现计数。只讲光子随机选一条路，就无法同时解释中途测量与完整干涉这两种实验。"
+  },
+  {
+    "type": "note",
+    "id": "lec-02",
+    "course": "qm",
+    "lesson": "2",
+    "title": "从叠加态到单光子干涉",
+    "summary": "两条路径的概率都不变，仅改变相位，为什么能让探测结果完全反转？",
+    "date": "",
+    "rank": 1,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/more-on-superposition/",
+    "sections": [
+      {
+        "no": "2.1",
+        "name": "光子的叠加态与自旋态",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/more-on-superposition/"
+      },
+      {
+        "no": "2.2",
+        "name": "量子纠缠",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/entanglement/"
+      },
+      {
+        "no": "2.3",
+        "name": "马赫–曾德尔干涉仪与分束器",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/mach-zehnder-interferometers-and-beam-splitters/"
+      },
+      {
+        "no": "2.4",
+        "name": "两条路径的干涉",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/interferometer-and-interference/"
+      },
+      {
+        "no": "2.5",
+        "name": "埃利楚尔–威德曼无相互作用测量",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/elitzur-vaidman-bombs/"
+      }
+    ],
+    "body": "## 2.1 用两个复数描述一个光子\n\n选水平和竖直偏振态 $|H\\rangle,|V\\rangle$ 作为一组正交基。固定传播方向和频率后，单光子的一般纯偏振态可以写成\n\n$$|\\psi\\rangle=a|H\\rangle+b|V\\rangle,\\qquad |a|^2+|b|^2=1.$$\n\n两个复数包含四个实参数。归一化去掉一个，整体相位再去掉一个，留下两项的相对大小和相对相位。系数 $(1,1)/\\sqrt2$ 与 $(1,-1)/\\sqrt2$ 在水平和竖直方向的测量概率完全相同，沿对角线偏振方向测量却能把两态分开。\n\n自旋为 $1/2$ 的粒子也能用两个复系数表示。换成沿 $z$ 轴的自旋向上、向下这组基，系数模平方就给出相应的测量概率。两种系统共享同一套线性代数，实验中测量的物理量各有含义。\n\n## 2.2 纠缠要看联合状态\n\n考虑两个光子的联合态\n\n$$|\\Psi\\rangle=\\frac{|HH\\rangle+|VV\\rangle}{\\sqrt2}.$$\n\n若它能写成两个单光子态的乘积，展开 $(a|H\\rangle+b|V\\rangle)(c|H\\rangle+d|V\\rangle)$ 后，$ac$ 和 $bd$ 必须同时非零。这样 $ad$ 和 $bc$ 也必定非零，与原式中没有 $HV$ 和 $VH$ 的事实冲突。无法分解为乘积的这种纯态具有纠缠（entanglement）。\n\n分别测两个光子的水平或竖直偏振，每个光子的结果都随机，但两边一定相同。仅凭这一组同向关联还不能验证纠缠，因为随机混合 $HH$ 与 $VV$ 也会给出相同计数。换基测量才能检验两项间的相干性。\n\n## 2.3 分束器怎样分配概率幅\n\n在理想的等分分束器上，两路出射幅的模都是 $1/\\sqrt2$。反射和透射还会引入相位。把固定相位吸收到路径基底中，可以用如下变换描述第二块分束器，\n\n$$|A\\rangle\\mapsto\\frac{|0\\rangle+|1\\rangle}{\\sqrt2},\\qquad |B\\rangle\\mapsto\\frac{|0\\rangle-|1\\rangle}{\\sqrt2}.$$\n\n两列彼此正交且各自归一，所以任意输入态的总概率都保持不变。若把第二列的负号随意改成正号，两个不同输入就会变成同一个输出，破坏这一性质。\n\n## 2.4 两个出口如何交换亮暗\n\n设汇合前的状态是 $(|A\\rangle+e^{i\\phi}|B\\rangle)/\\sqrt2$。将上面的变换分别作用于两项，两个出口的幅为 $(1\\pm e^{i\\phi})/2$。取模平方得到\n\n$$P_0=\\cos^2(\\phi/2),\\qquad P_1=\\sin^2(\\phi/2).$$\n\n两者之和始终为一。改变一路的光程，只会让计数在出口间重新分配。相位差从零增加到 $\\pi$ 时，原来的暗口变为亮口。\n\n## 2.5 无相互作用测量\n\n先调到出口 1 完全暗，再考虑一路放入理想吸收体的思想实验。光子有一半概率被吸收。若未被吸收，它只能从另一路抵达第二块分束器，缺少抵消所需的另一项，于是两个出口各占剩余概率的一半。\n\n对每个入射光子，暗口出现计数的概率为 $1/2\\times1/2=1/4$。在理想条件下，这次计数能确认吸收体存在，而且这个光子没有被吸收。亮口计数则无法给出同样的结论，因为没有吸收体时亮口也会响应。"
+  },
+  {
+    "type": "note",
+    "id": "lec-03",
+    "course": "qm",
+    "lesson": "3",
+    "title": "光子与物质波",
+    "summary": "光怎样传递能量和动量，电子的动量又如何决定它的波长？",
+    "date": "",
+    "rank": 1,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/the-photoelectric-effect/",
+    "sections": [
+      {
+        "no": "3.1",
+        "name": "光电效应",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/the-photoelectric-effect/"
+      },
+      {
+        "no": "3.2",
+        "name": "普朗克常数的量纲与康普顿波长",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/units-of-h-and-compton-wavelength-of-particles/"
+      },
+      {
+        "no": "3.3",
+        "name": "康普顿散射",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/compton-scattering/"
+      },
+      {
+        "no": "3.4",
+        "name": "德布罗意的物质波假说",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/de-broglie2019s-proposal/"
+      }
+    ],
+    "body": "## 3.1 光电效应的两种调节方式\n\n把单色光照在金属表面，再用反向电压阻止逸出的电子抵达收集极。电流刚降为零时，遏止电压（stopping potential）的大小 $V_s$ 给出最快电子的动能 $K_{\\max}=eV_s$，其中 $e$ 是元电荷。\n\n在单光子过程里，每个光子携带能量 $h\\nu$。一个电子从金属表面逸出至少要付出逸出功 $W$。能量守恒给出\n\n$$eV_s=K_{\\max}=h\\nu-W,\\qquad \\nu_0=\\frac{W}{h}.$$\n\n测一系列频率，把 $V_s$ 对 $\\nu$ 作图，直线斜率给出 $h/e$，横轴截距给出阈频 $\\nu_0$。在阈频以上固定频率、提高光强，每秒到达的光子更多，饱和光电流随之增大，最大动能保持不变。若频率太低，普通单光子吸收无法让电子逸出。\n\n## 3.2 普朗克常数给出的长度尺度\n\n从 $E=h\\nu$ 读出 $h$ 的单位为能量乘时间，等价于动量乘长度。把 $h$ 除以具有动量量纲的 $mc$，就得到质量为 $m$ 的粒子的康普顿波长（Compton wavelength），\n\n$$\\lambda_C=\\frac{h}{mc}.$$\n\n对电子，这个长度约为 $2.43\\,\\mathrm{pm}$。若公式分子换成 $\\hbar=h/(2\\pi)$，得到的就是约化康普顿波长，两者相差 $2\\pi$。这里 $mc$ 由粒子的静质量决定，即便电子初始静止，康普顿波长也有确定的数值。\n\n## 3.3 从反冲动量得到波长改变\n\n一束 X 射线与初始静止的自由电子散射。入射和出射光子的能量分别是 $E,E'$，两传播方向夹角为 $\\theta$。光子动量大小是能量除以光速。用动量守恒求出电子的反冲动量，再用能量守恒求出反冲电子的总能量，\n\n$$p_e^2c^2=E^2+E'^2-2EE'\\cos\\theta.$$\n\n$$E_e=m_ec^2+E-E'.$$\n\n代入 $E_e^2=m_e^2c^4+p_e^2c^2$，两边消去静能平方与两个光子能量的平方项，得到 $m_ec^2(E-E')=EE'(1-\\cos\\theta)$。除以 $EE'$ 再换成波长，\n\n$$\\lambda'-\\lambda=\\frac{h}{m_ec}(1-\\cos\\theta).$$\n\n散射方向偏转越大，反冲电子带走的能量越多。转过直角时，光子波长增加一个电子康普顿波长。完全反向时增量是它的两倍。这里固定角度所确定的是波长差，能量差还取决于入射光的能量。\n\n实际靶材中还可能出现波长几乎不变的散射峰。若散射时整个原子一起反冲，承担动量的质量比单个电子大得多，对应的波长位移就可能小到仪器无法分辨。\n\n## 3.4 从光的动量到电子的波长\n\n光子既有频率和波长，也有能量和动量。德布罗意把这种对应推广到有质量的粒子，提出物质波（matter wave）关系\n\n$$\\lambda_{\\mathrm{dB}}=\\frac{h}{|p|},\\qquad \\mathbf p=\\hbar\\mathbf k.$$\n\n一个电子从静止出发，经电压 $U$ 加速，在非相对论近似下有 $p^2/(2m_e)=eU$，因而物质波长随 $1/\\sqrt{U}$ 变化。取 $U=100\\,\\mathrm V$，波长约为 $0.123\\,\\mathrm{nm}$，与晶体原子间距处在同一尺度。改变加速电压便能改变衍射图样，而电子本身的康普顿波长保持不变。"
+  },
+  {
+    "type": "note",
+    "id": "lec-04",
+    "course": "qm",
+    "lesson": "4",
+    "title": "物质波、群速度与波包",
+    "summary": "自由粒子对应一列波，究竟是波峰的速度还是波包的速度与粒子速度相同？",
+    "date": "",
+    "rank": 1,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/de-broglie-wavelength-in-different-frames/",
+    "sections": [
+      {
+        "no": "4.1",
+        "name": "不同参考系中的德布罗意波长",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/de-broglie-wavelength-in-different-frames/"
+      },
+      {
+        "no": "4.2",
+        "name": "普通波的伽利略变换",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/galilean-transformation-of-ordinary-waves/"
+      },
+      {
+        "no": "4.3",
+        "name": "物质波的频率",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/the-frequency-of-a-matter-wave/"
+      },
+      {
+        "no": "4.4",
+        "name": "群速度与驻相近似",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/group-velocity-and-stationary-phase-approximation/"
+      },
+      {
+        "no": "4.5",
+        "name": "波包的运动",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/motion-of-a-wave-packet/"
+      },
+      {
+        "no": "4.6",
+        "name": "自由粒子的波函数",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/the-wave-for-a-free-particle/"
+      }
+    ],
+    "body": "## 4.1 换个参考系，物质波的波长会变\n\n设一个质量为 $m$ 的粒子在实验室以速度 $v$ 沿直线运动，另一个观察者以速度 $V$ 沿同方向运动。按非相对论力学，第二位观察者测到 $p'=m(v-V)$。由德布罗意关系，\n\n$$k'=\\frac{p'}{\\hbar}=k-\\frac{mV}{\\hbar}.$$\n\n若观察者恰好与粒子同速，就会得到 $k'=0$。对应的平面波没有空间相位起伏。两个观察者竟会对同一粒子的波峰间距给出不同答案，理解这一点要先看看普通波。\n\n## 4.2 普通波的伽利略变换\n\n考虑绳上的横波 $y(x,t)=A\\cos(kx-\\omega t)$。沿绳移动的观察者采用 $x'=x-Vt$ 和 $t'=t$。把 $x=x'+Vt'$ 代回波的相位，\n\n$$kx-\\omega t=kx'-(\\omega-kV)t'.$$\n\n新观察者测到的频率改变，波数仍为 $k$。同一时刻拍张照片，两人可以直接数出相邻绳峰之间的距离。相比之下，物质波的复振幅无法像绳的位移那样直接读取。改变参考系时，波函数允许多出随位置变化的相位，因而波数可以改变。\n\n## 4.3 由能量确定物质波的频率\n\n采用 $E=\\hbar\\omega$ 和 $p=\\hbar k$，再代入自由粒子的非相对论动能 $E=p^2/(2m)$，得到色散关系（dispersion relation）\n\n$$\\omega(k)=\\frac{\\hbar k^2}{2m}.$$\n\n跟踪一个固定相位点，令 $kx-\\omega t$ 保持不变，它的速度就是相速度（phase velocity）$\\omega/k=p/(2m)$。这个值只有粒子速度的一半。要找出粒子如何移动，还需构造能在空间中定位的波。\n\n## 4.4 驻相近似与群速度\n\n取一组波数集中在 $k_0$ 附近、起初在原点同相的平面波，相加得到波包（wave packet），\n\n$$\\psi(x,t)=\\int A(k)e^{i[kx-\\omega(k)t]}\\,dk.$$\n\n若附近的 $k$ 稍有变化，相位就转过很大角度，许多复振幅相加便会互相抵消。相位对波数的导数接近零时，各项较容易同向叠加。这是驻相近似（stationary phase approximation）的直觉。令 $x-t\\omega'(k_0)=0$，便找到波包中心近似遵循的运动规律。\n\n## 4.5 波包为什么能跟着粒子走\n\n把 $\\omega(k)$ 在 $k_0$ 附近展开到一阶。所有分量共享载波相位，余下的相位为 $(k-k_0)(x-v_gt)$，因而包络的自变量整体变为 $x-v_gt$。这里的群速度（group velocity）为\n\n$$v_g=\\left.\\frac{d\\omega}{dk}\\right|_{k_0}=\\frac{\\hbar k_0}{m}=\\frac{p_0}{m}.$$\n\n这就是中心动量对应的粒子速度。保留二阶项后，不同波数分量的速度差会逐渐改变包络，所以刚才的整体平移近似有时间限制。\n\n## 4.6 自由粒子为什么用复指数\n\n尝试用两列方向相反、能量相同的实余弦波构成驻波，相加得到 $2\\cos(kx)\\cos(\\omega t)$。当 $\\omega t=\\pi/2$ 时，它在整个空间同时消失，无法表示总概率始终为一的粒子。\n\n采用统一的复指数约定，正反两个方向的动量相反，能量却相同。于是\n\n$$e^{i(kx-\\omega t)}+e^{i(-kx-\\omega t)}=2\\cos(kx)e^{-i\\omega t}.$$\n\n时间因子的模始终为一。空间中某些位置可以一直是节点，整个波函数却不会在某一时刻突然处处变成零。"
+  },
+  {
+    "type": "note",
+    "id": "lec-05",
+    "course": "qm",
+    "lesson": "5",
+    "title": "算符与薛定谔方程",
+    "summary": "如何从一列平面波读出动量和能量，再用波函数预言在哪里能找到粒子？",
+    "date": "",
+    "rank": 1,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/momentum-operator-energy-operator-and-a-differential-equation/",
+    "sections": [
+      {
+        "no": "5.1",
+        "name": "动量算符、能量算符与微分方程",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/momentum-operator-energy-operator-and-a-differential-equation/"
+      },
+      {
+        "no": "5.2",
+        "name": "自由粒子的薛定谔方程",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/free-schroedinger-equation/"
+      },
+      {
+        "no": "5.3",
+        "name": "一般薛定谔方程与位置动量对易子",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/the-general-schroedinger-equation/"
+      },
+      {
+        "no": "5.4",
+        "name": "对易子、矩阵与三维薛定谔方程",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/commutators-matrices-and-3-dimensional-schroedinger-equation/"
+      },
+      {
+        "no": "5.5",
+        "name": "波函数的概率诠释",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/interpretation-of-the-wavefunction/"
+      }
+    ],
+    "body": "## 5.1 用微分读出动量和能量\n\n一维自由粒子的平面波写作 $\\psi=Ae^{i(px-Et)/\\hbar}$。动量控制相位随空间变化的快慢，能量控制相位随时间变化的快慢。对指数函数求偏导，可以把两者分别取出来。\n\n$$\\frac{\\partial\\psi}{\\partial x}=\\frac{ip}{\\hbar}\\psi,\\qquad \\frac{\\partial\\psi}{\\partial t}=-\\frac{iE}{\\hbar}\\psi.$$\n\n把常数移到左边，得到 $\\hat p=-i\\hbar\\partial_x$ 和能量对应的微分运算 $i\\hbar\\partial_t$。平面波满足 $\\hat p\\psi=p\\psi$，作用后只是原函数的常数倍，这就是动量本征态。对于含有多个动量的波包，算符仍能作用，却通常无法提取一个共同的动量本征值。\n\n例如把动量相反、大小相同的两个态等权叠加，平均动量为零。重复测量会得到两个相反的非零值，单次测量不会给出平均值零。区分本征值与期望值，正好能解释这个结果。\n\n## 5.2 自由粒子的演化方程\n\n自由粒子满足 $E=p^2/(2m)$。让动量算符作用两次，平面波就会带出因子 $p^2$。将能量和动量的关系转写为\n\n$$i\\hbar\\partial_t\\psi=-\\frac{\\hbar^2}{2m}\\partial_x^2\\psi.$$\n\n这就是自由薛定谔方程。它对 $\\psi$ 线性，因此任意满足各自色散关系的平面波都能叠加成解。给定初始波包，可以先用傅里叶展开得到不同波数的系数，让每个分量各自乘以 $e^{-i\\hbar k^2t/(2m)}$，再把它们加回来。不同分量积累的相位不同，波包形状会随时间改变。\n\n## 5.3 加入势能，检查运算次序\n\n对于给定的实标量势 $V(x,t)$，哈密顿算符为 $\\hat H=\\hat p^2/(2m)+V(x,t)$，含时方程写作 $i\\hbar\\partial_t\\psi=\\hat H\\psi$。位置算符 $\\hat x$ 把函数乘以 $x$，动量算符则要求导。拿同一个可微函数 $f$ 试算两种顺序，\n\n$$\\hat x\\hat p f=-i\\hbar xf',\\qquad \\hat p\\hat x f=-i\\hbar(f+xf').$$\n\n第二次计算要对乘积使用求导法则，多出一项。两式相减就得到对易子（commutator）$[\\hat x,\\hat p]=i\\hbar I$，其中 $I$ 是恒等算符。\n\n## 5.4 从矩阵到三维空间\n\n矩阵乘法也依赖顺序，但用有限维矩阵精确实现上式会碰到困难。对任意两个同阶有限矩阵，$\\mathrm{tr}(AB)=\\mathrm{tr}(BA)$，因此对易子的迹总为零。右边若是 $N$ 维的 $i\\hbar I$，迹却是 $i\\hbar N$。这提醒我们，连续空间里的位置与动量需要无限维描述。\n\n在三维里，沿 $y$ 求导不会碰到乘在前面的 $x$，所以不同方向的位置和动量互相对易。三个方向的动能相加给出\n\n$$i\\hbar\\partial_t\\psi=\\left(-\\frac{\\hbar^2}{2m}\\nabla^2+V\\right)\\psi.$$\n\n## 5.5 从波函数得到实验结果\n\n按玻恩诠释（Born interpretation），$\\rho(\\mathbf r,t)=|\\psi(\\mathbf r,t)|^2$ 是位置概率密度。要计算在区域 $D$ 内发现粒子的概率，应对体积积分，\n\n$$P(D,t)=\\int_D|\\psi(\\mathbf r,t)|^2\\,d^3r.$$\n\n把区域扩展到整个空间，归一化态的积分应为一。若某处密度近似均匀，取样体积缩小一半，探测概率也约减半。平面波的模平方处处相同，在无限空间无法直接归一化。用它展开可归一化的波包，才能给出有限区域内的实际概率。"
+  },
+  {
+    "type": "note",
+    "id": "lec-06",
+    "course": "qm",
+    "lesson": "6",
+    "title": "概率守恒与概率流",
+    "summary": "初始时总概率等于一，薛定谔方程如何让它一直等于一，又允许粒子从一处移向另一处？",
+    "date": "",
+    "rank": 6,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/normalizable-wavefunctions-and-the-question-of-time-evolution/",
+    "sections": [
+      {
+        "no": "6.1",
+        "name": "可归一化的波函数与时间演化",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/normalizable-wavefunctions-and-the-question-of-time-evolution/"
+      },
+      {
+        "no": "6.2",
+        "name": "哈密顿量的厄米性为何保证总概率守恒",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/is-probability-conserved-hermiticity-of-the-hamiltonian/"
+      },
+      {
+        "no": "6.3",
+        "name": "从局部守恒读出概率流",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/probability-current-and-current-conservation/"
+      },
+      {
+        "no": "6.4",
+        "name": "三维概率流与守恒",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/three-dimensional-current-and-conservation/"
+      }
+    ],
+    "body": "## 6.1 可归一化的波函数与时间演化\n\n上一讲把波函数 $\\Psi(x,t)$ 解释成概率振幅（probability amplitude）。在一维，$\\rho=|\\Psi|^2$ 是概率密度，只有对某段区间积分，才得到在那里找到粒子的概率。若初始函数 $f$ 满足\n\n$$0<N=\\int_{-\\infty}^{\\infty}|f(x)|^2\\,dx<\\infty,$$\n\n取 $\\Psi(x,0)=f(x)/\\sqrt N$ 就完成了归一化。无限直线上的单个平面波模长处处相同，积分发散，只能当作构造波包的基函数。\n\n初态定好后，含时薛定谔方程 $i\\hbar\\partial_t\\Psi=\\hat H\\Psi$ 就决定了后续演化。若每一时刻都得手动重调振幅，这套概率解释就有问题了。\n\n例如把粒子制备在原点附近，取 $f(x)=e^{-|x|/a}$，其中 $a>0$ 表示长度。密度正比于 $e^{-2|x|/a}$，两侧各自的积分为 $a/2$，故波函数前应乘 $1/\\sqrt a$。在 $[-a,a]$ 内找到它的概率为 $1-e^{-2}$。这里的指数因子之所以多了一个二，正是因为算概率时要取模平方。\n\n## 6.2 哈密顿量的厄米性为何保证总概率守恒\n\n记内积 $(f,g)=\\int f^*g\\,dx$。厄米共轭（Hermitian adjoint）由 $(f,\\hat H g)=(\\hat H^\\dagger f,g)$ 定义。对总概率求导时，内积左边的因子要取复共轭，所以两项符号相反。\n\n$$\\frac{d}{dt}(\\Psi,\\Psi)=\\frac{i}{\\hbar}\\big[(\\hat H\\Psi,\\Psi)-(\\Psi,\\hat H\\Psi)\\big].$$\n\n只要 $\\hat H^\\dagger=\\hat H$，两项就相消。对质量为 $m$ 的粒子，哈密顿量为 $-\\hbar^2\\partial_x^2/(2m)+V$。实势 $V$ 取共轭后不变。动能项需要分部积分两次，才能将二阶导数移到另一个函数上。这里要用到边界条件，例如波函数及其一阶导数在无穷远足够快地衰减。\n\n总概率守恒只告诉我们所有位置的变化加起来为零。若原点附近的概率下降，能否进一步证明这部分概率确实穿过了邻近的边界？这需要在做全空间积分之前保留位置依赖。\n\n## 6.3 从局部守恒读出概率流\n\n把 $\\partial_t\\rho$ 按乘积法则展开，代入薛定谔方程和它的复共轭。实势项相消，剩下的二阶导数恰好能凑成一个全导数。\n\n$$\\partial_t\\rho=\\frac{i\\hbar}{2m}(\\Psi^*\\partial_x^2\\Psi-\\Psi\\partial_x^2\\Psi^*)=-\\partial_x j.$$\n\n$$j=\\frac{\\hbar}{m}\\operatorname{Im}(\\Psi^*\\partial_x\\Psi).$$\n\n这就是概率流（probability current）。在区间 $[a,b]$ 上积分，得到 $dP_{[a,b]}/dt=j(a)-j(b)$。例如两端都有向右的流，左端流入比右端流出多，区间里的概率就会上升。\n\n若写 $\\Psi=R e^{i\\theta}$，其中 $R$ 为实振幅，则 $j=\\rho\\hbar\\partial_x\\theta/m$。给同一个实波包分别乘上 $e^{ikx}$ 和 $e^{-ikx}$，瞬间密度图完全相同，概率流却反向。空间相位保存了密度图中看不到的信息。\n\n还可以从量纲检查流的含义。一维密度的单位是长度的倒数，$\\hbar k/m$ 的单位是速度，相乘给出每单位时间穿过某点的净概率。即便某处的密度很大，左右流动若恰好抵消，净流也能为零。\n\n## 6.4 三维概率流与守恒\n\n三维中把导数换成梯度，得到 $\\mathbf j=(\\hbar/m)\\operatorname{Im}(\\Psi^*\\nabla\\Psi)$。连续性方程（continuity equation）为 $\\partial_t\\rho+\\nabla\\cdot\\mathbf j=0$。对固定区域 $\\Omega$ 积分，用散度定理得到\n\n$$\\frac{d}{dt}\\int_\\Omega\\rho\\,d^3r=-\\oint_{\\partial\\Omega}\\mathbf j\\cdot d\\mathbf S.$$\n\n面积矢量指向外侧，负号表示净流出使内部概率减少。取整个空间并让无穷远处的净通量消失，就回到了本讲开头的总概率守恒。"
+  },
+  {
+    "type": "note",
+    "id": "lec-07",
+    "course": "qm",
+    "lesson": "7",
+    "title": "波包的宽度、不确定度与自由展宽",
+    "summary": "为什么把粒子限制得越窄，动量就越分散，撤去束缚后波包也越容易变形？",
+    "date": "",
+    "rank": 7,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/wavepackets-and-fourier-representation/",
+    "sections": [
+      {
+        "no": "7.1",
+        "name": "波包与傅里叶表示",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/wavepackets-and-fourier-representation/"
+      },
+      {
+        "no": "7.2",
+        "name": "傅里叶变换的实值条件",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/reality-condition-in-fourier-transforms/"
+      },
+      {
+        "no": "7.3",
+        "name": "宽度与不确定度",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/widths-and-uncertainties/"
+      },
+      {
+        "no": "7.4",
+        "name": "波形为什么会改变",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/shape-changes-in-a-wave/"
+      },
+      {
+        "no": "7.5",
+        "name": "自由粒子波包的时间演化",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/time-evolution-of-a-free-particle-wavepacket/"
+      }
+    ],
+    "body": "## 7.1 波包与傅里叶表示\n\n上一讲留下一个矛盾感。动量确定的平面波遍布整条直线，实验却能把粒子制备在很小的区域。办法是叠加一段波数不同的平面波，让它们在目标区域相长，在远处相消。这样得到的局域波形叫波包（wave packet）。\n\n用对称归一化的傅里叶变换（Fourier transform）写初态，\n\n$$\\Psi(x,0)=\\frac{1}{\\sqrt{2\\pi}}\\int_{-\\infty}^{\\infty}\\Phi(k)e^{ikx}\\,dk,$$\n\n$$\\Phi(k)=\\frac{1}{\\sqrt{2\\pi}}\\int_{-\\infty}^{\\infty}\\Psi(x,0)e^{-ikx}\\,dx.$$\n\n$\\Phi(k)$ 给出每个波数分量的复振幅。把整个波包向右平移 $a$，只需把它乘上 $e^{-ika}$。各分量大小完全没变，改变相对相位就足以改变它们相长的位置。\n\n## 7.2 傅里叶变换的实值条件\n\n对第一式取复共轭，再把积分变量从 $k$ 换成 $-k$，便得到 $\\Psi^*(x,0)$ 的傅里叶系数 $\\Phi^*(-k)$。根据展开的唯一性，初始波函数处处为实的充要条件是\n\n$$\\Phi(k)=\\Phi^*(-k).$$\n\n此时正负波数成对出现，大小相同。一般量子态可以是复函数，正负波数的权重也能不同。即使初态恰好为实，随后的时间演化通常也会使它变复。\n\n## 7.3 宽度与不确定度\n\n想象 $\\Phi$ 只在 $|k-k_0|\\le K$ 内为同一常数。把积分直接做完，得到\n\n$$\\Psi(x,0)\\propto e^{ik_0x}\\frac{\\sin(Kx)}{x}.$$\n\n主峰两侧的第一个零点在 $\\pm\\pi/K$。增大 $K$ 会把零点拉近，增大 $k_0$ 只会让空间相位转得更快。一个决定包络宽度，一个决定中心动量 $\\hbar k_0$。\n\n由此可估计，典型位置宽度与波数宽度成反比。这里量的是主峰宽度，这个例子的长尾甚至会使位置方差发散。用标准差定义的不确定度满足精确界 $\\Delta x\\,\\Delta p\\ge\\hbar/2$，不能从零点间距直接读出这个常数。\n\n## 7.4 波形为什么会改变\n\n每个分量随时间乘上 $e^{-i\\omega(k)t}$。令 $q=k-k_0$，在中心附近展开角频率，\n\n$$\\omega(k)\\simeq\\omega_0+v_g q+\\tfrac12\\omega''(k_0)q^2.$$\n\n常数项提供共同的时间相位。一次项和空间因子合成 $e^{iq(x-v_gt)}$，使包络以群速度（group velocity）$v_g=\\omega'(k_0)$ 平移。二次项给不同分量带来无法用一次平移抵消的相位差，包络因而逐渐变形。\n\n可以用相位差估算平移近似能撑多久。如果参与叠加的典型波数偏差是 $\\delta k$，当 $|\\omega''(k_0)|(\\delta k)^2 t/2$ 达到一弧度左右时，边缘分量相对中心分量的额外相位已经不可忽略，波形变化会变得明显。\n\n## 7.5 自由粒子波包的时间演化\n\n质量为 $m$ 的自由粒子有 $\\omega(k)=\\hbar k^2/(2m)$，上面的二次展开恰好精确。只要知道初态，就能先做傅里叶变换，再逐个分量推进时间，最后叠加。\n\n$$\\Psi(x,t)=\\int\\frac{dk}{\\sqrt{2\\pi}}\\Phi(k)e^{ikx-i\\hbar k^2t/(2m)}.$$\n\n例如初态正比于 $e^{-x^2/(4\\sigma^2)}e^{ik_0x}$，概率密度的初始标准差为 $\\sigma$。完成高斯积分后，中心按 $\\hbar k_0t/m$ 移动，宽度变为\n\n$$\\Delta x(t)=\\sigma\\sqrt{1+\\left(\\frac{\\hbar t}{2m\\sigma^2}\\right)^2}.$$\n\n即使 $k_0=0$，中心静止，波包仍会变宽。将初始宽度减半，宽度增长到原来 $\\sqrt 2$ 倍所需的时间就缩短为四分之一。"
+  },
+  {
+    "type": "note",
+    "id": "lec-08",
+    "course": "qm",
+    "lesson": "8",
+    "title": "动量空间与期望值的时间演化",
+    "summary": "怎样从一个位置波函数算出测量动量的概率，又怎样判断平均动量会不会随时间改变？",
+    "date": "",
+    "rank": 8,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/fourier-transforms-and-delta-functions/",
+    "sections": [
+      {
+        "no": "8.1",
+        "name": "傅里叶变换与狄拉克 δ 函数",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/fourier-transforms-and-delta-functions/"
+      },
+      {
+        "no": "8.2",
+        "name": "帕塞瓦尔恒等式与动量空间",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/parseval-identity/"
+      },
+      {
+        "no": "8.3",
+        "name": "三维傅里叶变换",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/three-dimensional-fourier-transforms/"
+      },
+      {
+        "no": "8.4",
+        "name": "算符的期望值",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/expectation-values-of-operators/"
+      },
+      {
+        "no": "8.5",
+        "name": "期望值怎样随时间改变",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/time-dependence-of-expectation-values/"
+      }
+    ],
+    "body": "## 8.1 傅里叶变换与狄拉克 δ 函数\n\n上一讲把波包展开成不同波数的平面波。现在想知道，能否把展开系数也看成描述某种测量结果的振幅？先固定时刻，省略时间参数。把 $\\Phi(k)$ 的表达式代回 $\\Psi(x)$，得到\n\n$$\\Psi(x)=\\int dx'\\,\\Psi(x')\\int\\frac{dk}{2\\pi}e^{ik(x-x')}.$$\n\n这个公式要能还原任意合适的波函数，内层积分就必须挑出 $x'=x$ 的值。这正是狄拉克 δ 函数（Dirac delta function）的作用。\n\n$$\\int\\frac{dk}{2\\pi}e^{ik(x-x')}=\\delta(x-x').$$\n\n这条等式按分布理解。可以先把波数截断到 $[-K,K]$，得到 $\\sin[K(x-x')]/[\\pi(x-x')]$，再考察它对光滑函数积分后的极限。\n\n## 8.2 帕塞瓦尔恒等式与动量空间\n\n现在展开 $\\Psi^*\\Psi$。两个波数 $k$ 和 $k'$ 的交叉项带有 $e^{i(k-k')x}$，对 $x$ 积分便产生 $2\\pi\\delta(k-k')$。两重波数积分因此化成一个，得到帕塞瓦尔恒等式（Parseval identity）。\n\n$$\\int |\\Psi(x)|^2\\,dx=\\int|\\Phi(k)|^2\\,dk.$$\n\n从 $k$ 换到真正测量的动量 $p=\\hbar k$，概率元必须保持相同。由于 $dk=dp/\\hbar$，动量空间（momentum space）的波函数应取\n\n$$\\widetilde\\Psi(p)=\\frac{1}{\\sqrt{\\hbar}}\\Phi(p/\\hbar).$$\n\n于是 $|\\widetilde\\Psi(p)|^2dp$ 给出动量落在小区间内的概率。漏掉根号下的 $\\hbar$，归一化和量纲都会出错。\n\n举个换算的例子。若波数以相同概率密度分布在 $[-K,K]$ 内，归一化给出 $|\\Phi|^2=1/(2K)$。对应的动量范围是 $[-\\hbar K,\\hbar K]$，密度变成 $1/(2\\hbar K)$。取原区间的右半边，两种写法算出的概率都是二分之一。坐标刻度改变，密度的数值也要随之调整。\n\n## 8.3 三维傅里叶变换\n\n三个坐标各贡献一个傅里叶因子，平面波的相位变为点积。\n\n$$\\Psi(\\mathbf r)=\\int\\frac{d^3p}{(2\\pi\\hbar)^{3/2}}\\,\\widetilde\\Psi(\\mathbf p)e^{i\\mathbf p\\cdot\\mathbf r/\\hbar}.$$\n\n这里 $d^3p=dp_x\\,dp_y\\,dp_z$。若只关心动量大小，就要把所有方向的概率加起来。在球坐标中体积元是 $p^2dp\\,d\\Omega$，还要计入球壳面积随半径增长的因素。\n\n## 8.4 算符的期望值\n\n重复制备相同的量子态，每次测一次动量，读数的统计平均趋向期望值（expectation value）$\\int p|\\widetilde\\Psi(p)|^2dp$。在位置空间，$-i\\hbar\\partial_x$ 作用在平面波上恰好产生因子 $p$。再用上一节的正交关系，就得到同一个平均值。\n\n$$\\langle p\\rangle=\\int\\Psi^*(-i\\hbar\\partial_x)\\Psi\\,dx.$$\n\n算符作用在右侧波函数上，结果仍是函数。和左侧的共轭波函数相乘并积分，才得到一个数。例如对动能分部积分，边界项消失时有\n\n$$\\langle T\\rangle=\\frac{\\hbar^2}{2m}\\int|\\partial_x\\Psi|^2\\,dx\\ge 0.$$\n\n正负动量对称的波包可以有零平均动量，同时有正的平均动能。\n\n## 8.5 期望值怎样随时间改变\n\n设算符 $\\hat Q$ 本身不显含时间。分别对内积两侧的波函数求导，代入薛定谔方程，用 $\\hat H$ 的厄米性移动左侧算符，得到\n\n$$\\frac{d\\langle Q\\rangle}{dt}=\\frac{i}{\\hbar}\\langle[\\hat H,\\hat Q]\\rangle.$$\n\n这个式子有一个直接的用处。如果两个算符对易，就可以在没有求出波函数的情况下，判断该物理量的期望值保持不变。\n\n对易子（commutator）$[A,B]=AB-BA$ 比较两种作用顺序。对于 $\\hat H=\\hat p^2/(2m)+V(x)$，利用乘积求导有 $[V,\\hat p]=i\\hbar V'$，所以 $d\\langle p\\rangle/dt=-\\langle V'(x)\\rangle$。自由粒子的平均动量守恒，这与上一讲波包逐渐展宽完全相容。"
+  },
+  {
+    "type": "note",
+    "id": "lec-09",
+    "course": "qm",
+    "lesson": "9",
+    "title": "厄米算符、测量与不确定度",
+    "summary": "已知一束粒子的平均动量为零，单次测量有可能永远测不到零吗？",
+    "date": "",
+    "rank": 9,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/expectation-value-of-hermitian-operators/",
+    "sections": [
+      {
+        "no": "9.1",
+        "name": "厄米算符的期望值",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/expectation-value-of-hermitian-operators/"
+      },
+      {
+        "no": "9.2",
+        "name": "本征函数为何正交",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/eigenfunctions-of-a-hermitian-operator/"
+      },
+      {
+        "no": "9.3",
+        "name": "完备性与测量公设",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/completeness-of-eigenvectors-and-measurement-postulate/"
+      },
+      {
+        "no": "9.4",
+        "name": "用圆环上的粒子检验测量规则",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/consistency-condition/"
+      },
+      {
+        "no": "9.5",
+        "name": "用标准差定义不确定度",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/defining-uncertainty/"
+      }
+    ],
+    "body": "## 9.1 厄米算符的期望值\n\n上一讲给出了从波函数算平均读数的方法。现在反过来问，一个算符要代表可观测量（observable），怎样保证平均读数为实数？\n\n记 $(f,g)=\\int f^*g\\,dx$。在满足相应边界条件的函数上，厄米算符（Hermitian operator）$\\hat Q$ 满足 $(f,\\hat Qg)=(\\hat Q f,g)$。因此对归一化态 $\\Psi$，\n\n$$\\langle Q\\rangle^*=(\\hat Q\\Psi,\\Psi)=(\\Psi,\\hat Q\\Psi)=\\langle Q\\rangle.$$\n\n这里要求的是积分结果为实。即使中间的函数 $\\Psi^*\\hat Q\\Psi$ 在某些位置为复数，也不矛盾。\n\n## 9.2 本征函数为何正交\n\n若 $\\hat Q u_n=q_n u_n$，算符作用只给原函数乘了一个数。对归一化的 $u_n$，期望值恰好为 $q_n$，所以本征值为实。再取两个本征函数，把 $\\hat Q$ 分别放在内积两侧，\n\n$$(u_m,\\hat Q u_n)=q_n(u_m,u_n)=q_m(u_m,u_n).$$\n\n只要 $q_n\\ne q_m$，两函数就必定正交。若同一个本征值对应多个线性无关的态，称为简并（degeneracy）。这时上式自动成立，在该子空间里可以另选一组正交归一基。\n\n## 9.3 完备性与测量公设\n\n先讨论离散谱，也就是读数可以逐个列出的情形。完备性（completeness）意味着任意允许的态都能由这些基函数展开。为写出概率，暂时假设各本征值都不简并。\n\n$$\\Psi=\\sum_n c_nu_n,\\qquad c_n=(u_n,\\Psi),\\qquad \\sum_n|c_n|^2=1.$$\n\n测量公设（measurement postulate）把数学展开与实验读数相连。测得 $q_n$ 的概率为 $|c_n|^2$，理想投影测量后系统处于相应本征态。若有简并，要把同一读数对应的概率相加，测后态为原态在该子空间的归一化投影。只知道读数，通常无法指定其中某一个基函数。\n\n## 9.4 用圆环上的粒子检验测量规则\n\n把展开式代入 $(\\Psi,\\hat Q\\Psi)$，正交性消去了不同基函数的交叉项，留下 $\\sum_n q_n|c_n|^2$。这与用测量概率计算平均值的结果一致。\n\n让质量为 $m$ 的粒子在周长 $L$ 的圆环上运动，$x$ 是沿环弧长。解 $-i\\hbar u'=pu$ 得 $u\\propto e^{ipx/\\hbar}$。绕行一圈回到同一点，要求 $e^{ipL/\\hbar}=1$，所以\n\n$$p_n=\\frac{2\\pi\\hbar n}{L},\\qquad u_n(x)=\\frac{e^{2\\pi inx/L}}{\\sqrt L},\\qquad n\\in\\mathbb Z.$$\n\n取 $\\Psi=(u_1+u_{-1})/\\sqrt2$。单次动量读数只有 $p_1$ 与 $-p_1$，各占一半。平均值为零，测到零的概率却也为零。\n\n这里还能看出复振幅和概率的区别。若把叠加中的加号改成减号，两个动量读数的权重完全不变，位置波形却从余弦变成了乘有虚数单位的正弦。在原点附近，原来的概率密度有峰，改动后出现了节点。测量动量得到的概率表丢掉了分量之间的相对相位，单靠这张表无法重建原来的空间分布。\n\n## 9.5 用标准差定义不确定度\n\n不确定度（uncertainty）描述相同制备下测量读数的离散程度。把每次读数与均值之差平方，再按概率取平均，\n\n$$(\\Delta Q)^2=\\sum_n|c_n|^2(q_n-\\langle Q\\rangle)^2=\\langle Q^2\\rangle-\\langle Q\\rangle^2.$$\n\n圆环例子中，$\\langle p^2\\rangle=p_1^2$，故 $\\Delta p=2\\pi\\hbar/L$。即使使用理想仪器，这种分散仍然存在。下一讲会看到，这个态的能量却可以完全确定。"
+  },
+  {
+    "type": "note",
+    "id": "lec-10",
+    "course": "qm",
+    "lesson": "10",
+    "title": "定态、边界条件与圆环上的自由粒子",
+    "summary": "波函数随时间改变，为什么所有不显含时间的可观测量都能有固定的统计分布？",
+    "date": "",
+    "rank": 10,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/uncertainty-and-eigenstates/",
+    "sections": [
+      {
+        "no": "10.1",
+        "name": "不确定度为零与本征态",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/uncertainty-and-eigenstates/"
+      },
+      {
+        "no": "10.2",
+        "name": "定态的两个方程",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/stationary-states-key-equations/"
+      },
+      {
+        "no": "10.3",
+        "name": "定态中的期望值",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/expectation-values-on-stationary-states/"
+      },
+      {
+        "no": "10.4",
+        "name": "能谱与连续性条件",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/comments-on-the-spectrum-and-continuity-conditions/"
+      },
+      {
+        "no": "10.5",
+        "name": "解圆环上的自由粒子",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/solving-particle-on-a-circle/"
+      }
+    ],
+    "body": "## 10.1 不确定度为零与本征态\n\n上一讲的圆环态可以测出两个相反的动量。判断能量是否也有两种读数，先要弄清什么叫某个量完全确定。对归一化态，把厄米算符 $\\hat Q$ 的平均值记作 $\\bar q$。由于 $\\hat Q-\\bar q$ 也具有厄米性，\n\n$$(\\Delta Q)^2=\\langle(\\hat Q-\\bar q)^2\\rangle=\\int|(\\hat Q-\\bar q)\\Psi|^2\\,dx.$$\n\n被积函数处处非负，因此积分为零恰好意味着 $\\hat Q\\Psi=\\bar q\\Psi$ 在几乎处处成立。反过来，若 $\\Psi$ 是本征态，测量读数就没有分散。即使一个本征值对应多个态，这个结论仍成立。\n\n## 10.2 定态的两个方程\n\n对于不显含时间的哈密顿量，尝试分离变量 $\\Psi(x,t)=\\psi(x)T(t)$，代入 $i\\hbar\\partial_t\\Psi=\\hat H\\Psi$。在乘积非零处相除，得到\n\n$$i\\hbar\\frac{T'(t)}{T(t)}=\\frac{\\hat H\\psi(x)}{\\psi(x)}=E.$$\n\n左边只依赖时间，右边只依赖位置，若始终相等，就只能等于同一个常数。空间方程说明这个常数是能量本征值，时间方程给出相位。把初始常数吸收到 $\\psi$ 中，得到\n\n$$-\\frac{\\hbar^2}{2m}\\psi''+V(x)\\psi=E\\psi,\\qquad \\Psi(x,t)=\\psi(x)e^{-iEt/\\hbar}.$$\n\n这就是定态（stationary state）。求解时要找出满足边界条件的能量和波形，再用时间因子恢复完整的波函数。\n\n## 10.3 定态中的期望值\n\n对不显含时间的 $\\hat Q$，时间因子可以从 $\\hat Q\\Psi$ 中提出，恰好和 $\\Psi^*$ 中的共轭因子抵消。因此 $\\langle Q\\rangle_t=(\\psi,\\hat Q\\psi)$ 恒定，测量各个结果的概率也恒定。\n\n两个不同能量的分量叠加时，相对相位会多出 $e^{-i(E_2-E_1)t/\\hbar}$。只要空间波形有重叠，干涉项就可能使密度随时间变化。同一能量的不同本征态则始终共享一个时间因子。\n\n因此要区分两种时间不变的原因。算符与哈密顿量对易，可以保证任意初态下该量的期望值守恒。若初态本身是定态，哪怕算符与哈密顿量不对易，也能利用共同相位消去时间依赖。\n\n## 10.4 能谱与连续性条件\n\n满足条件的能量构成能谱（spectrum），可能包含离散部分和连续部分。单在局部解出二阶微分方程，还不知道哪些能量能在整个空间成立。\n\n例如在有限势阶跃 $a$ 附近，把空间方程积分一次，\n\n$$\\psi'(a^+)-\\psi'(a^-)=\\frac{2m}{\\hbar^2}\\lim_{\\epsilon\\to0^+}\\int_{a-\\epsilon}^{a+\\epsilon}(V-E)\\psi\\,dx.$$\n\n被积函数有界时右边趋于零，因此斜率连续，波函数也连续。若势含 $g\\delta(x-a)$，右边会留下 $2mg\\psi(a)/\\hbar^2$，斜率允许跳变。无限硬墙则要求波函数在墙上为零，无须让内侧斜率也为零。\n\n## 10.5 解圆环上的自由粒子\n\n回到周长 $L$ 的圆环。势能为零，波函数和导数都必须周期相接。利用上一讲的动量基底，直接让 $\\hat H=\\hat p^2/(2m)$ 作用在每个基函数上，\n\n$$u_n=\\frac{e^{2\\pi inx/L}}{\\sqrt L},\\qquad E_n=\\frac{1}{2m}\\left(\\frac{2\\pi\\hbar n}{L}\\right)^2,\\quad n\\in\\mathbb Z.$$\n\n$n=0$ 给出唯一的零能常数态。其余能级各有两个独立的态，分别沿相反方向输运概率。上一讲的 $(u_1+u_{-1})/\\sqrt2$ 是驻波，两个动量给出相同的能量，所以 $\\Delta p>0$ 而 $\\Delta E=0$。\n\n单独取 $u_1$ 时，密度恒为 $1/L$，概率流却是 $p_1/(mL)$。每段圆弧流入与流出的概率相等，这正好说明定态也可以有持续的概率流。"
+  },
+  {
+    "type": "note",
+    "id": "lec-11",
+    "course": "qm",
+    "lesson": "11",
+    "title": "圆环与方势阱中的能量量子化",
+    "summary": "同一条自由粒子方程，为什么在圆环上允许零能量，放进硬墙之间却有最低动能？",
+    "date": "",
+    "rank": 11,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/energy-eigenstates-for-particle-on-a-circle/",
+    "sections": [
+      {
+        "no": "11.1",
+        "name": "圆环上自由粒子的能量本征态",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/energy-eigenstates-for-particle-on-a-circle/"
+      },
+      {
+        "no": "11.2",
+        "name": "无限深方势阱的能量本征态",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/infinite-square-well-energy-eigenstates/"
+      },
+      {
+        "no": "11.3",
+        "name": "节点与关于阱中心的对称性",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/nodes-and-symmetries-of-the-infinite-square-well-eigenstates/"
+      },
+      {
+        "no": "11.4",
+        "name": "有限深方势阱的分区与边界",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/finite-square-well/"
+      },
+      {
+        "no": "11.5",
+        "name": "有限深方势阱的束缚能级",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/finite-square-well-energy-eigenstates/"
+      }
+    ],
+    "body": "上一讲把定态写成 $\\Psi(x,t)=\\psi(x)e^{-iEt/\\hbar}$。现在把势能都取成零，只改变空间的两端怎样连接。为什么一个系统允许粒子动能为零，另一个却不允许？\n\n## 11.1 圆环允许两种绕行方向\n\n沿周长为 $L$ 的圆环量弧长 $x$。在没有磁通时，绕行一圈必须回到同一波函数，导数也要接得上。取行波 $e^{ikx}$，周期性要求 $e^{ikL}=1$。归一化后得到\n\n$$\\psi_n(x)=\\frac{e^{i2\\pi nx/L}}{\\sqrt L},\\qquad E_n=\\frac{\\hbar^2}{2m}\\left(\\frac{2\\pi n}{L}\\right)^2,\\quad n\\in\\mathbb Z.$$\n\n$n=0$ 给出常数波，动能为零。$n=\\pm1$ 对应相反的动量，能量相同，这叫简并（degeneracy）。它们的概率密度都是 $1/L$，区分绕行方向要看空间相位的斜率。即使密度随时间不变，环上仍可有非零概率流。\n\n## 11.2 把圆环剪开，换成两面硬墙\n\n设无限深方势阱（infinite square well）内区为 $0<x<L$。波函数在两端都要为零。对正能量，通解 $A\\sin kx+B\\cos kx$ 在左端给出 $B=0$，右端再要求 $kL=n\\pi$。用 $\\int_0^L\\sin^2(kx)\\,dx=L/2$ 得\n\n$$\\psi_n(x)=\\sqrt{\\frac2L}\\sin\\frac{n\\pi x}{L},\\qquad E_n=\\frac{n^2\\pi^2\\hbar^2}{2mL^2},\\quad n=1,2,\\ldots$$\n\n零能量时方程是 $\\psi''=0$，一条直线若两端均为零，只能处处为零，无法归一化。最低动能来自波函数在有限长度内必须弯曲的约束。阱宽减半，基态能量就变成四倍。\n\n还可以比较两种系统里“反向传播”的结果。在环上，两个反向行波都是独立的解。在硬墙之间，它们必须以确定的相对振幅组合成驻波，才能同时满足两端条件。把 $n$ 换成 $-n$ 只会使整个正弦函数多一个负号，代表同一个物理态。\n\n## 11.3 从节点辨认能级\n\n阱内的零点叫节点（node），墙上的零点不计。第 $n$ 个解在 $x=jL/n$ 有 $n-1$ 个内部节点。又因 $\\psi_n(L-x)=(-1)^{n+1}\\psi_n(x)$，关于阱中心，基态对称，第一激发态反对称。两者的概率密度都对称，只有后者在正中间为零。\n\n## 11.4 墙高有限时，波函数会伸到阱外\n\n改用中心坐标，设 $|x|<a$ 时 $V=-V_0$，外面 $V=0$，其中 $V_0>0$，全宽为 $2a$。束缚态（bound state）满足 $-V_0<E<0$。定义\n\n$$k=\\frac{\\sqrt{2m(E+V_0)}}{\\hbar},\\qquad \\kappa=\\frac{\\sqrt{-2mE}}{\\hbar}.$$\n\n阱内是正弦或余弦，右侧只能留 $Ce^{-\\kappa(x-a)}$。有限势阶处 $\\psi$ 和 $\\psi'$ 都连续。偶态在 $a$ 处有 $A\\cos ka=C$ 和 $-Ak\\sin ka=-\\kappa C$，两式相除便消去了振幅。\n\n为什么硬墙处没有要求导数也连续？把定态方程跨越边界积分，有限势能乘上无限小的区间宽度时，积分趋于零，于是导数没有跳变。这一步不能直接用于高度无穷的势垒。\n\n## 11.5 两条曲线的交点就是允许的能量\n\n令 $z=ka$、$y=\\kappa a$，偶态和奇态分别满足\n\n$$y=z\\tan z,\\qquad y=-z\\cot z.$$\n\n两者还必须满足 $z^2+y^2=2mV_0a^2/\\hbar^2$。在第一象限画这段圆弧，它与第一支偶态曲线总有交点。第一支奇态曲线从 $z=\\pi/2$ 才开始，圆弧半径必须大于 $\\pi/2$ 才能容纳第一个奇态。等号对应 $E=0$，尾部不衰减，不能计为束缚态。\n\n再看衰减长度 $1/\\kappa$。能量越接近阱外势能，波函数伸得越远。这说明粒子可以在经典禁区被测到，也说明下一讲为什么能用远处的尾巴检验试探能量。"
+  },
+  {
+    "type": "note",
+    "id": "lec-12",
+    "course": "qm",
+    "lesson": "12",
+    "title": "一维束缚态的形状与打靶法",
+    "summary": "势能曲线没有简单公式时，能否先画出波函数，再从尾部找出能量？",
+    "date": "",
+    "rank": 12,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/nondegeneracy-of-bound-states-in-1d/",
+    "sections": [
+      {
+        "no": "12.1",
+        "name": "一维束缚态的非简并性与实解",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/nondegeneracy-of-bound-states-in-1d/"
+      },
+      {
+        "no": "12.2",
+        "name": "偶势中的宇称",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/potentials-that-satisfy-v-x-v-x/"
+      },
+      {
+        "no": "12.3",
+        "name": "局域德布罗意波长",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/qualitative-insights-local-de-broglie-wavelength/"
+      },
+      {
+        "no": "12.4",
+        "name": "对应原理与振幅",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/correspondence-principle-amplitude-as-a-function-of-position/"
+      },
+      {
+        "no": "12.5",
+        "name": "从曲率判断波函数的走向",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/local-picture-of-the-wavefunction/"
+      },
+      {
+        "no": "12.6",
+        "name": "对称势与打靶法",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/energy-eigenstates-on-a-generic-symmetric-potential/"
+      }
+    ],
+    "body": "上一讲解有限深方势阱时，阱里能写正弦，外面能写指数。如果把阱底换成一条任意曲线，还能判断哪里振荡得快、哪里容易测到粒子，甚至估算能级吗？\n\n## 12.1 同一能量能有两条独立的束缚态吗？\n\n对实的、普通的一维标量势，取整条直线上的两个同能束缚态 $f,g$。它们都满足 $\\psi''=2m(V-E)\\psi/\\hbar^2$。构造朗斯基行列式（Wronskian）\n\n$$W=fg'-f'g,\\qquad W'=fg''-f''g=0.$$\n\n$W$ 处处相同。远处两条束缚态及其导数都衰减，所以 $W=0$。在 $g\\ne0$ 的区间，$(f/g)'=-W/g^2=0$，再用微分方程解的唯一性延拓，得到 $f=Cg$。这就是非简并性（nondegeneracy）。圆环没有衰减到零的远端，上述论证在那里缺了关键一步。\n\n由于方程的系数都是实数，$\\psi^*$ 也是同能解，只能和 $\\psi$ 相差整体相位。调整这个相位后，空间波函数可取实数。完整的定态仍带时间因子 $e^{-iEt/\\hbar}$。\n\n## 12.2 势能左右对称，能省掉一半计算\n\n如果 $V(-x)=V(x)$，反射后的 $\\psi(-x)$ 与原解同能，故 $\\psi(-x)=c\\psi(x)$。反射两次给出 $c^2=1$，这就确定了宇称（parity）。偶态在中心满足 $\\psi'(0)=0$，奇态满足 $\\psi(0)=0$。这条结论针对非简并能量本征态。把一个偶态和一个奇态叠加，左右两边的概率一般可以不同。\n\n## 12.3 哪里的波峰挤得更近？\n\n在 $E>V(x)$ 的区域，若一个波长内势能变化很小，可在局部把势能当常数。局域德布罗意波长（local de Broglie wavelength）为\n\n$$p(x)=\\sqrt{2m[E-V(x)]},\\qquad \\lambda(x)=\\frac{2\\pi\\hbar}{p(x)}.$$\n\n势能越低，局部动量越大，相邻节点的间距约为 $\\lambda/2$。例如可供动能的能量差变成四倍，节点间距约减半。这里的 $p(x)$ 是局部动量大小，不能由它断言整个定态是动量本征态。\n\n## 12.4 振幅为什么往往在低速处变大？\n\n按对应原理（correspondence principle），高激发态在若干个振荡周期上的平均密度应接近经典粒子的停留时间分布。走过 $dx$ 需时 $dx/v$，故平均密度正比于 $1/v$。若局部振幅是 $A$，正弦平方平均为 $1/2$，于是 $A^2/2\\propto1/p$，得到 $A\\propto1/\\sqrt p$。\n\n在转折点 $V=E$，这个近似会发散。原因是波长变得太长，势能在一个波长内几乎不变的前提已经失效。光滑势中的真实波函数在这里仍然有限。\n\n## 12.5 不会求解时，先看曲率\n\n从 $\\psi''=2m(V-E)\\psi/\\hbar^2$ 直接读图。若 $\\psi>0$，经典允许区内曲线向下弯，禁区内向上弯。若 $\\psi<0$，两种弯曲方向都反过来。转折点给出 $\\psi''=0$，节点给出 $\\psi=0$，这两个位置一般并不重合。\n\n## 12.6 打靶法怎样把能量找出来？\n\n对光滑偶势，用打靶法（shooting method）从原点向右积分。偶态从 $(\\psi,\\psi')=(1,0)$ 出发，奇态从 $(0,1)$ 出发，初始非零值只定比例。试一个能量，观察最外侧禁区里的尾巴。\n\n例如远处势能恒定时，尾巴为 $Ae^{-\\kappa x}+Be^{\\kappa x}$，物理解要求 $B=0$。若稍低的试探能量让尾巴向上发散，稍高的让它向下发散，就把区间二分，逐步缩小 $B$。实际计算可以在外侧检查 $\\psi'+\\kappa\\psi$ 的符号，衰减项会恰好抵消。\n\n**判断诀窍**是把三个问题分开。对称性决定从哪里出发，曲率决定下一小段往哪里弯，远端能否归一化决定这次试探的能量能否保留。"
+  },
+  {
+    "type": "note",
+    "id": "lec-13",
+    "course": "qm",
+    "lesson": "13",
+    "title": "δ 势阱、节点定理与简谐振子",
+    "summary": "零宽度的势阱为什么仍能束缚粒子，光滑势阱又怎样限制波函数的形状？",
+    "date": "",
+    "rank": 13,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/delta-function-potential-i-preliminaries/",
+    "sections": [
+      {
+        "no": "13.1",
+        "name": "δ 函数势与导数跳变",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/delta-function-potential-i-preliminaries/"
+      },
+      {
+        "no": "13.2",
+        "name": "求解唯一的束缚态",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/delta-function-potential-i-solving-for-the-bound-state/"
+      },
+      {
+        "no": "13.3",
+        "name": "节点定理的直观论证",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/node-theorem/"
+      },
+      {
+        "no": "13.4",
+        "name": "简谐振子的无量纲方程",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/harmonic-oscillator-differential-equation/"
+      },
+      {
+        "no": "13.5",
+        "name": "无穷远行为与高斯因子",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/behavior-of-the-differential-equation/"
+      }
+    ],
+    "body": "上一讲用波函数的曲率判断它会朝哪边弯。现在把一个吸引势阱压得越来越窄，直到只剩一个点。波函数还来得及在这个点改变方向吗？\n\n## 13.1 把有限的弯曲压缩到一点\n\n把方阱的宽度 $b$ 缩小，深度同时增到 $\\alpha/b$，使势能的积分始终为 $-\\alpha$。极限下得到狄拉克 δ 势（Dirac delta potential）$V(x)=-\\alpha\\delta(x)$，其中 $\\alpha>0$，量纲为能量乘长度。它对连续函数的作用是 $\\int\\delta(x)f(x)\\,dx=f(0)$。\n\n将定态方程在 $[-\\epsilon,\\epsilon]$ 上积分。右侧 $E\\int\\psi\\,dx$ 随区间宽度一起趋于零，势能项却留下 $-\\alpha\\psi(0)$。动能项对二阶导数积分，于是有\n\n$$\\psi'(0^+)-\\psi'(0^-)=-\\frac{2m\\alpha}{\\hbar^2}\\psi(0).$$\n\n波函数本身连续，斜率可以突变。若 $\\psi(0)>0$，从左向右穿过原点时斜率突然减小，波峰可以有尖角。\n\n## 13.2 为什么恰好只有一个束缚态？\n\n取 $E<0$，令 $\\kappa=\\sqrt{-2mE}/\\hbar$。原点之外的方程是 $\\psi''=\\kappa^2\\psi$。右侧舍弃增长的 $e^{\\kappa x}$，左侧舍弃增长的 $e^{-\\kappa x}$。原点连续要求两侧系数相同，故 $\\psi=Ae^{-\\kappa|x|}$。\n\n代入跳变条件得 $-2\\kappa A=-2m\\alpha A/\\hbar^2$。非零解只允许一个 $\\kappa$。再用 $2|A|^2\\int_0^\\infty e^{-2\\kappa x}dx=1$ 归一化，得到\n\n$$\\kappa=\\frac{m\\alpha}{\\hbar^2},\\qquad \\psi=\\sqrt{\\kappa}\\,e^{-\\kappa|x|},\\qquad E=-\\frac{m\\alpha^2}{2\\hbar^2}.$$\n\n吸引强度加倍，波函数衰减长度减半，束缚能的大小变成四倍。奇态要求 $\\psi(0)=0$，在上面的两侧衰减解中只能给出零函数。\n\n## 13.3 在一般的一维势中，为什么能数节点排能级？\n\n节点定理（node theorem）说，对普通的一维束缚态，从基态编号 $n=0$ 起，第 $n$ 个态恰有 $n$ 个内部节点。直观上，先在光滑势能极小值附近放两堵很近的硬墙，内部近似平底方阱，节点数已知。随后缓慢把墙向外推。\n\n若曲线在内部凭空多出一对零点，中间必有一刻刚好与横轴相切。若节点从墙边进入，墙处的斜率也要经过零。这两种情况都要求某点同时有 $\\psi=\\psi'=0$。常规二阶方程从这组初值出发只给零解。再结合一维非简并性，能级也无法连续交换次序。这给出节点数保持不变的直观理由。\n\n拿对称势作检验。偶态的非零位置节点总是成对出现，奇态还必须在正中间多一个节点，所以最低三态依次是偶、奇、偶，和有限方阱的结果一致。\n\n## 13.4 简谐振子自带长度和能量尺度\n\n光滑势在稳定极小点附近常可近似为 $V(x)=m\\omega^2x^2/2$，其中 $\\omega$ 是角频率，已把势能最低值设为零。让典型动能 $\\hbar^2/(2a^2m)$ 与势能 $m\\omega^2a^2/2$ 相等，就得到自然长度 $a=\\sqrt{\\hbar/(m\\omega)}$。\n\n取 $u=x/a$、$\\varepsilon=2E/(\\hbar\\omega)$，利用 $d/dx=a^{-1}d/du$，定态方程变成\n\n$$\\frac{d^2\\psi}{du^2}=(u^2-\\varepsilon)\\psi.$$\n\n## 13.5 怎样想到先提取高斯因子？\n\n远处 $u^2\\gg\\varepsilon$，试取 $\\psi=e^{cu^2/2}$，则 $\\psi''/\\psi=c+c^2u^2$。比较最高次项得 $c=\\pm1$。归一化要求保留衰减趋势，于是写 $\\psi=h(u)e^{-u^2/2}$，代回完整方程可得\n\n$$h''-2uh'+(\\varepsilon-1)h=0.$$\n\n这一步仍允许任意 $h$。如果 $h$ 本身长得比高斯衰减得更快，波函数照样发散。下一讲要找出哪些能量能防止这种情况。"
+  },
+  {
+    "type": "note",
+    "id": "lec-14",
+    "course": "qm",
+    "lesson": "14",
+    "title": "简谐振子的量子化与零点能",
+    "summary": "为什么能量只能相隔一个固定单位，最低能量里还多出半个单位？",
+    "date": "",
+    "rank": 14,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/recursion-relation-for-the-solution/",
+    "sections": [
+      {
+        "no": "14.1",
+        "name": "幂级数解的递推关系",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/recursion-relation-for-the-solution/"
+      },
+      {
+        "no": "14.2",
+        "name": "归一化与能量量子化",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/quantization-of-the-energy/"
+      },
+      {
+        "no": "14.3",
+        "name": "产生和湮灭算符的代数解法",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/algebraic-solution-of-the-harmonic-oscillator/"
+      },
+      {
+        "no": "14.4",
+        "name": "基态波函数与最低能量",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/ground-state-wavefunction/"
+      }
+    ],
+    "body": "上一讲把波函数写成高斯函数乘上未知函数。现在有两个问题。高斯因子已经衰减得很快，为什么还要挑选能量？如果只想求最低能量，能否绕开整个级数？\n\n## 14.1 递推为什么每次跳两项？\n\n取 $u=x\\sqrt{m\\omega/\\hbar}$、$\\varepsilon=2E/(\\hbar\\omega)$，令 $\\psi=h(u)e^{-u^2/2}$。把幂级数（power series）$h(u)=\\sum_{j=0}^\\infty c_ju^j$ 代入\n\n$$h''-2uh'+(\\varepsilon-1)h=0.$$\n\n$h''$ 中的 $u^j$ 来自对 $c_{j+2}u^{j+2}$ 求两次导数，系数为 $(j+2)(j+1)c_{j+2}$。而 $uh'$ 先降幂再升幂，同次项的系数就是 $jc_j$。相同幂次的总系数必须为零，故\n\n$$c_{j+2}=\\frac{2j+1-\\varepsilon}{(j+2)(j+1)}\\,c_j.$$\n\n从 $c_0$ 出发只能得到偶次项，从 $c_1$ 出发只能得到奇次项。势能是偶函数，一维束缚态具有确定宇称，因而可以一次只研究其中一支。\n\n## 14.2 归一化怎样筛掉绝大多数能量？\n\n先看偶支，记 $b_k=c_{2k}$。如果级数不终止，那么 $b_{k+1}/b_k$ 在大 $k$ 时趋近于 $1/k$。这和 $e^{u^2}=\\sum_k u^{2k}/k!$ 的相邻系数比有同样的主导行为。危险在于这种增长足以压过外面的 $e^{-u^2/2}$。\n\n怎样肯定尾项不会互相抵消？递推分子最终变正，尾项同号。对充分大的 $k$，比值甚至一定大于 $3/[4(k+1)]$。从那一项开始，尾部的绝对值至少像常数乘 $e^{3u^2/4}$ 的对应尾部一样大。乘回高斯后仍然发散，有限个低次项救不了它。奇支提出一个 $u$ 后也有同样的问题。\n\n因此保留的那一支必须停止。设最高项是 $c_nu^n$，要让 $c_n\\ne0$ 而 $c_{n+2}=0$，就得令 $2n+1-\\varepsilon=0$。还原能量得\n\n$$E_n=\\hbar\\omega\\left(n+\\frac12\\right),\\qquad n=0,1,2,\\ldots$$\n\n所得多项式正比于厄米多项式（Hermite polynomial）。例如 $\\varepsilon=3$ 时选择奇支，$c_3=0$，故第一激发态正比于 $u e^{-u^2/2}$，恰有一个节点。\n\n## 14.3 半个能量单位从哪里来？\n\n定义湮灭算符（annihilation operator）和它的厄米共轭，即产生算符（creation operator）\n\n$$\\hat a=\\frac{m\\omega\\hat x+i\\hat p}{\\sqrt{2m\\hbar\\omega}},\\qquad \\hat a^\\dagger=\\frac{m\\omega\\hat x-i\\hat p}{\\sqrt{2m\\hbar\\omega}}.$$\n\n把 $\\hat a^\\dagger\\hat a$ 乘开，交叉项是 $im\\omega[\\hat x,\\hat p]=-m\\hbar\\omega$。除以分母后留下 $-1/2$。移项得到\n\n$$\\hat H=\\hbar\\omega\\left(\\hat a^\\dagger\\hat a+\\tfrac12\\right),\\qquad [\\hat a,\\hat a^\\dagger]=1.$$\n\n如果把位置和动量当成普通数字，交叉项就被误消掉了。零点能（zero-point energy）恰恰与这两个算符不能交换顺序有关。\n\n## 14.4 一个一阶方程就能找到基态\n\n对任意归一化且能量有限的态，$\\langle\\hat H\\rangle=\\hbar\\omega(\\|\\hat a\\psi\\|^2+1/2)$。范数平方非负，所以能量期望值至少为 $\\hbar\\omega/2$。能否取到下界，还得找到满足 $\\hat a\\psi_0=0$ 的非零态。\n\n代入 $\\hat p=-i\\hbar\\,d/dx$，得 $\\psi_0'=-(m\\omega/\\hbar)x\\psi_0$。两边除以 $\\psi_0$ 积分，再归一化，便有\n\n$$\\psi_0(x)=\\left(\\frac{m\\omega}{\\pi\\hbar}\\right)^{1/4} e^{-m\\omega x^2/(2\\hbar)}.$$\n\n此时 $\\hat a^\\dagger\\hat a\\psi_0=0$，所以 $\\hat H\\psi_0=(\\hbar\\omega/2)\\psi_0$。这一步证明它具有确定的能量。一般叠加态也有能量期望值，却未必每次测量都给出同一个数。\n\n还可以从空间宽度来理解这个最低点。把波包压得更窄，平均势能会减小，但动量不确定度随之增大，平均动能会上升。这个高斯态的 $\\Delta x=\\sqrt{\\hbar/(2m\\omega)}$、$\\Delta p=\\sqrt{m\\hbar\\omega/2}$，两者乘积恰好达到不确定关系的下界。把这两个方差代回能量表达式，得到平均动能和平均势能各占 $\\hbar\\omega/4$。下一讲再看产生算符怎样从这个高斯态逐级构造激发态。"
+  },
+  {
+    "type": "note",
+    "id": "lec-15",
+    "course": "qm",
+    "lesson": "15",
+    "title": "谐振子激发态与散射态",
+    "summary": "如何用一个升算符构造全部谐振子激发态，遇到势阶后又该怎样选择解？",
+    "date": "",
+    "rank": 15,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/number-operator-and-commutators/",
+    "sections": [
+      {
+        "no": "15.1",
+        "name": "数算符与对易关系",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/number-operator-and-commutators/"
+      },
+      {
+        "no": "15.2",
+        "name": "谐振子的激发态",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/excited-states-of-the-harmonic-oscillator/"
+      },
+      {
+        "no": "15.3",
+        "name": "产生与湮灭算符对能量本征态的作用",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/creation-and-annihilation-operators-acting-on-energy-eigenstates/"
+      },
+      {
+        "no": "15.4",
+        "name": "散射态与势阶",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/scattering-states-and-the-step-potential/"
+      }
+    ],
+    "body": "## 15.1 数算符与对易关系\n\n上一讲把谐振子的哈密顿量分解成两个一阶算符。用质量 $m$ 和角频率 $\\omega$ 定义湮灭算符 $a$，把其中的 $i$ 换成 $-i$ 就得到其伴随算符 $a^\\dagger$。\n\n$$a=\\sqrt{\\frac{m\\omega}{2\\hbar}}\\,\\hat x+\\frac{i\\hat p}{\\sqrt{2m\\hbar\\omega}}.$$\n\n由 $[\\hat x,\\hat p]=i\\hbar$ 得 $[a,a^\\dagger]=1$。定义数算符（number operator）$N=a^\\dagger a$，则\n\n$$H=\\hbar\\omega(N+1/2).$$\n\n先别假定 $N$ 的本征值是整数。已知的只是它不能为负，因为对任何归一化态，$\\langle N\\rangle=\\|a\\psi\\|^2\\ge0$。再用乘积的对易公式展开，\n\n$$[N,a^\\dagger]=a^\\dagger[a,a^\\dagger]=a^\\dagger,\\qquad [N,a]=-a.$$\n\n这两条关系决定了对一个本征态施加算符，会如何改变它的能量。\n\n## 15.2 谐振子的激发态\n\n假设 $N\\psi_\\nu=\\nu\\psi_\\nu$。把 $N$ 移过 $a^\\dagger$ 时，多出一项 $a^\\dagger$，于是\n\n$$N(a^\\dagger\\psi_\\nu)=(\\nu+1)a^\\dagger\\psi_\\nu.$$\n\n同理，$a\\psi_\\nu$ 若非零，本征值就是 $\\nu-1$。反复降下去会怎样？若从 $\\nu=2.3$ 出发，就会依次走到 $1.3$、$0.3$，再走到不允许的负值。能否在 $0.3$ 处停下？此时降下去得到的向量模平方仍为 $0.3$，无法停下。\n\n只有在本征值恰为零时，降算符才会给出零向量。因此 $\\nu=n=0,1,\\ldots$，且 $E_n=(n+1/2)\\hbar\\omega$。即使激发数为零，基态也保留零点能。\n\n## 15.3 梯级之间为什么有根号？\n\n对归一化的 $\\psi_n$，降一步的模平方是 $n$，升一步的模平方则是 $\\langle aa^\\dagger\\rangle=n+1$。选好各态的相位，有\n\n$$a\\psi_n=\\sqrt n\\,\\psi_{n-1},\\qquad a^\\dagger\\psi_n=\\sqrt{n+1}\\,\\psi_{n+1}.$$\n\n第一式用于 $n\\ge1$，基态单独满足 $a\\psi_0=0$。从高斯基态出发，$\\psi_n=(a^\\dagger)^n\\psi_0/\\sqrt{n!}$。例如连续升两次，第二次会带出 $\\sqrt2$，所以必须除以它才能得到归一化的第二激发态。\n\n用 $\\hat x=\\sqrt{\\hbar/(2m\\omega)}(a+a^\\dagger)$ 还可立即知道 $\\langle x\\rangle_n=0$，因为 $\\hat x\\psi_n$ 只含相邻能级，都与原态正交。\n\n还可以直接看看升算符如何改变空间形状。令 $\\xi=\\sqrt{m\\omega/\\hbar}\\,x$，则 $a^\\dagger=(\\xi-d/d\\xi)/\\sqrt2$。高斯基态满足 $d\\psi_0/d\\xi=-\\xi\\psi_0$，所以\n\n$\\psi_1=a^\\dagger\\psi_0=\\sqrt2\\,\\xi\\psi_0.$\n\n原本关于原点对称的高斯波函数被乘上坐标，变成两侧异号的奇函数。它在原点多出一个节点，正好对应上一讲的第一激发态。再升一次便得到偶函数，节点数也再增加一个。\n\n要区分算符的作用和物理时间演化。把产生算符写在本征态左边，我们是在用已知解构造另一个解。若让一个孤立谐振子从基态自由演化，时间只会给它附加整体相位，它不会自动沿着这串能级向上跳跃。\n\n## 15.4 散射态与势阶\n\n换到势阶（step potential）。设 $x<0$ 时势能为零，$x>0$ 时为 $V_0>0$。从左侧入射，且 $E>V_0$，左边有入射波和反射波，右边只保留向右传播的波。\n\n$$\\psi_L=Ae^{ikx}+Be^{-ikx},\\qquad\\psi_R=Ce^{iqx}.$$\n\n这里 $k=\\sqrt{2mE}/\\hbar$，$q=\\sqrt{2m(E-V_0)}/\\hbar$。右侧没有从无穷远入射的粒子，所以没有 $e^{-iqx}$ 项。边界条件在这里规定了实验如何准备。在谐振子里，要求远处波函数衰减筛选出了离散能级。在这个散射实验中，只要高于势阶就有连续的入射能量可供选择。单色散射态延伸至无穷远，要追踪一次相遇的过程，就需要把相邻能量的定态组合为波包。"
+  },
+  {
+    "type": "note",
+    "id": "lec-16",
+    "course": "qm",
+    "lesson": "16",
+    "title": "势阶反射、透射与时间延迟",
+    "summary": "粒子会全部反射，为什么仍能在经典禁区内找到它？",
+    "date": "",
+    "rank": 16,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/step-potential-probability-current/",
+    "sections": [
+      {
+        "no": "16.1",
+        "name": "势阶中的概率流",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/step-potential-probability-current/"
+      },
+      {
+        "no": "16.2",
+        "name": "反射系数与透射系数",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/reflection-and-transmission-coefficients/"
+      },
+      {
+        "no": "16.3",
+        "name": "低于势阶的能量与相移",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/energy-below-the-barrier-and-phase-shift/"
+      },
+      {
+        "no": "16.4",
+        "name": "波包",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/wavepackets/"
+      },
+      {
+        "no": "16.5",
+        "name": "低于势阶的波包",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/wavepackets-with-energy-below-the-barrier/"
+      },
+      {
+        "no": "16.6",
+        "name": "经典禁区中的粒子",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/particle-on-the-forbidden-region/"
+      }
+    ],
+    "body": "## 16.1 势阶中的概率流\n\n设势能在 $x=0$ 从零升到 $V_0>0$。先令 $E>V_0$，记左右的波数为 $k=\\sqrt{2mE}/\\hbar$ 和 $q=\\sqrt{2m(E-V_0)}/\\hbar$。从左入射的定态空间部分为\n\n$$\\psi_L=Ae^{ikx}+Be^{-ikx},\\qquad\\psi_R=Ce^{iqx}.$$\n\n用概率流（probability current）$j=(\\hbar/m)\\operatorname{Im}(\\psi^*\\partial_x\\psi)$ 计算。左侧两波在密度中有干涉条纹，但交叉项在取虚部时消失，留下\n\n$$j_L=\\frac{\\hbar k}{m}(|A|^2-|B|^2),\\qquad j_R=\\frac{\\hbar q}{m}|C|^2.$$\n\n右侧粒子速度较低，即使两边密度相同，单位时间通过截面的概率也会不同。\n\n## 16.2 反射系数与透射系数\n\n有限势阶处波函数和一阶导数连续，故 $A+B=C$、$k(A-B)=qC$。联立得到 $r=B/A=(k-q)/(k+q)$ 及 $t=C/A=2k/(k+q)$。用概率流之比定义反射率和透射率，\n\n$$R=|r|^2,\\qquad T=\\frac qk|t|^2=\\frac{4kq}{(k+q)^2}.$$\n\n例如 $q=k/2$ 时，透射振幅 $t=4/3$ 超过一，但透射率只有 $8/9$，反射率为 $1/9$。两者相加恰好为一。即使粒子有足够的能量爬上势阶，界面处的波长变化依然能产生反射。\n\n## 16.3 全反射仍然有相移\n\n若 $0<E<V_0$，令 $\\kappa=\\sqrt{2m(V_0-E)}/\\hbar$。右侧只保留衰减解 $Ce^{-\\kappa x}$。振幅随位置减小，相位却不随位置变化，因此单个定态的右侧概率流为零。\n\n$$r=\\frac{k-i\\kappa}{k+i\\kappa}=-e^{2i\\delta},\\qquad \\tan\\delta=\\frac{k}{\\kappa}.$$\n\n取 $0<\\delta<\\pi/2$。虽然 $|r|=1$，相对于原点的无限高墙，反射波仍多了一个随能量变化的相位 $2\\delta$。\n\n把左侧解写成与 $\\sin(kx-\\delta)$ 成正比的驻波。若将这个正弦函数从界面向右外推，第一个零点就在 $x=\\delta/k$。这个距离让人直观看到有限势阶和理想硬墙的区别。实际右侧解仍是衰减的指数函数。\n\n## 16.4 怎样看见波包移动？\n\n把一小段波数区间内的定态按权重叠加，形成波包（wave packet）。入射波各分量的相位为 $kx-E(k)t/\\hbar$。相邻分量在相位对 $k$ 的导数为零处相长，从而得到包峰近似速度 $v_g=(1/\\hbar)dE/dk$。\n\n高于势阶时，反射波包向左运动，透射波包以较小的群速度向右运动。单个定态共有的时间因子在模平方中消失，不同能量之间变化的相对相位却能让包峰移动。\n\n## 16.5 低于势阶的波包\n\n若所含能量都低于势阶，反射包各分量多出的 $2\\delta(E)$ 使包峰相对于硬墙反射出现延迟。对能谱窄、形变小的波包，\n\n$$\\Delta t\\simeq2\\hbar\\frac{d\\delta}{dE}=\\frac{\\hbar}{\\sqrt{E(V_0-E)}}.$$\n\n导数取在中心能量处。接近阈值时相移变化很快，要先检查波包的能宽能否支持这一近似。\n\n## 16.6 能在禁区测到粒子吗？\n\n能。衰减尾部仍有非零概率密度，振幅衰减长度约为 $1/\\kappa$。一次散射期间，波包可以部分进入右侧，最终又全部返回。永久透射率为零与暂时有概率进入右侧完全相容。\n\n若要把粒子定位在这么短的距离内，位置测量会带来量级为 $\\hbar\\kappa$ 的动量不确定性。不能把入射时确定的低能量和精确定位后的状态同时赋给粒子，再据此推断观测到了负动能。"
+  },
+  {
+    "type": "note",
+    "id": "lec-17",
+    "course": "qm",
+    "lesson": "17",
+    "title": "共振透射与散射相移",
+    "summary": "明明存在两个反射界面，粒子为什么可以完全穿过势阱？",
+    "date": "",
+    "rank": 17,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/waves-on-the-finite-square-well/",
+    "sections": [
+      {
+        "no": "17.1",
+        "name": "有限深方势阱上的波",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/waves-on-the-finite-square-well/"
+      },
+      {
+        "no": "17.2",
+        "name": "共振透射",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/resonant-transmission/"
+      },
+      {
+        "no": "17.3",
+        "name": "拉姆绍尔–汤森效应的实验现象",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/ramsauer-townsend-phenomenology/"
+      },
+      {
+        "no": "17.4",
+        "name": "一维散射中的入射波与出射波",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/scattering-in-1d/"
+      },
+      {
+        "no": "17.5",
+        "name": "散射波与相移",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/scattered-wave-and-phase-shift/"
+      }
+    ],
+    "body": "## 17.1 有限深方势阱中的波\n\n上一讲，一个界面就能让能量足够高的粒子部分反射。现在考虑相距 $a$ 的两个界面。设 $0<x<a$ 内势能为 $-V_0$，阱外为零，粒子以正能量 $E$ 从左侧入射。\n\n设外侧波数 $k=\\sqrt{2mE}/\\hbar$，内部波数 $q=\\sqrt{2m(E+V_0)}/\\hbar$。在阱内，粒子的动能增大，波长缩短。两个界面都能反射波，所以内部必须同时保留 $e^{iqx}$ 和 $e^{-iqx}$。\n\n将入射振幅取为一，最右侧写成 $te^{ikx}$。从右边界同时匹配波函数与导数，再将得到的内部解延伸到左边界，可得\n\n$$t=\\frac{e^{-ika}}{\\cos(qa)-i\\frac{k^2+q^2}{2kq}\\sin(qa)}.$$\n\n左右远处的势能相同，群速度相等，这次透射率可以直接写成 $|t|^2$。\n\n## 17.2 两个反射界面怎样变得透明？\n\n把分母的实部和虚部分别平方再相加，利用 $\\cos^2(qa)=1-\\sin^2(qa)$，得到\n\n$$T=\\left[1+\\frac{V_0^2}{4E(E+V_0)}\\sin^2(qa)\\right]^{-1}.$$\n\n当 $qa=n\\pi$ 时，阱宽恰好等于整数个内部半波长，此时 $T=1$。从第一个界面直接返回的波与在阱内往返后漏出的各束波恰好相消。这叫作共振透射（resonant transmission）。\n\n共振能量为 $E_n=\\hbar^2n^2\\pi^2/(2ma^2)-V_0$，这里只取 $E_n>0$ 的整数。这个条件与无限深方势阱的驻波条件相似，但这里的解在远处仍然传播。透射率等于一时，透射波还可能保留相位变化。\n\n## 17.3 拉姆绍尔–汤森效应\n\n低能电子通过某些稀有气体时，散射截面会在特定能量附近大幅减小。电子与原子有相互作用，却能在这一能区表现出很强的穿透能力。这就是拉姆绍尔–汤森效应（Ramsauer–Townsend effect）。\n\n方势阱给出一个直观解释。改变入射能量会改变不同路径积累的相位，所以散射强弱不一定随能量单调变化。真实原子是三维散射问题，一维势阱帮助理解相消机制，不能直接拿来预报实验极小值的位置。\n\n## 17.4 改到半直线上观察散射\n\n接下来更换几何条件。原点放一堵硬墙，粒子在 $x>0$ 活动，额外的实势仅位于 $0<x<R$。入射波从右侧无穷远向左运动。若没有额外势，满足原点边界条件的参考解为\n\n$$\\sin kx=\\frac{e^{ikx}-e^{-ikx}}{2i}.$$\n\n因为无路可穿，入射和出射概率流的大小必定相等。若只测反射率，所有这样的势看起来都一样。区分它们的关键信息藏在出射波相位里。\n\n## 17.5 从出射波中提取散射振幅\n\n保持入射项与参考解完全一致，在 $x>R$ 写出\n\n$$\\psi=\\frac{e^{2i\\delta}e^{ikx}-e^{-ikx}}{2i}=e^{i\\delta}\\sin(kx+\\delta).$$\n\n减去无额外势的参考解，余下的纯出射波为 $A_s e^{ikx}$，其中\n\n$$A_s=\\frac{e^{2i\\delta}-1}{2i}=e^{i\\delta}\\sin\\delta.$$\n\n所以 $|A_s|^2=\\sin^2\\delta$ 衡量额外势带来的散射强度。即使它等于零，原点硬墙依旧会让入射波全部返回。这里的散射强度和前半讲的反射率有不同的定义。"
+  },
+  {
+    "type": "note",
+    "id": "lec-18",
+    "course": "qm",
+    "lesson": "18",
+    "title": "散射相移与莱文森定理",
+    "summary": "只测量正能量粒子的散射相移，怎样数出负能量束缚态？",
+    "date": "",
+    "rank": 18,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/incident-packet-and-delay-for-reflection/",
+    "sections": [
+      {
+        "no": "18.1",
+        "name": "入射波包与反射延迟",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/incident-packet-and-delay-for-reflection/"
+      },
+      {
+        "no": "18.2",
+        "name": "势阱的相移",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/phase-shift-for-a-potential-well/"
+      },
+      {
+        "no": "18.3",
+        "name": "相移的总变化量",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/excursion-of-the-phase-shift/"
+      },
+      {
+        "no": "18.4",
+        "name": "莱文森定理（一）",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/levinsons-theorem-part-1/"
+      },
+      {
+        "no": "18.5",
+        "name": "莱文森定理（二）",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/levinsons-theorem-part-2/"
+      }
+    ],
+    "body": "## 18.1 反射延迟从哪里来？\n\n沿用上一讲的半直线模型。原点是一堵硬墙，额外势的作用范围为 $0<x<a$。来自右侧的波包最终会全部返回。相对于单独的硬墙，出射分量多一个相位 $2\\delta(k)$。\n\n取中心波数为 $k_0$ 的窄波包，出射波的相位为 $kx+2\\delta(k)-E(k)t/\\hbar$。在包峰附近，相邻波数的分量近似同相。对 $k$ 求导并令其为零，有\n\n$$x+2\\delta'(k_0)-v_gt=0,\\qquad v_g=\\frac{\\hbar k_0}{m}.$$\n\n比较两次实验在同一探测位置的包峰到达时刻，就得到时间延迟（time delay）\n\n$$\\Delta t=\\frac{2}{v_g}\\frac{d\\delta}{dk}=2\\hbar\\frac{d\\delta}{dE}.$$\n\n若额外相位对整个波包近似为常数，它只会整体改变出射波的复相位。相位随能量的变化才会移动包峰。若波包严重变形，单个延迟数字就很难概括整个过程。\n\n## 18.2 方势阱的相移\n\n取 $0<x<a$ 内的势为 $-V_0$，令 $q=\\sqrt{k^2+2mV_0/\\hbar^2}$。硬墙要求 $\\psi(0)=0$，所以内侧解取 $A\\sin(qx)$。外侧解与 $\\sin(kx+\\delta)$ 成正比。\n\n在 $a$ 处匹配函数和导数，再将两式相除，消去未知振幅，得到\n\n$$q\\cot(qa)=k\\cot(ka+\\delta).$$\n\n当边界处恰有节点时回到原始匹配方程，或取上式的连续极限。把 $V_0$ 设为零，得到 $\\delta=0$ 模 $\\pi$，正好恢复没有额外势的情况。\n\n## 18.3 为什么要连续追踪相移？\n\n实验中的出射相位因子是 $e^{2i\\delta}$，所以对单个能量，$\\delta$ 和 $\\delta+\\pi$ 完全等价。扫描能量时，若每次都只取反正切主值，就可能出现人为的跳跃。应把相邻区间接成一条连续曲线。\n\n讲义中取 $2mV_0a^2/\\hbar^2=3.40$。可以选取一条从零逐渐走到 $-\\pi$ 的相移曲线。两个端点对应相同的出射相位因子，但总变化留下了一整段 $\\pi$。在这组参数下反射包峰还会提前返回。阱内动能增大、通过同一段距离所需时间缩短，提供了理解负延迟的经典直觉。\n\n## 18.4 先把连续谱变成可数的能级\n\n莱文森定理（Levinson’s theorem）把相移的总变化量和束缚态数目联系起来。证明的关键是先在很远的 $x=L$ 放第二堵硬墙，使能谱离散，最后再令 $L$ 趋于无穷。\n\n无额外势时，允许的波数满足 $kL=n\\pi$。加入势以后，右端边界条件变为 $kL+\\delta(k)=n\\pi$。对波数求导，发现正能区的态密度改变了\n\n$$\\frac{dn}{dk}-\\frac{dn_0}{dk}=\\frac1\\pi\\frac{d\\delta}{dk}.$$\n\n## 18.5 消失的正能态去了哪里？\n\n逐渐打开吸引势，一些原先为正的能级可能穿过零点，变成负能量束缚态。把前式在所有正波数上积分并取反，就数出了正能区少掉的态数。\n\n$$N_b=\\frac{\\delta(0)-\\delta(\\infty)}{\\pi}.$$\n\n这里沿用课程的半直线、有限程实势模型，并排除恰有零能共振的特殊情形。前面方势阱的例子给出 $N_b=1$。单个能量上的散射强度无法提供这个计数，决定结果的是整条连续相移曲线两个端点的差。"
+  },
+  {
+    "type": "note",
+    "id": "lec-19",
+    "course": "qm",
+    "lesson": "19",
+    "title": "散射共振与复波数平面",
+    "summary": "反射波包为何迟迟不返回，共振峰的宽度又怎样反映寿命？",
+    "date": "",
+    "rank": 19,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/time-delay-and-resonances/",
+    "sections": [
+      {
+        "no": "19.1",
+        "name": "时间延迟与共振",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/time-delay-and-resonances/"
+      },
+      {
+        "no": "19.2",
+        "name": "共振对相移、波幅和时间延迟的影响",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/effects-of-resonance-on-phase-shifts-wave-amplitude-and-time-delay/"
+      },
+      {
+        "no": "19.3",
+        "name": "共振模型",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/modelling-a-resonance/"
+      },
+      {
+        "no": "19.4",
+        "name": "半高宽与时间延迟",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/half-width-and-time-delay/"
+      },
+      {
+        "no": "19.5",
+        "name": "复波数平面中的共振",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/resonances-in-the-complex-k-plane/"
+      }
+    ],
+    "body": "## 19.1 被暂时困住的波包\n\n沿用原点有硬墙的半直线模型，在墙边放一个势阱，势阱外再加一道有限高的势垒。入射波从右方到达，只要能量低于垒顶，经典粒子就进不了阱。量子波却有一小部分能穿透势垒，进入墙与势垒之间。\n\n如果每次往返回来的波几乎同相，阱内振幅就会明显增强。势垒同时限制了波从阱内向外泄漏的速度，因而出射波包可能较晚返回。这种在特定能量附近显著增强的暂时滞留，就是本讲讨论的共振（resonance）。\n\n## 19.2 散射强度达到最大就一定有共振吗？\n\n上一讲得到 $|A_s|^2=\\sin^2\\delta$。每当相移穿过 $\\pi/2$ 模 $\\pi$，这个量就等于一。但它无法单独告诉我们相移上升还是下降，也无法说明粒子是否进入势阱。\n\n在讲义的例子里，相移第一次向下经过 $-\\pi/2$ 时，阱内振幅没有明显增强，反射包峰还会提前返回。随后相移迅速向上再次穿过同一数值，阱内振幅和正的时间延迟同时出现尖峰。后一次才对应这里的共振。\n\n因此判断机制时，要对照阱内的概率密度、连续相移曲线和反射延迟。外部的散射强度在这两处看起来完全一样。\n\n## 19.3 给孤立的窄共振建模\n\n忽略缓慢变化的背景相移，选择连续分支，让 $\\delta$ 在波数 $\\alpha$ 附近从接近零迅速增加到接近 $\\pi$。一个简单模型是\n\n$$\\tan\\delta=\\frac{\\beta}{\\alpha-k},\\qquad 0<\\beta\\ll\\alpha.$$\n\n将它代入散射强度和相移导数，可得\n\n$$|A_s|^2=\\frac{\\beta^2}{(k-\\alpha)^2+\\beta^2},$$\n\n$$\\frac{d\\delta}{dk}=\\frac{\\beta}{(k-\\alpha)^2+\\beta^2}.$$\n\n减小 $\\beta$，峰值强度仍为一，但峰形变窄，中心处的相移斜率 $1/\\beta$ 随之增大。\n\n## 19.4 峰宽、寿命与时间延迟\n\n在 $k\\approx\\alpha$ 时，将 $E=\\hbar^2k^2/(2m)$ 在 $\\alpha$ 处线性展开。令 $E_r=\\hbar^2\\alpha^2/(2m)$，定义 $\\Gamma=2\\hbar^2\\alpha\\beta/m$，就得到布赖特–维格纳线形（Breit–Wigner profile）\n\n$$|A_s|^2\\simeq\\frac{(\\Gamma/2)^2}{(E-E_r)^2+(\\Gamma/2)^2}.$$\n\n两处半高点位于 $E_r\\pm\\Gamma/2$，所以半高全宽为 $\\Gamma$。特征寿命为 $\\tau=\\hbar/\\Gamma$。再用上一讲的延迟公式，在共振中心得到\n\n$$\\Delta t=2\\hbar\\frac{d\\delta}{dE}\\simeq\\frac{4\\hbar}{\\Gamma}=4\\tau.$$\n\n寿命描述暂时占据的概率衰减，延迟描述反射波包相对参考包峰的到达时间差。这个四倍关系属于上述窄共振模型，不能把任意散射过程的两种时间直接等同。\n\n## 19.5 把波数延伸到复平面\n\n重写散射振幅，得到\n\n$$A_s=\\frac1{\\cot\\delta-i}=\\frac{\\beta}{\\alpha-k-i\\beta}.$$\n\n让 $k$ 取复数时，分母在 $k=\\alpha-i\\beta$ 处为零。这个点称为极点（pole）。它离实轴越近，沿实轴扫描波数时，观察到的共振峰就越窄。\n\n作为对照，束缚态对应正虚轴上的极点 $k=i\\kappa$。此时 $e^{ikx}=e^{-\\kappa x}$，波函数在远处指数衰减，能量为负。借助同一个复波数平面，就能区分向外泄漏的共振和可归一化的束缚态。"
+  },
+  {
+    "type": "note",
+    "id": "lec-20",
+    "course": "qm",
+    "lesson": "20",
+    "title": "中心势与角动量",
+    "summary": "三个方向在中心势里地位相同，为什么常用角动量的平方和一个分量来标记量子态？",
+    "date": "",
+    "rank": 20,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/translation-operator/",
+    "sections": [
+      {
+        "no": "20.1",
+        "name": "平移算符与中心势",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/translation-operator/"
+      },
+      {
+        "no": "20.2",
+        "name": "角动量算符及其代数",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/angular-momentum-operators-and-their-algebra/"
+      },
+      {
+        "no": "20.3",
+        "name": "角动量的相容观测量",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/commuting-observables-for-angular-momentum/"
+      },
+      {
+        "no": "20.4",
+        "name": "共同本征态与角动量量子化",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/simultaneous-eigenstates-and-quantization-of-angular-momentum/"
+      }
+    ],
+    "body": "前面研究一维散射，粒子的运动方向只有左右之分。现在把一个波包放在原子核旁边，整体绕核转一下。如果势能只看距离，转动前后能量分布应当相同。怎样把这条直觉写成方程？\n\n## 20.1 先看移动波包，再看转动波包\n\n平移算符（translation operator）把波包向右移动 $a$。要知道移动后位置 $x$ 的振幅，就去原图的 $x-a$ 处找。\n\n$$\n(\\hat T(a)\\psi)(x)=\\psi(x-a)\n\\simeq\\psi(x)-a\\partial_x\\psi(x).\n$$\n\n因 $\\hat p_x=-i\\hbar\\partial_x$，一阶改变量是 $-ia\\hat p_x\\psi/\\hbar$。这就是动量作为平移生成元的含义。对绕 $z$ 轴的小转动，同样的逻辑把方位角 $\\phi$ 变成 $\\phi-\\delta\\phi$，对应的生成元是 $\\hat L_z=-i\\hbar\\partial_\\phi$。\n\n以下用 $\\mu$ 表示粒子的质量。中心势（central potential）满足 $V=V(r)$，其中 $r=|\\mathbf r|$。把波包从核附近平移到远处会改变势能，绕核转动却保持 $r$ 不变。对称性由此选出了角动量。\n\n## 20.2 三个转动的次序很重要\n\n轨道角动量（orbital angular momentum）定义为 $\\hat{\\mathbf L}=\\hat{\\mathbf r}\\times\\hat{\\mathbf p}$。例如 $\\hat L_z=\\hat x\\hat p_y-\\hat y\\hat p_x$。不同轴的位置与动量对易，所以这两项都厄米。\n\n由 $[\\hat x_i,\\hat p_j]=i\\hbar\\delta_{ij}$ 展开，可得\n\n$$\n[\\hat L_x,\\hat L_y]=i\\hbar\\hat L_z\n$$\n\n另两式按 $x,y,z$ 循环置换。拿一本书，先绕水平轴再绕竖直轴转各九十度，然后交换次序试一次。两次的朝向通常不同，算符的对易子记录了无穷小转动的这种差别。\n\n为了看到几何图像和算符确实对应，可把 $x=r\\sin\\theta\\cos\\phi$、$y=r\\sin\\theta\\sin\\phi$ 代进链式法则。保持 $r,\\theta$ 不变时，$\\partial_\\phi=-y\\partial_x+x\\partial_y$。两边乘上 $-i\\hbar$，恰好得到刚才写出的 $\\hat L_z$。它只比较围绕同一个轴转过微小角度后的波函数变化。\n\n## 20.3 每个分量都守恒，能否同时有确定值？\n\n中心势下 $\\hat H=\\hat{\\mathbf p}^2/(2\\mu)+V(r)$ 与每个 $\\hat L_i$ 对易，所以各分量的概率分布随时间不变。但是分量之间不对易。若同一个态同时有确定的 $L_x,L_y$，两者的对易子作用在该态上就给零，迫使 $\\hat L_z\\psi=0$。再循环使用对易关系，三个分量都只能为零。\n\n改用 $\\hat L^2=\\hat L_x^2+\\hat L_y^2+\\hat L_z^2$。计算 $[\\hat L^2,\\hat L_z]$ 时，前两项恰好抵消。所以可选 $\\hat H,\\hat L^2,\\hat L_z$ 的共同本征态。这里选 $z$ 轴只是坐标约定。\n\n举个例子，绕轴相位分别为 $e^{i\\phi}$ 与 $e^{-i\\phi}$ 的两个归一化态，若极角部分相同且能量相同，它们的等权叠加仍是能量本征态。此时 $\\langle L_z\\rangle=0$，但一次测量会以各半概率得到 $\\hbar$ 或 $-\\hbar$。平均值为零的态与每次测量都给零的态有不同的涨落。\n\n## 20.4 一圈回到原处，选出第一个整数\n\n写 $\\hat L_zY=m\\hbar Y$，解一阶方程得 $Y=\\Theta(\\theta)e^{im\\phi}$。对普通单值的空间波函数，$\\phi$ 增加 $2\\pi$ 后振幅必须相同，故 $e^{2\\pi im}=1$，即 $m$ 为整数。\n\n还要满足 $\\hat L^2Y=\\hbar^2\\lambda Y$。要求两极正则会给出下一讲的结果 $\\lambda=\\ell(\\ell+1)$，其中 $\\ell=0,1,\\ldots$ 且 $|m|\\le\\ell$。取 $\\ell=1,m=0$，测量 $L_z$ 时必得零，测量 $L^2$ 时却必得 $2\\hbar^2$。一个分量为零完全允许波函数沿其他角度发生变化。"
+  },
+  {
+    "type": "note",
+    "id": "lec-21",
+    "course": "qm",
+    "lesson": "21",
+    "title": "球谐函数与径向方程",
+    "summary": "把粒子限制在球面上会得到哪些能量，放开半径后同一项又如何影响原子中的电子？",
+    "date": "",
+    "rank": 21,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/associated-legendre-functions-and-spherical-harmonics/",
+    "sections": [
+      {
+        "no": "21.1",
+        "name": "缔合勒让德函数与球谐函数",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/associated-legendre-functions-and-spherical-harmonics/"
+      },
+      {
+        "no": "21.2",
+        "name": "球谐函数的正交归一",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/orthonormality-of-spherical-harmonics/"
+      },
+      {
+        "no": "21.3",
+        "name": "有效势和原点边界条件",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/effective-potential-and-boundary-conditions-at-r-0/"
+      },
+      {
+        "no": "21.4",
+        "name": "氢原子的两体问题",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/hydrogen-atom-two-body-problem/"
+      }
+    ],
+    "body": "想象半径 $a$ 的球面上铺着一层波。波可以沿经线或纬线起伏，但半径不能变。这里没有径向动能，哈密顿量只剩 $\\hat H=\\hat L^2/(2\\mu a^2)$。求能量就是找出哪些角向波形在这个算符作用下只乘上一个数。\n\n## 21.1 两个方向各给一个限制\n\n上一讲已得到 $Y=\\Theta(\\theta)e^{im\\phi}$。绕轴一周要求 $m$ 为整数。现在把薛定谔方程两边乘 $2\\mu a^2/\\hbar^2$，记 $\\lambda=2\\mu a^2 E/\\hbar^2$。令 $x=\\cos\\theta$，角动量平方的本征方程变成\n\n$$\n(1-x^2)\\Theta''-2x\\Theta'\n+\\left(\\lambda-\\frac{m^2}{1-x^2}\\right)\\Theta=0.\n$$\n\n这条方程中的两项可以直接从球面几何读出来。沿纬线改变方位角 $d\\phi$，实际走过的长度为 $a\\sin\\theta\\,d\\phi$。越靠近极点，绕一圈的距离越短。同样转过 $m$ 圈相位就需要更陡的空间梯度，因此方程里出现 $m^2/\\sin^2\\theta$。而沿经线计算导数时，还要计入相邻纬圈周长的变化。\n\n端点 $x=\\pm1$ 是两极。同一点可以有任意方位角，所以 $m\\ne0$ 的振幅到这里要降为零。先看 $m=0$，代入 $\\Theta=\\sum_j c_jx^j$，比较同次幂得\n\n$$\nc_{j+2}=\\frac{j(j+1)-\\lambda}{(j+1)(j+2)}c_j.\n$$\n\n偶次与奇次各成一列。要求两端都正则，非零的那一列必须在某个 $\\ell$ 处终止。令 $c_\\ell\\ne0$ 而 $c_{\\ell+2}=0$，立刻得到 $\\lambda=\\ell(\\ell+1)$。\n\n一般情形下先提取 $(1-x^2)^{|m|/2}$，留下的多项式次数为 $\\ell-|m|$。乘回该因子就得到缔合勒让德函数（associated Legendre function）。取归一化常数 $N_{\\ell m}$，把相位约定也收进其中，便有球谐函数（spherical harmonics）\n\n$$\nY_\\ell^m=N_{\\ell m}P_\\ell^{|m|}(\\cos\\theta)e^{im\\phi},\n\\qquad |m|\\le\\ell.\n$$\n\n将 $\\lambda$ 换回能量，$E_\\ell=\\hbar^2\\ell(\\ell+1)/(2\\mu a^2)$。**只测能量不能唯一确定波形。** 固定 $\\ell$ 有 $2\\ell+1$ 个独立的 $m$ 态，它们的任意归一化叠加也有这个能量。再指定 $L_z$ 才选出某个 $Y_\\ell^m$，整体相位任意。\n\n## 21.2 正交归一与一个可直接积分的例子\n\n球面面积元带有 $\\sin\\theta$。用立体角 $d\\Omega=\\sin\\theta\\,d\\theta\\,d\\phi$，正交归一性（orthonormality）写成\n\n$$\n\\int (Y_\\ell^m)^*Y_{\\ell'}^{m'}d\\Omega\n=\\delta_{\\ell\\ell'}\\delta_{mm'}.\n$$\n\n试选 $\\Theta=x,m=0$，代回角方程给出 $\\lambda=2$。又因 $\\int\\cos^2\\theta\\,d\\Omega=2\\pi\\int_{-1}^1x^2dx=4\\pi/3$，所以 $Y_1^0=\\sqrt{3/(4\\pi)}\\cos\\theta$。两个半球振幅异号，概率密度相同。它与常数 $Y_0^0$ 的内积为零，源自两半球的抵消。空间相位 $e^{im\\phi}$ 描述绕轴的变化，定态时间因子另为 $e^{-iE_\\ell t/\\hbar}$。\n\n若 $m\\ne m'$，先积方位角就得到零，因为复指数恰好绕整数圈。若 $m=m'$ 而 $\\ell\\ne\\ell'$，这两个波形属于同一厄米算符 $\\hat L^2$ 的不同本征值，仍然正交。这说明正交约束的是带复共轭的振幅积分。即使两态在每个方向上有相同概率密度，也能互相正交，例如 $Y_1^1$ 和 $Y_1^{-1}$。\n\n## 21.3 放开半径，角向动能成为有效势\n\n对一般中心势取 $\\psi=R(r)Y_\\ell^m$，令 $u=rR$。径向拉普拉斯算符给出 $r^{-2}(r^2R')'=u''/r$，于是\n\n$$\n-\\frac{\\hbar^2}{2\\mu}u''+\n\\left[V(r)+\\frac{\\hbar^2\\ell(\\ell+1)}{2\\mu r^2}\\right]u=Eu.\n$$\n\n方括号是有效势（effective potential）。球面缩小时，同样的角向起伏被压到更短距离，动能代价上升。对库仑势等通常情形取正则解 $u(0)=0$。即使 $R(0)$ 有限且非零也满足它。球壳内的概率为 $|u|^2dr$。\n\n## 21.4 氢原子里，谁的半径在变化？\n\n电子和质子都能动。令相对坐标 $\\mathbf r=\\mathbf r_e-\\mathbf r_p$，质心坐标按质量加权。库仑势只依赖两者间距 $r$，相对运动的质量随之换成约化质量 $\\mu=m_em_p/(m_e+m_p)$。角向解仍是球谐函数，原子能量还要由径向方程决定。"
+  },
+  {
+    "type": "note",
+    "id": "lec-22",
+    "course": "qm",
+    "lesson": "22",
+    "title": "氢原子的尺度与能量量子化",
+    "summary": "同一个径向方程能写出任意负能量的局部解，为什么整颗原子只接受其中的一小部分？",
+    "date": "",
+    "rank": 22,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/center-of-mass-and-relative-motion-wavefunctions/",
+    "sections": [
+      {
+        "no": "22.1",
+        "name": "质心与相对运动的波函数",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/center-of-mass-and-relative-motion-wavefunctions/"
+      },
+      {
+        "no": "22.2",
+        "name": "氢原子的特征尺度",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/scales-of-the-hydrogen-atom/"
+      },
+      {
+        "no": "22.3",
+        "name": "氢原子薛定谔方程",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/schroedinger-equation-for-hydrogen/"
+      },
+      {
+        "no": "22.4",
+        "name": "级数解与能量量子化",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/series-solution-and-quantization-of-the-energy/"
+      },
+      {
+        "no": "22.5",
+        "name": "氢原子的能量本征态",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/energy-eigenstates-of-hydrogen/"
+      }
+    ],
+    "body": "考虑一个在实验室里飞行的氢原子。把它整体加速，内部能级会跟着移动吗？要把原子平动与内部激发分开，先要确定哪一部分能量满足束缚态的边界条件。\n\n## 22.1 两个粒子变成两个运动问题\n\n记总质量 $M=m_e+m_p$、质心（center of mass）$\\mathbf R=(m_e\\mathbf r_e+m_p\\mathbf r_p)/M$、相对位置 $\\mathbf r=\\mathbf r_e-\\mathbf r_p$。在新坐标里 $\\nabla_e=(m_e/M)\\nabla_R+\\nabla_r$，$\\nabla_p=(m_p/M)\\nabla_R-\\nabla_r$。分别平方再除以各自质量，交叉项相消。\n\n$$\n\\hat H=-\\frac{\\hbar^2}{2M}\\nabla_R^2\n-\\frac{\\hbar^2}{2\\mu}\\nabla_r^2-\\frac{g}{r},\n\\qquad \\frac1\\mu=\\frac1{m_e}+\\frac1{m_p}.\n$$\n\n这里 $g=e^2/(4\\pi\\varepsilon_0)$。孤立原子的定态可选为 $e^{i\\mathbf P\\cdot\\mathbf R/\\hbar}\\psi(\\mathbf r)$，省略平面波归一化因子。总能量为 $P^2/(2M)+E$。质心动量可以连续变化，下面只求内部能量 $E$。\n\n## 22.2 为何原子有稳定的大小？\n\n把电子相对质子压在尺度 $r$ 内，动量不确定度约为 $\\hbar/r$。于是能量的粗略估计为 $\\hbar^2/(2\\mu r^2)-g/r$。缩小半径会让库仑能降低，也会让动能更快升高。将估算式对 $r$ 求导，得到长度与能量尺度\n\n$$\na_\\mu=\\frac{\\hbar^2}{\\mu g},\\qquad\nE_{\\rm B}=\\frac{g}{2a_\\mu}.\n$$\n\n忽略质子反冲即取 $\\mu\\simeq m_e$ 时，前者是玻尔半径（Bohr radius），约 $0.529$ 埃，后者约 $13.6$ 电子伏。这一步解释了量级，全部能级仍要靠解方程求出。\n\n## 22.3 先看两个端点\n\n取 $u=rR_{n\\ell}$，定义无量纲半径 $x=2r/a_\\mu$，负能量写成 $E=-4E_{\\rm B}\\kappa^2$，$\\kappa>0$。上一讲的径向方程化为\n\n$$\n-u''(x)+\\left[\\frac{\\ell(\\ell+1)}{x^2}-\\frac1x\\right]u=-\\kappa^2u.\n$$\n\n大 $x$ 时势能趋于零，允许衰减的指数 $e^{-\\kappa x}$。小 $x$ 时试 $u\\sim x^s$，得 $s(s-1)=\\ell(\\ell+1)$。原点条件选 $s=\\ell+1$，排除 $s=-\\ell$。令 $\\rho=\\kappa x$，把两端的行为提出来，写成 $u=\\rho^{\\ell+1}e^{-\\rho}W(\\rho)$。\n\n有一个看似多余的步骤。既然已选了衰减支，为什么还要研究剩下的 $W$ 会不会发散？因为在原点挑选正则解，与在无穷远挑选衰减解，是从两端分别出发做出的要求。把两个因子写进同一个表达式，只是换了未知函数。若能量随便选，原点出发的解一般仍会含有增长成分，藏在剩下的函数里。\n\n## 22.4 一个系数必须恰好为零\n\n代回方程，令 $W=\\sum_{j=0}^\\infty c_j\\rho^j$，逐次比较幂次。\n\n$$\n\\rho W''+2(\\ell+1-\\rho)W'+\n[\\kappa^{-1}-2(\\ell+1)]W=0,\n$$\n\n$$\n\\frac{c_{j+1}}{c_j}\n=\\frac{2(j+\\ell+1)-\\kappa^{-1}}{(j+1)(j+2\\ell+2)}.\n$$\n\n若始终不停，系数比在大 $j$ 时近似 $2/j$，级数会带回 $e^{2\\rho}$ 量级的增长，压倒已提出的衰减因子。要让波函数可归一化，必须存在非负整数 $N$ 使分子为零。于是主量子数（principal quantum number）$n=N+\\ell+1=1/(2\\kappa)$，所以\n\n$$\nE_n=-\\frac{E_{\\rm B}}{n^2},\\qquad n=1,2,\\ldots\n$$\n\n例如要求 $\\ell=1$，且从常数项开始就终止。把 $j=0$ 代入递推式，分子要满足 $4-\\kappa^{-1}=0$。这样 $\\kappa=1/4$，$E=-E_{\\rm B}/4$，对应 $2p$。如果把能量稍微改动一点，第一步就会生成一次项，随后不停地产生更高次数，最终破坏归一化，除非恰好调到另一个允许能量。\n\n## 22.5 从整数读出波形\n\n$N=n-\\ell-1$ 是径向多项式次数，也是正半轴上径向节点数。取 $n=2$，$2s$ 有一个径向节点，$2p$ 没有径向节点，两个能量相同。基态只能取 $(n,\\ell,m)=(1,0,0)$，归一化后\n\n$$\n\\psi_{100}=\\frac{e^{-r/a_\\mu}}{\\sqrt{\\pi a_\\mu^3}}.\n$$\n\n单位体积概率密度在核处最高，等厚球壳的概率密度却正比于 $r^2e^{-2r/a_\\mu}$，在 $a_\\mu$ 处最高。两种问法对应的取样体积不同。"
+  },
+  {
+    "type": "note",
+    "id": "lec-23",
+    "course": "qm",
+    "lesson": "23",
+    "title": "氢原子能谱、简并与里德伯态",
+    "summary": "能量相同的电子云为什么能有不同的形状，高激发态又在哪些方面接近经典轨道？",
+    "date": "",
+    "rank": 23,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/energy-levels-and-diagram-for-hydrogen/",
+    "sections": [
+      {
+        "no": "23.1",
+        "name": "氢原子的能级图",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/energy-levels-and-diagram-for-hydrogen/"
+      },
+      {
+        "no": "23.2",
+        "name": "能谱简并与解的性质",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/degeneracy-in-the-spectrum-and-features-of-the-solution/"
+      },
+      {
+        "no": "23.3",
+        "name": "里德伯原子",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/rydberg-atoms/"
+      },
+      {
+        "no": "23.4",
+        "name": "氢原子中的轨道",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/orbits-in-the-hydrogen-atom/"
+      }
+    ],
+    "body": "考虑两个波函数。一个球对称，中间有一层振幅为零的球壳。另一个沿某根轴分成两瓣，中间隔着一张节面。它们看起来很不一样，氢原子却可以给它们完全相同的能量。能级图里的每条线究竟包含多少信息？\n\n## 23.1 能级图的纵轴与横轴\n\n采用非相对论库仑模型，先忽略自旋。记 $g=e^2/(4\\pi\\varepsilon_0)$，$a_\\mu=\\hbar^2/(\\mu g)$，$E_{\\rm B}=g/(2a_\\mu)$。把电子和质子彼此相距无穷远且相对静止的能量取为零，束缚态能量为 $E_n=-E_{\\rm B}/n^2$。\n\n画图时纵轴取能量，横向按 $\\ell=0,1,2,3$ 排成 $s,p,d,f$ 列。由于径向节点数 $n-\\ell-1$ 不能为负，第一行只有 $1s$，第二行才出现 $2s,2p$，第三行多出 $3d$。能级越来越密，在零能量处接上连续谱。\n\n例如 $2p$ 跃迁到 $1s$ 时，若忽略原子反冲，发出光子的能量是 $E_2-E_1=3E_{\\rm B}/4$，约 $10.2$ 电子伏。谱线告诉我们的是两条水平线的间距。\n\n## 23.2 简并有两种来源\n\n简并（degeneracy）指多个线性独立的本征态拥有同一本征值。任意球对称的标量势都不偏爱方向，固定径向量子数和 $\\ell$ 时，$m=-\\ell,\\ldots,\\ell$ 的 $2\\ell+1$ 个态能量相同。\n\n库仑势还有一层特殊性。只要 $n$ 相同，改变 $\\ell$ 并相应调整径向节点数，也能保持能量不变。所以\n\n$$\nd_n=\\sum_{\\ell=0}^{n-1}(2\\ell+1)=n^2.\n$$\n\n开头的两个例子正是 $2s$ 与 $2p_z$。一个 $2s$ 加上三个 $2p$ 共有四个空间态。给势能加上一点只依赖 $r$ 的修正，这两组一般会分开，三个 $2p$ 仍保持简并。\n\n## 23.3 里德伯原子有多大？\n\n先用维里定理（virial theorem）估算尺度。把归一化的束缚本征态压缩为 $\\psi_b(\\mathbf r)=b^{3/2}\\psi(b\\mathbf r)$。导数多出因子 $b$，而 $1/r$ 只多一个 $b$，所以新态的能量期望为\n\n$$\n\\mathcal E(b)=b^2\\langle T\\rangle+b\\langle V\\rangle.\n$$\n\n为什么能对激发态也这样做？沿归一化的试探态作小变化时，能量的一阶变化是本征值乘上范数平方的一阶变化，而后者为零。因此每个本征态都是驻点，只有基态需要是全局最低点。取 $b=1$ 求导就有 $2\\langle T\\rangle=-\\langle V\\rangle$，从而 $\\langle T\\rangle=-E_n$，$\\langle V\\rangle=2E_n$。这些等式约束平均值。一次动能测量仍可能得到其他结果。\n\n又因 $V=-g/r$，有 $\\langle 1/r\\rangle=1/(n^2a_\\mu)$。其倒数给出典型尺度，通常与 $\\langle r\\rangle$ 不完全相同。主量子数很大的里德伯原子（Rydberg atom）因此可以很大。$n=100$ 时这个尺度约为 $0.53$ 微米，而相邻能级间距约为 $2E_{\\rm B}/n^3$，极小的扰动就可能混合相邻态。\n\n## 23.4 怎样看出近圆轨道？\n\n取最大角动量 $\\ell=n-1$ 和 $m=\\ell$。径向多项式是常数，球壳概率密度为\n\n$$\nP(r)\\propto r^{2n}e^{-2r/(na_\\mu)}.\n$$\n\n令 $\\partial_r\\ln P=0$ 得峰值半径 $r_*=n^2a_\\mu$。随着 $n$ 增大，相对宽度按 $1/\\sqrt n$ 缩小。同时 $|Y_\\ell^\\ell|^2\\propto\\sin^{2\\ell}\\theta$ 把方向限制在赤道附近，形成一圈细环。\n\n这个定态的密度沿整圈均匀，随时间保持不变。相位却沿方位角变化，可以有环形概率流。若要看见局域波包沿环移动，还要让不同能量的分量产生随时间变化的相对相位。"
+  },
+  {
+    "type": "note",
+    "id": "lec-24",
+    "course": "qm",
+    "lesson": "24",
+    "title": "从氢原子到二能级系统与自旋",
+    "summary": "只保留两个独立的量子态，为什么还能构造角动量，又怎样找出真正的能量本征态？",
+    "date": "",
+    "rank": 24,
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/more-on-the-hydrogen-atom-degeneracies-and-orbits/",
+    "sections": [
+      {
+        "no": "24.1",
+        "name": "氢原子简并与轨道的进一步讨论",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/more-on-the-hydrogen-atom-degeneracies-and-orbits/"
+      },
+      {
+        "no": "24.2",
+        "name": "最简单的量子系统",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/the-simplest-quantum-system/"
+      },
+      {
+        "no": "24.3",
+        "name": "哈密顿量与自旋角动量",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/hamiltonian-and-emerging-spin-angular-momentum/"
+      },
+      {
+        "no": "24.4",
+        "name": "哈密顿量的本征态",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/eigenstates-of-the-hamiltonian/"
+      }
+    ],
+    "body": "考虑两个互相正交的原子态。即使实验只涉及它们，也不能只列出两个能量就算描述完系统。两个振幅各有多少、相位差是多少，都会影响下一次测量。先看氢原子怎样展示这一自由度。\n\n## 24.1 同一能量容许不同的形状\n\n在纯库仑模型里，$2s$ 与 $2p_z$ 具有相同能量。记对应的归一化空间波函数为 $s,p$，则 $(s+p)/\\sqrt2$ 与 $(s-p)/\\sqrt2$ 也都是能量本征态。展开概率密度得到\n\n$$\n\\frac12\\bigl(|s|^2+|p|^2\\bigr)\\ \\pm\\ \\operatorname{Re}(s^*p).\n$$\n\n关于赤道反射时，$s$ 不变，$p$ 变号，干涉项让两种组合的密度向相反方向偏移。两部分都带同一时间因子，所以偏移可以保持不变。\n\n还能把量子数和经典椭圆作比较。对势 $-g/r$ 的经典束缚轨道，偏心率满足 $e_{\\rm orb}^2=1+2EL^2/(\\mu g^2)$。代入氢原子的能量和角动量平方作半经典估算，\n\n$$\ne_{\\rm orb}^2\\simeq 1-\\frac{\\ell(\\ell+1)}{n^2}.\n$$\n\n固定大 $n$，最大 $\\ell=n-1$ 给出接近圆形的情形。减小 $\\ell$ 时，角动量势垒变弱，更容易接近原点。这里比较的是轨道的尺度和形状，量子数没有指定某一时刻电子在椭圆上的位置。\n\n## 24.2 二能级系统究竟需要几个数？\n\n在二能级系统（two-level system）里选一组正交归一基 $|0\\rangle,|1\\rangle$。纯态写成 $|\\psi\\rangle=a|0\\rangle+b|1\\rangle$，要求 $|a|^2+|b|^2=1$。去掉整体相位以后只剩两个实参数，可写成\n\n$$\n|\\psi\\rangle=\\cos\\frac{\\theta}{2}|0\\rangle+\ne^{i\\phi}\\sin\\frac{\\theta}{2}|1\\rangle.\n$$\n\n沿原基测量时，结果只依赖 $\\theta$。若改测 $|+\\rangle=(|0\\rangle+|1\\rangle)/\\sqrt2$，就有 $P_+=|a+b|^2/2$。例如 $a=b$ 和 $a=-b$ 在原基上各给一半概率，换基后却分别必得和绝不会得到 $+$。\n\n## 24.3 从厄米矩阵中读出角动量\n\n对角元必须为实数，两个非对角元互为共轭。因此任意二阶厄米哈密顿量都能写成\n\n$$\nH=h_0 I+\n\\begin{pmatrix}\nh_z&h_x-ih_y\\\\\nh_x+ih_y&-h_z\n\\end{pmatrix}\n=h_0I+\\mathbf h\\cdot\\boldsymbol\\sigma.\n$$\n\n四个 $h$ 都是实数，量纲是能量。三个方向各自的系数矩阵叫泡利矩阵（Pauli matrices）。直接相乘有 $\\sigma_x\\sigma_y=i\\sigma_z$，倒序相乘则变号。定义 $S_i=\\hbar\\sigma_i/2$ 后得到\n\n$$\n[S_x,S_y]=i\\hbar S_z,\\qquad\nS^2=\\frac34\\hbar^2 I.\n$$\n\n对照 $s(s+1)\\hbar^2$ 可知 $s=1/2$。任意二能级系统都能用这套代数描述，常称为赝自旋。对于电子的内禀自旋，它还对应真实的空间旋转。先前轨道角动量必须取整数的论证依赖单值标量空间波函数，不能直接套到这里。\n\n## 24.4 哪一组基底能让时间演化最简单？\n\n用 $(\\mathbf h\\cdot\\boldsymbol\\sigma)^2=|\\mathbf h|^2 I$，可得 $E_\\pm=h_0\\pm|\\mathbf h|$。若 $\\mathbf h\\ne0$，沿 $\\mathbf h$ 和反向的自旋态就是能量本征态。若 $\\mathbf h=0$，两能量重合，任何基都可以。\n\n取 $H=\\Delta\\sigma_x/2$，$\\Delta>0$。直接作用可验证 $(|0\\rangle\\pm|1\\rangle)/\\sqrt2$ 的本征值是 $\\pm\\Delta/2$。从 $|0\\rangle$ 出发，两种能量等权叠加，能量期望为零，但测量只会给出这两个非零值。各自乘上 $e^{-iE_\\pm t/\\hbar}$ 再合成，可得\n\n$$\nP_{0\\to1}(t)=\\sin^2\\!\\left(\\frac{\\Delta t}{2\\hbar}\\right).\n$$\n\n现在可以回看开头的例子。简并时相对相位不动，解除简并后，相对相位随时间累积，同样的叠加原理就产生了可测的振荡。"
+  },
+  {
+    "id": "qm-21-1",
+    "lesson": "21.1",
+    "title": "球谐函数",
+    "summary": "从球面上的自由粒子出发，看一周的相位变化和两极的边界条件如何给出量子数。",
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/associated-legendre-functions-and-spherical-harmonics/",
+    "body": "## 把半径固定，波还能怎样变化？\n\n设一个质量为 $\\mu$ 的粒子只能在半径 $a$ 的球面上自由运动。在每个方向 $(\\theta,\\phi)$ 上，写下它的复振幅 $Y(\\theta,\\phi)$。我们想找出球面上最基本的一组波形，像在圆环上寻找傅里叶模式一样。\n\n球面上只剩角向动能。定态方程可以写成\n\n$$\\frac{\\hat L^2}{2\\mu a^2}Y=EY.$$\n\n令 $\\lambda=2\\mu a^2E/\\hbar^2$。此时 $\\lambda$ 仍是未知数。由于 $\\hat L^2$ 和 $\\hat L_z$ 对易，我们可以选取它们的共同本征函数。\n\n## 沿纬线走一圈\n\n先解 $\\hat L_zY=m\\hbar Y$。由 $\\hat L_z=-i\\hbar\\,\\partial_\\phi$ 可得\n\n$$Y(\\theta,\\phi)=\\Theta(\\theta)e^{im\\phi}.$$\n\n沿同一条纬线走一圈会回到出发点，波函数必须单值。所以 $e^{2\\pi im}=1$，即 $m$ 为整数。沿方位角增大的方向绕一周，非零振幅的相位累计改变 $2\\pi m$。\n\n想象把这条纬线逐渐向北极收缩。到了北极，所有经度都指向同一个点。若 $m\\ne0$，让不同经度上的复振幅连续汇合的唯一办法，就是让振幅降至零。\n\n## 从两极的要求得到角动量\n\n令 $x=\\cos\\theta$，把方位角部分代回 $\\hat L^2$ 的本征方程，得到缔合勒让德方程。\n\n$$(1-x^2)\\Theta''-2x\\Theta'+\\left(\\lambda-\\frac{m^2}{1-x^2}\\right)\\Theta=0.$$\n\n先看 $m=0$。把 $\\Theta=\\sum_k a_k x^k$ 代入，比较 $x^k$ 的系数，得到\n\n$$a_{k+2}=\\frac{k(k+1)-\\lambda}{(k+1)(k+2)}a_k.$$\n\n奇、偶两组系数分别递推。要让解在 $x=\\pm1$ 两端都保持正则，保留的级数必须截断。若最高次为 $\\ell$，则 $a_\\ell\\ne0$ 且 $a_{\\ell+2}=0$。递推式的分子必须为零，故 $\\lambda=\\ell(\\ell+1)$。\n\n对一般的 $m$，先提出两极附近的因子 $(1-x^2)^{|m|/2}$。余下的正则解是次数为 $k=\\ell-|m|$ 的多项式，因此 $|m|\\le\\ell$。归一化后得到球谐函数（spherical harmonics）\n\n$$Y_\\ell^m=N_{\\ell m}P_\\ell^{|m|}(\\cos\\theta)e^{im\\phi}.$$\n\n这里 $P_\\ell^{|m|}$ 是缔合勒让德函数，常数 $N_{\\ell m}$ 包含归一化和相位约定。\n\n## 用一个简单解核对\n\n取 $\\Theta=x$、$m=0$，方程立刻化为 $-2x+\\lambda x=0$，所以 $\\lambda=2$，对应 $\\ell=1$。这就是熟悉的 $p_z$ 角向波形 $\\cos\\theta$。它绕 $z$ 轴旋转时保持不变，因此 $L_z=0$，而 $L^2=2\\hbar^2$。\n\n对固定半径的粒子，允许的能量为\n\n$$E_\\ell=\\frac{\\hbar^2\\ell(\\ell+1)}{2\\mu a^2}.$$\n\n为什么同一能量容许不同的 $m$？球面上没有一个方向比其他方向特殊。绕不同轴观察同一个模式，可能会混合不同的 $m$ 分量，但整个角向动能保持不变。给定 $\\ell$ 时，我们可以找到 $2\\ell+1$ 个独立的共同本征态。它们的线性组合也具有相同的能量。\n\n一旦半径也能变化，这一项会进入径向方程，成为与距离有关的角向动能。",
+    "type": "note",
+    "course": "qm",
+    "date": "2026-12-13",
+    "rank": 6
+  },
+  {
+    "id": "qm-21-2",
+    "lesson": "21.2",
+    "title": "正交归一与 p 轨道",
+    "summary": "两个波函数可以处处重叠却彼此正交，也可以概率密度相同却有不同的角动量。",
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/orthonormality-of-spherical-harmonics/",
+    "body": "## 球面上的面积怎样计算？\n\n在地球仪上画两个经纬度跨度相同的小格子，一个靠近赤道，一个靠近北极。靠近北极的格子更窄，因为纬圈的半径只有 $r\\sin\\theta$。两条边的长度分别是 $r\\,d\\theta$ 和 $r\\sin\\theta\\,d\\phi$，所以面积元为 $r^2d\\Omega$，其中立体角（solid angle）元为\n\n$$d\\Omega=\\sin\\theta\\,d\\theta\\,d\\phi.$$\n\n球面上两个复函数的内积，要用这个权重积分，还要对第一个函数取复共轭。\n\n$$\\langle f|g\\rangle=\\int f^*(\\theta,\\phi)g(\\theta,\\phi)\\,d\\Omega.$$\n\n## 亲手算出 p 轨道的归一化系数\n\n取 $Y_1^0=A\\cos\\theta$。归一化要求在整个球面上对模平方积分得到 1。令 $x=\\cos\\theta$，便有\n\n$$1=2\\pi|A|^2\\int_{-1}^{1}x^2\\,dx=\\frac{4\\pi}{3}|A|^2.$$\n\n选择正实数系数，得到 $Y_1^0=\\sqrt{3/(4\\pi)}\\cos\\theta$。与它相比，$Y_0^0=1/\\sqrt{4\\pi}$ 在整个球面上取常数。两者的内积正比于 $\\int_{-1}^{1}x\\,dx=0$。\n\n这两个函数在几乎整个球面上都同时非零。内积之所以消失，是因为北半球和南半球提供的贡献恰好相反。把振幅换成概率密度再相乘，就会丢掉这种抵消。\n\n一般的正交归一性（orthonormality）写成\n\n$$\\int (Y_\\ell^m)^*Y_{\\ell'}^{m'}\\,d\\Omega=\\delta_{\\ell\\ell'}\\delta_{mm'}.$$\n\n因此只要用某个基函数的复共轭乘上角向波函数，再积分，就能单独取出该模式的系数。\n\n具体地，把任意平方可积的角向波函数 $f$ 写成球谐函数的线性组合，就有\n\n$c_{\\ell m}=\\int(Y_\\ell^m)^* f\\,d\\Omega.$\n\n这个运算叫作投影（projection）。如果 $f$ 已归一化，那么 $|c_{\\ell m}|^2$ 给出的就是同时测得对应的 $L^2$ 和 $L_z$ 本征值的概率。要查看某个 $\\ell$ 的总权重，还需把属于这组的所有 $m$ 的概率相加。\n\n## 相同的概率密度，不同的角动量\n\n采用常用的相位约定，$\\ell=1$ 的另两个角向模式为\n\n$$Y_1^{\\pm1}=\\mp\\sqrt{\\frac{3}{8\\pi}}\\sin\\theta\\,e^{\\pm i\\phi}.$$\n\n两者的模平方完全相同。只看空间概率密度，无法辨认相位绕行方向。测量 $L_z$ 时，一个确定给出 $+\\hbar$，另一个确定给出 $-\\hbar$。\n\n化学里常用的实轨道 $p_x$，其归一化角向部分可以写成\n\n$$p_x=\\frac{Y_1^{-1}-Y_1^{+1}}{\\sqrt2}=\\sqrt{\\frac{3}{4\\pi}}\\sin\\theta\\cos\\phi.$$\n\n这里省略了共同的径向因子。由两项的展开系数可知，测量 $L_z$ 得到 $\\pm\\hbar$ 的概率各为一半。于是 $\\langle L_z\\rangle=0$，但单次测量永远不会得到零。\n\n对比 $p_z=Y_1^0$，它每次测量 $L_z$ 都得到零。两个态的期望值相同，测量结果的分布却不同。",
+    "type": "note",
+    "course": "qm",
+    "date": "2026-12-13",
+    "rank": 5
+  },
+  {
+    "id": "qm-21-3",
+    "lesson": "21.3",
+    "title": "径向方程与有效势",
+    "summary": "让粒子离开固定球面，从角向动能推导离心势垒，再看原点附近的电子密度。",
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/effective-potential-and-boundary-conditions-at-r-0/",
+    "body": "## 角向动能去了哪里？\n\n设势能 $V(r)$ 只依赖到原点的距离。对于这样的中心势，可以选择分离变量形式的能量本征态 $\\psi=R(r)Y_\\ell^m(\\theta,\\phi)$。角向动能算符 $\\hat L^2/(2\\mu r^2)$ 作用在这个态上，给出\n\n$$\\frac{\\hat L^2}{2\\mu r^2}\\psi=\\frac{\\hbar^2\\ell(\\ell+1)}{2\\mu r^2}\\psi.$$\n\n原先固定的球面半径现在成了变量 $r$。角向动能随半径改变，所以它会影响径向分布。代回三维薛定谔方程并提出共同的球谐函数，得到\n\n$$-\\frac{\\hbar^2}{2\\mu}\\left(R''+\\frac{2}{r}R'\\right)+V_{\\mathrm{eff}}(r)R=ER,$$\n\n$$V_{\\mathrm{eff}}(r)=V(r)+\\frac{\\hbar^2\\ell(\\ell+1)}{2\\mu r^2}.$$\n\n这就是有效势（effective potential）。它保留了 $\\ell$，却没有出现 $m$。在同一中心势中，改变 $m$ 可以改变角向相位和分布，同时保留同一个径向解。\n\n## 为什么定义 u？\n\n令 $u(r)=rR(r)$。对乘积求两次导数，有 $u''=2R'+rR''$。将上面的径向方程乘以 $r$，一阶导数就合并进了 $u''$。\n\n$$-\\frac{\\hbar^2}{2\\mu}u''+V_{\\mathrm{eff}}(r)u=Eu.$$\n\n这个变换还有概率上的含义。对半径从 $r$ 到 $r+dr$ 的薄球壳积分，利用 $\\int|Y_\\ell^m|^2d\\Omega=1$，得到\n\n$$dP=r^2|R(r)|^2\\,dr=|u(r)|^2\\,dr.$$\n\n因此 $|u|^2$ 描述单位径向距离内的概率。$|\\psi|^2$ 描述单位体积内的概率。半径越小，同样厚度的球壳容纳的体积也越小。\n\n例如在一小片密度近似均匀的区域内，比较半径为 $r$ 和 $2r$、厚度相同的两个薄球壳。后者容纳电子的概率约为前者的四倍，原因就在于面积随半径的平方增长。\n\n## 靠近原点时发生什么？\n\n想象把一个带有角向起伏的波形缩到更小的球面上。相同的角度跨度对应更短的实际距离，沿球面的空间变化更剧烈，动能随之升高。这就是离心势垒（centrifugal barrier）的来源。\n\n对氢原子的库仑势，吸引项随 $-1/r$ 变化。只要 $\\ell>0$，正的离心项就会在足够小的 $r$ 处占主导。尝试 $u\\sim r^s$，比较径向方程中 $r^{s-2}$ 阶的系数，得到\n\n$$s(s-1)=\\ell(\\ell+1).$$\n\n两个候选指数是 $\\ell+1$ 和 $-\\ell$。当 $\\ell\\ge1$ 时，后一支使 $\\int_0^\\epsilon |u|^2dr$ 发散。当 $\\ell=0$ 时，后一支会使 $R\\sim 1/r$，在原点引入原始库仑方程中没有的点源。通常的氢原子解因此满足\n\n$$u(0)=0,\\qquad u\\sim r^{\\ell+1},\\qquad R\\sim r^\\ell.$$\n\n只有 s 态可以在核处具有非零的空间概率密度。即使是这样的 s 态，径向概率密度在原点仍然为零。两者相差的球壳体积因子，正是解开这个表面矛盾的关键。",
+    "type": "note",
+    "course": "qm",
+    "date": "2026-12-14",
+    "rank": 7
+  },
+  {
+    "id": "qm-21-4",
+    "lesson": "21.4",
+    "title": "氢原子的两体问题",
+    "summary": "用质心和相对坐标分离电子与质子的运动，推导约化质量为何出现在氢原子方程中。",
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/hydrogen-atom-two-body-problem/",
+    "body": "## 谁在绕谁运动？\n\n氢原子中，电子与质子相互吸引。哪怕没有外力，整个原子也能在空间中平移，同时保留相同的内部状态。要研究束缚能，首先要把整体运动和内部运动区分开。\n\n记电子和质子的质量为 $m_e,m_p$，位置为 $\\mathbf r_e,\\mathbf r_p$。在非相对论库仑模型下，哈密顿量为\n\n$$\\hat H=\\frac{\\hat{\\mathbf p}_e^2}{2m_e}+\\frac{\\hat{\\mathbf p}_p^2}{2m_p}-\\frac{e^2}{4\\pi\\varepsilon_0|\\mathbf r_e-\\mathbf r_p|}.$$\n\n势能只依赖两个位置的差。我们据此选择相对坐标 $\\mathbf r=\\mathbf r_e-\\mathbf r_p$。第二组坐标选为质心（center of mass）的位置\n\n$$\\mathbf X=\\frac{m_e\\mathbf r_e+m_p\\mathbf r_p}{M},\\quad M=m_e+m_p.$$\n\n反解得到 $\\mathbf r_e=\\mathbf X+(m_p/M)\\mathbf r$ 和 $\\mathbf r_p=\\mathbf X-(m_e/M)\\mathbf r$。在质心系中，两个粒子分处质心两侧，较重的质子离质心更近。\n\n## 为什么按质量加权？\n\n动量算符是对位置求导。利用链式法则，\n\n$$\\nabla_e=\\frac{m_e}{M}\\nabla_X+\\nabla_r,$$\n\n$$\\nabla_p=\\frac{m_p}{M}\\nabla_X-\\nabla_r.$$\n\n将两个式子分别平方，再分别除以各自的质量。电子项中混合导数 $\\nabla_X\\cdot\\nabla_r$ 的系数是 $2/M$，质子项中的系数恰好是 $-2/M$。两者抵消后，质心运动和相对运动便可以独立求解。\n\n剩下的相对坐标二阶导数前面出现了两个质量倒数的和。把它记作约化质量（reduced mass）的倒数，\n\n$$\\frac1\\mu=\\frac1{m_e}+\\frac1{m_p},\\qquad \\mu=\\frac{m_em_p}{m_e+m_p}.$$\n\n## 内部运动又回到了中心势\n\n新的哈密顿量可以写成 $\\hat H=\\hat H_{\\mathrm{CM}}+\\hat H_{\\mathrm{rel}}$，两部分分别为\n\n$$\\hat H_{\\mathrm{CM}}=-\\frac{\\hbar^2}{2M}\\nabla_X^2,$$\n\n$$\\hat H_{\\mathrm{rel}}=-\\frac{\\hbar^2}{2\\mu}\\nabla_r^2-\\frac{e^2}{4\\pi\\varepsilon_0r}.$$\n\n第一项就是质量为 $M$ 的自由粒子的动能。第二项描述电子与质子之间的相对运动。这里的 $r$ 表示两者的间距，原点 $r=0$ 对应两者位置重合。\n\n这里还能做一个物理检查。若给原子整体增加一个匀速平移，两个粒子的位置会随时间多出相同的位移。相对坐标保持不变，内部能级也保持不变，改变的是质心的动能。\n\n可以用两个极限检查这个结果。若两粒子质量都为 $m$，约化质量是 $m/2$。若质子质量趋向无穷，$\\mu$ 则趋近于 $m_e$，这时固定原子核的近似就成为精确极限。\n\n对真实氢原子，$\\mu\\approx0.99946m_e$。保留这个小差别，就能描述核质量变化对内部能级的影响。接下来只需把相对运动的库仑势代入上一节的径向方程，寻找满足原点边界条件且在无穷远可归一化的解。",
+    "type": "note",
+    "course": "qm",
+    "date": "2026-12-14",
+    "rank": 8
+  },
+  {
+    "id": "qm-02",
+    "lesson": "2.1",
+    "title": "叠加与相对相位",
+    "summary": "光子走两条路径的概率各占一半，改变其中一路的相位，就能让光子从另一个出口出现。",
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/more-on-superposition/",
+    "body": "## 两条路径各占一半\n\n想象一台马赫–曾德尔干涉仪（Mach–Zehnder interferometer）。每次送入一个光子，第一块分束器把它制备成两条路径的相干叠加。用 $|A\\rangle$ 和 $|B\\rangle$ 表示两个正交的路径态。选好相位约定后，光子到达第二块分束器之前的状态可以写成\n\n$$|\\psi\\rangle=\\frac{|A\\rangle+e^{i\\phi}|B\\rangle}{\\sqrt{2}}.$$\n\n如果这时直接测量路径，两个概率都是 $1/2$。无论怎样调节相位差 $\\phi$，沿两条路径分别计数都看不出变化。\n\n## 换一种测量方式\n\n保留第二块分束器，让两条路径重新汇合。把两个出口对应的测量态写成 $|\\pm\\rangle=(|A\\rangle\\pm|B\\rangle)/\\sqrt{2}$。到达正号出口的概率幅是两条路径贡献的和，\n\n$$\\langle+|\\psi\\rangle=\\frac{1+e^{i\\phi}}{2}.$$\n\n取模平方就得到两个出口的概率。\n\n$$P_+=\\frac{1+\\cos\\phi}{2},\\qquad P_-=\\frac{1-\\cos\\phi}{2}.$$\n\n相位差为零时，光子总从正号出口出现。把一路光程增加半个波长，$\\phi$ 增加 $\\pi$，亮暗出口便完全交换。在路径上测量看不出的差别，经过干涉就转化成了可见的计数差。\n\n## 哪部分相位有意义\n\n如果把整个态乘以 $e^{i\\alpha}$，每个出口的概率幅也只会整体乘上同一个因子。取模平方后它就消失了。这叫整体相位（global phase）。只改变一路会改变两项之间的相对相位（relative phase），干涉项随之改变。\n\n作为对照，若随机让一半光子走 A、另一半走 B，且两路之间没有相干性，理想的第二块分束器会把计数平均分给两个出口。此时扫描相位差也看不到亮暗交替。",
+    "type": "note",
+    "course": "qm",
+    "date": "",
+    "rank": 1
+  },
+  {
+    "id": "qm-03",
+    "lesson": "3.3",
+    "title": "康普顿散射",
+    "summary": "光子改变方向时，电子带走反冲动量和能量。两条守恒定律给出了波长的变化。",
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/compton-scattering/",
+    "body": "## 光子改变方向的代价\n\n用一束单色 X 射线照射靶材，在不同角度测量散射光的波长。先看最简单的模型，入射光子与一个初始静止的自由电子碰撞。设光子入射和出射能量分别是 $E$ 和 $E'$，两束光的夹角为 $\\theta$。\n\n光子没有静质量，却携带大小为 $E/c$ 的动量。即使光子只改变方向，动量矢量也会变化。电子必须带走这部分动量，反冲所需的动能由光子提供，所以出射光子的波长变长。\n\n## 消去反冲电子\n\n由动量守恒，电子反冲动量是两个光子动量矢量之差。用余弦定理求模平方，\n\n$$p_e^2c^2=E^2+E'^2-2EE'\\cos\\theta.$$\n\n设电子质量为 $m_e$。由能量守恒，散射后电子的总能量是 $m_ec^2+E-E'$。代入相对论能量与动量的关系，\n\n$$(m_ec^2+E-E')^2=m_e^2c^4+p_e^2c^2.$$\n\n将两个式子合并，消去相同项，得到 $m_ec^2(E-E')=EE'(1-\\cos\\theta)$。两边除以 $EE'$，再用 $E=hc/\\lambda$ 换成波长，\n\n$$\\lambda'-\\lambda=\\frac{h}{m_ec}(1-\\cos\\theta).$$\n\n## 从三个角度读懂公式\n\n电子的康普顿波长（Compton wavelength）是 $h/(m_ec)\\approx2.43\\,\\mathrm{pm}$。沿原方向散射时波长不变，转过直角时增加约 $2.43\\,\\mathrm{pm}$，反向散射时增量最大，约为 $4.85\\,\\mathrm{pm}$。\n\n固定散射角时，波长增量与入射波长无关。对可见光而言，几皮米只占极小的比例。换成波长更短的 X 射线，同样的增量就更容易从光谱中分辨出来。\n\n真实靶材的谱线里还可能出现几乎没有位移的峰。若整个原子一起反冲，公式中起作用的质量就大得多。相同动量对应的反冲能量更小，因而波长位移也小得多。",
+    "type": "note",
+    "course": "qm",
+    "date": "",
+    "rank": 2
+  },
+  {
+    "id": "qm-14",
+    "lesson": "14.2",
+    "title": "谐振子的能量量子化",
+    "summary": "从幂级数的递推式看，无穷远处的归一化条件如何选出一列等间距能级。",
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/quantization-of-the-energy/",
+    "body": "## 为什么要先提出一个高斯因子\n\n考虑质量为 $m$、角频率为 $\\omega$ 的一维谐振子，势能为 $V(x)=m\\omega^2x^2/2$。引入无量纲坐标 $u=x\\sqrt{m\\omega/\\hbar}$ 和无量纲能量 $\\varepsilon=2E/(\\hbar\\omega)$，定态方程变成\n\n$$\\psi''(u)+(\\varepsilon-u^2)\\psi(u)=0.$$\n\n远离中心时，$u^2$ 占主导。两类解的主要指数因子分别是 $e^{u^2/2}$ 和 $e^{-u^2/2}$。束缚态必须能归一化，因此先把衰减部分提出来，令 $\\psi(u)=h(u)e^{-u^2/2}$。代回方程得到\n\n$$h''-2uh'+(\\varepsilon-1)h=0.$$\n\n## 量子化出现在递推式里\n\n将 $h(u)=\\sum_{j=0}^\\infty a_ju^j$ 代入，收集 $u^j$ 的系数。二阶导数把 $j+2$ 次项降到 $j$ 次，其余两项只涉及 $a_j$，于是\n\n$$a_{j+2}=\\frac{2j+1-\\varepsilon}{(j+2)(j+1)}a_j.$$\n\n偶次项和奇次项各自递推。若其中一支一直延伸，系数之比在大 $j$ 时近似为 $2/j$，与 $e^{u^2}$ 的级数具有相同的主导增长趋势。这会抵消先前提出的高斯衰减。把两支混合也无法同时除去两端的发散。\n\n## 哪些能量能让级数停下来\n\n保留一支，令另一支的起始系数为零。若最高项为 $a_nu^n$ 且 $a_n\\neq0$，要让下一项消失，递推式的分子就必须为零。因此 $\\varepsilon=2n+1$，还原单位便得到\n\n$$E_n=\\hbar\\omega\\left(n+\\frac12\\right),\\qquad n=0,1,2,\\ldots$$\n\n剩下的多项式与厄米多项式（Hermite polynomial）成正比。基态对应常数乘高斯函数，第一激发态多出一个 $u$ 因子，原点随之出现节点。能级间隔是 $\\hbar\\omega$，最低能量仍有 $\\hbar\\omega/2$。\n\n取 $n=2$ 做个检验。此时 $\\varepsilon=5$，从 $a_0$ 出发得到 $a_2=-2a_0$，接着 $a_4=0$。令奇数项全为零，波函数就正比于 $(1-2u^2)e^{-u^2/2}$。它在 $u=\\pm1/\\sqrt{2}$ 各有一个节点，且两端都趋于零。这样能直接看到递推式选出的能量怎样影响波函数的形状。",
+    "type": "note",
+    "course": "qm",
+    "date": "",
+    "rank": 3
+  },
+  {
+    "id": "qm-20",
+    "lesson": "20.4",
+    "title": "角动量与共同本征态",
+    "summary": "从绕轴旋转看懂为什么可以同时确定轨道角动量的平方和一个分量。",
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/simultaneous-eigenstates-and-quantization-of-angular-momentum/",
+    "body": "## 哪些量能同时确定\n\n在中心势 $V(r)$ 中，绕原点旋转整个系统不会改变势能。轨道角动量算符 $\\hat{\\mathbf L}=\\hat{\\mathbf r}\\times\\hat{\\mathbf p}$ 描述波函数对旋转的响应。但绕不同轴旋转的先后次序会影响结果，对应的算符也不对易。\n\n$$[\\hat L_x,\\hat L_y]=i\\hbar\\hat L_z.$$\n\n三个分量通常不能同时具有确定值。将三个分量的平方相加得到 $\\hat L^2$，它在旋转下保持不变，并满足 $[\\hat L^2,\\hat L_z]=0$。因此可以选取一组共同本征态，让每个态同时具有确定的角动量大小和沿选定轴的投影。\n\n## 沿纬线走一圈\n\n在球坐标中，绕 $z$ 轴旋转只改变方位角 $\\phi$。令 $\\hat L_z$ 的本征值为 $m\\hbar$，则角向波函数满足\n\n$$-i\\hbar\\frac{\\partial Y}{\\partial\\phi}=m\\hbar Y.$$\n\n固定极角 $\\theta$，解得 $Y=\\Theta(\\theta)e^{im\\phi}$。绕轴一周回到同一点，轨道波函数必须单值，于是 $e^{2\\pi im}=1$，$m$ 只能取整数。这里的相位随空间位置变化，讨论的是同一时刻各点之间的关系。\n\n## 沿 z 轴分布的轨道\n\n取 $f(\\theta,\\phi)=\\cos\\theta$，也就是 $p_z$ 轨道的角向部分，暂时略去归一化因子。它沿任意纬线都保持不变，所以 $\\hat L_z f=0$。再算角动量平方，含 $\\phi$ 的导数消失，剩下\n\n$$\\hat L^2 f=-\\frac{\\hbar^2}{\\sin\\theta}\\frac{d}{d\\theta}\\left(-\\sin^2\\theta\\right)=2\\hbar^2 f.$$\n\n这个态沿 $z$ 轴两端的概率密度最大，测量 $L_z$ 却必定得到零。绕其他轴旋转仍会改变波函数，因此总的轨道角动量平方可以非零。\n\n这里的 $z$ 轴由观测者选择。若换一根轴测量，同一个态可以分解成新投影算符的多个本征态。改变测量方向会改变各投影的概率，角动量平方的测量结果仍然相同。",
+    "type": "note",
+    "course": "qm",
+    "date": "",
+    "rank": 4
+  }
+]

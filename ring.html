@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>圆环上的定态与叠加态</title>
+<script>
+if (new URLSearchParams(location.search).get('theme') === 'light') document.documentElement.dataset.theme = 'light';
+if (parent !== window) document.documentElement.dataset.embedded = '';
+</script>
+<style>
+:root{
+  color-scheme:dark;--background:#0b0e0e;--foreground:#e8ebe8;--accent:#83f49f;
+  --card:#161b1b;--muted:#323b39;--hint:#a3afaa;--border:#46534e;
+  --green:var(--accent);--red:#ff9175;--viz-series-1:var(--accent);--viz-series-2:#ffa57d;
+  --viz-series-3:#82c3ff;--viz-series-4:#c49bff;--viz-series-6:#62d697;
+  --font-size-base:14px;accent-color:var(--accent);background:var(--background);color:var(--foreground);
+  font:var(--font-size-base)/1.65 "SFMono-Regular",Consolas,"Liberation Mono",Menlo,"PingFang SC","Microsoft YaHei",monospace;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;font-variant-numeric:tabular-nums
+}
+:root[data-theme=light]{
+  color-scheme:light;--background:#f8faf8;--foreground:#16241b;--accent:#08753e;--card:#f0f4f1;
+  --muted:#dbe5e0;--hint:#51615b;--border:#9aafa3;--red:#b03619;
+  --viz-series-2:#bf4b22;--viz-series-3:#1262b2;--viz-series-4:#7c31bc;--viz-series-6:#178351
+}
+:root[data-embedded]{overflow:hidden}
+*{box-sizing:border-box}
+body{display:flow-root;margin:0;padding:clamp(10px,2vw,16px);min-width:0}
+h3{margin:0 0 8px;line-height:1.55;font-size:16px;font-weight:600;text-wrap:pretty}
+button,select,input{font:inherit;color:inherit;min-width:0;max-width:100%;margin:0}
+button,select{cursor:pointer;background:var(--card);border:1px solid var(--border);padding:5px 12px;border-radius:4px;line-height:1.4;min-height:36px}
+button:hover,select:hover{border-color:var(--accent)}
+button[aria-pressed=true]{color:var(--background);background:var(--accent);border-color:var(--accent);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+select{display:block;width:100%}
+input[type=range]{display:block;width:100%;height:34px;cursor:pointer}
+output{color:var(--accent);white-space:nowrap}
+.tabular-nums{font-variant-numeric:tabular-nums}
+.text-small{font-size:12px}
+.text-muted{color:var(--hint)}
+svg{max-width:100%}
+svg text{user-select:none}
+@media(max-width:420px){
+  :root{--font-size-base:13px}
+  h3{font-size:15px}
+  button{padding-inline:9px}
+  select{padding-inline:5px;font-size:16px}
+}
+#lecture10-stationary-ring { color: var(--foreground); }
+    #lecture10-stationary-ring .l10-title { margin-bottom: calc(var(--font-size-base) * .5); }
+    #lecture10-stationary-ring .l10-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(var(--font-size-base) * 1.25); margin-bottom: calc(var(--font-size-base) * .5); }
+    #lecture10-stationary-ring .l10-field { min-width: 0; }
+    #lecture10-stationary-ring .l10-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: calc(var(--font-size-base) * .5); margin-bottom: calc(var(--font-size-base) * .25); }
+    #lecture10-stationary-ring .l10-chart { display: block; width: 100%; overflow: hidden; }
+    #lecture10-stationary-ring .l10-chart text { fill: var(--foreground); font-size: 12px; font-weight: 400; }
+    #lecture10-stationary-ring .l10-frame { fill: none; stroke: var(--border); stroke-width: 1; }
+    #lecture10-stationary-ring .l10-curve { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    #lecture10-stationary-ring .l10-real-curve { stroke: var(--viz-series-1); }
+    #lecture10-stationary-ring .l10-density-curve { stroke: var(--viz-series-2); }
+    @media (max-width: 520px) {
+      #lecture10-stationary-ring .l10-controls { grid-template-columns: minmax(0, 1fr); gap: calc(var(--font-size-base) * .75); }
+    }
+</style>
+</head>
+<body>
+<div id="lecture10-stationary-ring">
+  
+  <h3 class="l10-title">波函数变化，概率密度一定变化吗？</h3>
+  <div class="l10-controls">
+    <div class="l10-field">
+      <div class="l10-label-row"><label class="form-label" for="l10-state">圆环上的量子态</label></div>
+      <select id="l10-state" class="form-select">
+        <option value="stationary">单一定态：n = 1</option>
+        <option value="superposition">等权叠加：n = 0 与 n = 1</option>
+      </select>
+    </div>
+    <div class="l10-field">
+      <div class="l10-label-row">
+        <label class="form-label" for="l10-time">时间 τ = E₁t/ℏ</label>
+        <output id="l10-time-value" class="tabular-nums" for="l10-time" aria-live="polite">0.00π</output>
+      </div>
+      <input id="l10-time" class="form-range" type="range" min="0" max="200" step="1" value="0" aria-label="无量纲时间，从零到二倍圆周率" aria-valuetext="0.00π">
+    </div>
+  </div>
+  <svg id="l10-real-chart" class="l10-chart" role="img" aria-labelledby="l10-real-title l10-real-desc">
+    <title id="l10-real-title">波函数实部随位置和时间的变化</title>
+    <desc id="l10-real-desc">圆环上单一定态的实部随时间变化，但这不是概率密度。</desc>
+    <rect id="l10-real-frame" class="l10-frame" data-chart-frame></rect>
+    <g id="l10-real-axes"></g>
+    <path id="l10-real-curve" class="l10-curve l10-real-curve"></path>
+  </svg>
+  <svg id="l10-density-chart" class="l10-chart" role="img" aria-labelledby="l10-density-title l10-density-desc">
+    <title id="l10-density-title">概率密度随位置和时间的变化</title>
+    <desc id="l10-density-desc">单一定态的无量纲概率密度在圆环上处处为一，并且不随时间变化。</desc>
+    <rect id="l10-density-frame" class="l10-frame" data-chart-frame></rect>
+    <g id="l10-density-axes"></g>
+    <path id="l10-density-curve" class="l10-curve l10-density-curve"></path>
+  </svg>
+  <script>
+    (() => {
+      const root = document.getElementById('lecture10-stationary-ring');
+      const element = id => root.querySelector('#' + id);
+      const stateControl = element('l10-state');
+      const timeControl = element('l10-time');
+      const namespace = 'http://www.w3.org/2000/svg';
+      const count = 240;
+      const support = Array.from({ length: count + 1 }, (_, i) => i / count);
+      const extents = values => [Math.min(...values), Math.max(...values)];
+      const padDomain = values => {
+        const [low, high] = extents(values);
+        const padding = (high - low) * .08;
+        return [low - padding, high + padding];
+      };
+      const realDomain = padDomain([-1, 1, 0, Math.SQRT2]);
+      const densityDomain = padDomain([0, 1, 2]);
+      const plots = [
+        { name: 'real', label: '实部 Re(√L Ψ)', domain: realDomain, ticks: [-1, 0, 1] },
+        { name: 'density', label: '概率密度 L|Ψ|²', domain: densityDomain, ticks: [0, 1, 2] }
+      ];
+      function sample(mode, tau) {
+        return support.map(u => {
+          const phase = 2 * Math.PI * u - tau;
+          const re = mode === 'stationary' ? Math.cos(phase) : (1 + Math.cos(phase)) / Math.SQRT2;
+          const im = mode === 'stationary' ? Math.sin(phase) : Math.sin(phase) / Math.SQRT2;
+          return { u, real: re, density: re * re + im * im };
+        });
+      }
+      function add(group, tag, attributes, text) {
+        const item = document.createElementNS(namespace, tag);
+        Object.entries(attributes).forEach(([key, value]) => item.setAttribute(key, value));
+        if (text !== undefined) item.textContent = text;
+        group.appendChild(item);
+        return item;
+      }
+      function fitLabels(svg, width) {
+        svg.querySelectorAll('text').forEach(item => {
+          if (typeof item.getBBox !== 'function') return;
+          const box = item.getBBox();
+          const x = Number(item.getAttribute('x'));
+          if (box.x < 4) item.setAttribute('x', x + 4 - box.x);
+          else if (box.x + box.width > width - 4) item.setAttribute('x', x - (box.x + box.width - width + 4));
+        });
+      }
+      function draw() {
+        const width = Math.max(280, Math.round(root.getBoundingClientRect().width));
+        const height = 202;
+        const left = width < 420 ? 34 : 48;
+        const top = 28;
+        const right = width - 14;
+        const bottom = height - 48;
+        const tau = Number(timeControl.value) * Math.PI / 100;
+        const mode = stateControl.value;
+        const values = sample(mode, tau);
+        const x = u => left + 3 + u * (right - left - 6);
+        const timeText = (tau / Math.PI).toFixed(2) + 'π';
+        element('l10-time-value').value = timeText;
+        timeControl.setAttribute('aria-valuetext', timeText);
+        plots.forEach(plot => {
+          const svg = element('l10-' + plot.name + '-chart');
+          const frame = element('l10-' + plot.name + '-frame');
+          const axes = element('l10-' + plot.name + '-axes');
+          const path = element('l10-' + plot.name + '-curve');
+          svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+          svg.setAttribute('height', height);
+          frame.setAttribute('x', left);
+          frame.setAttribute('y', top);
+          frame.setAttribute('width', right - left);
+          frame.setAttribute('height', bottom - top);
+          const y = value => bottom - (value - plot.domain[0]) * (bottom - top) / (plot.domain[1] - plot.domain[0]);
+          axes.replaceChildren();
+          plot.ticks.forEach(tick => {
+            add(axes, 'line', { x1: left, y1: y(tick), x2: right, y2: y(tick), stroke: 'var(--border)', 'stroke-width': 1, opacity: tick === 0 ? .8 : .35 });
+            add(axes, 'text', { x: left - 10, y: y(tick) + 4, 'text-anchor': 'end', class: 'tabular-nums' }, tick);
+          });
+          const xTicks = width < 420 ? [0, .5, 1] : [0, .25, .5, .75, 1];
+          xTicks.forEach((tick, index) => {
+            add(axes, 'line', { x1: x(tick), y1: bottom, x2: x(tick), y2: bottom + 4, stroke: 'var(--border)', 'stroke-width': 1 });
+            add(axes, 'text', { x: x(tick), y: bottom + 18, 'text-anchor': index === 0 ? 'start' : index === xTicks.length - 1 ? 'end' : 'middle', class: 'tabular-nums' }, tick);
+          });
+          add(axes, 'text', { x: left, y: 16, class: 'axis-title', 'data-axis': 'y', 'text-anchor': 'start' }, plot.label);
+          add(axes, 'text', { x: (left + right) / 2, y: height - 5, class: 'axis-title', 'data-axis': 'x', 'text-anchor': 'middle' }, '位置 x/L');
+          const d = values.map((point, index) => `${index ? 'L' : 'M'}${x(point.u).toFixed(2)},${y(point[plot.name]).toFixed(2)}`).join(' ');
+          path.setAttribute('d', d);
+          fitLabels(svg, width);
+        });
+        element('l10-real-desc').textContent = mode === 'stationary'
+          ? `单一定态，时间为${timeText}。波函数实部随时间变化；实部并不是概率密度。`
+          : `零能量态与第一激发能量态等权叠加，时间为${timeText}。波函数实部随时间变化。`;
+        element('l10-density-desc').textContent = mode === 'stationary'
+          ? '单一定态的无量纲概率密度处处等于一，对所有时间均保持不变。'
+          : `不同能量态叠加，时间为${timeText}。无量纲概率密度在零到二之间变化，峰值随时间沿圆环移动。`;
+      }
+      stateControl.addEventListener('change', draw);
+      timeControl.addEventListener('input', draw);
+      let lastWidth = root.getBoundingClientRect().width;
+      new ResizeObserver(([entry]) => {
+        const width = entry.contentRect.width;
+        if (width !== lastWidth && width > 0) { lastWidth = width; draw() }
+      }).observe(root);
+      draw();
+    })();
+  </script>
+</div>
+<script>
+(() => {
+  if (parent === window) return;
+  let previous = 0;
+  const report = () => {
+    const size = document.body.offsetHeight;
+    if (size > 0 && size !== previous) {
+      previous = size;
+      parent.postMessage({size}, '*');
+    }
+  };
+  new ResizeObserver(report).observe(document.body);
+  report();
+})();
+</script>
+</body>
+</html>

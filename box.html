@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>无限深势阱中的边界条件与能量</title>
+<script>
+if (new URLSearchParams(location.search).get('theme') === 'light') document.documentElement.dataset.theme = 'light';
+if (parent !== window) document.documentElement.dataset.embedded = '';
+</script>
+<style>
+:root{
+  color-scheme:dark;--background:#0b0e0e;--foreground:#e8ebe8;--accent:#83f49f;
+  --card:#161b1b;--muted:#323b39;--hint:#a3afaa;--border:#46534e;
+  --green:var(--accent);--red:#ff9175;--viz-series-1:var(--accent);--viz-series-2:#ffa57d;
+  --viz-series-3:#82c3ff;--viz-series-4:#c49bff;--viz-series-6:#62d697;
+  --font-size-base:14px;accent-color:var(--accent);background:var(--background);color:var(--foreground);
+  font:var(--font-size-base)/1.65 "SFMono-Regular",Consolas,"Liberation Mono",Menlo,"PingFang SC","Microsoft YaHei",monospace;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;font-variant-numeric:tabular-nums
+}
+:root[data-theme=light]{
+  color-scheme:light;--background:#f8faf8;--foreground:#16241b;--accent:#08753e;--card:#f0f4f1;
+  --muted:#dbe5e0;--hint:#51615b;--border:#9aafa3;--red:#b03619;
+  --viz-series-2:#bf4b22;--viz-series-3:#1262b2;--viz-series-4:#7c31bc;--viz-series-6:#178351
+}
+:root[data-embedded]{overflow:hidden}
+*{box-sizing:border-box}
+body{display:flow-root;margin:0;padding:clamp(10px,2vw,16px);min-width:0}
+h3{margin:0 0 8px;line-height:1.55;font-size:16px;font-weight:600;text-wrap:pretty}
+button,select,input{font:inherit;color:inherit;min-width:0;max-width:100%;margin:0}
+button,select{cursor:pointer;background:var(--card);border:1px solid var(--border);padding:5px 12px;border-radius:4px;line-height:1.4;min-height:36px}
+button:hover,select:hover{border-color:var(--accent)}
+button[aria-pressed=true]{color:var(--background);background:var(--accent);border-color:var(--accent);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+select{display:block;width:100%}
+input[type=range]{display:block;width:100%;height:34px;cursor:pointer}
+output{color:var(--accent);white-space:nowrap}
+.tabular-nums{font-variant-numeric:tabular-nums}
+.text-small{font-size:12px}
+.text-muted{color:var(--hint)}
+svg{max-width:100%}
+svg text{user-select:none}
+@media(max-width:420px){
+  :root{--font-size-base:13px}
+  h3{font-size:15px}
+  button{padding-inline:9px}
+  select{padding-inline:5px;font-size:16px}
+}
+#box-boundary-energy-demo { color: var(--foreground); }
+    #box-boundary-energy-demo .bbe-heading { margin-bottom: calc(var(--font-size-base) * .5); }
+    #box-boundary-energy-demo .bbe-label { display: flex; align-items: baseline; justify-content: space-between; gap: calc(var(--font-size-base) * .5); }
+    #box-boundary-energy-demo .bbe-buttons { display: flex; flex-wrap: wrap; gap: calc(var(--font-size-base) * .5); margin-top: calc(var(--font-size-base) * .25); margin-bottom: calc(var(--font-size-base) * .25); }
+    #box-boundary-energy-demo .bbe-chart { display: block; width: 100%; overflow: hidden; }
+    #box-boundary-energy-demo .bbe-chart text { fill: var(--foreground); font-size: 12px; font-weight: 400; }
+    #box-boundary-energy-demo .bbe-frame { fill: none; stroke: var(--border); stroke-width: 1; }
+    #box-boundary-energy-demo .bbe-wave { fill: none; stroke: var(--viz-series-1); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    #box-boundary-energy-demo .bbe-wall { stroke: var(--foreground); stroke-width: 2; }
+    #box-boundary-energy-demo .bbe-zero { stroke: var(--border); stroke-width: 1; }
+    #box-boundary-energy-demo .bbe-result { margin-top: calc(var(--font-size-base) * .25); }
+#box-boundary-energy-demo .bbe-buttons .btn{flex:1 1 74px;max-width:150px;white-space:nowrap}
+#box-boundary-energy-demo .bbe-result{font-size:13px}
+</style>
+</head>
+<body>
+<div id="box-boundary-energy-demo">
+  
+  <h3 class="bbe-heading">右墙处，波函数能否回到零？</h3>
+  <div class="bbe-label">
+    <label class="form-label" for="bbe-energy">能量比 E/E₁</label>
+    <output id="bbe-energy-value" class="tabular-nums" for="bbe-energy">2.25</output>
+  </div>
+  <input id="bbe-energy" class="form-range" type="range" min="0.25" max="9" step="0.01" value="2.25" aria-label="能量比 E 除以 E1，从零点二五到九">
+  <div class="bbe-buttons">
+    <button id="bbe-one" class="btn" type="button" aria-pressed="false">E = E₁</button>
+    <button id="bbe-four" class="btn" type="button" aria-pressed="false">E = 4E₁</button>
+    <button id="bbe-nine" class="btn" type="button" aria-pressed="false">E = 9E₁</button>
+  </div>
+  <svg id="bbe-chart" class="bbe-chart" role="img" aria-labelledby="bbe-chart-title bbe-chart-desc">
+    <title id="bbe-chart-title">无限深势阱内的未归一化试射波形</title>
+    <desc id="bbe-chart-desc">两端硬墙要求波函数为零。初始能量比为二点二五，波形在左墙为零，在右墙为负一，因此未满足右墙边界条件。</desc>
+    <rect id="bbe-frame" class="bbe-frame" data-chart-frame></rect>
+    <g id="bbe-axes"></g>
+    <line id="bbe-zero" class="bbe-zero"></line>
+    <line id="bbe-left-wall" class="bbe-wall"></line>
+    <line id="bbe-right-wall" class="bbe-wall"></line>
+    <path id="bbe-wave" class="bbe-wave"></path>
+    <circle id="bbe-right-target" r="5" fill="var(--background)" stroke="var(--foreground)" stroke-width="1"></circle>
+    <circle id="bbe-endpoint" r="4" fill="var(--red)"></circle>
+  </svg>
+  <div id="bbe-result" class="bbe-result tabular-nums" aria-live="polite" aria-atomic="true">右墙 ψ(L) = −1.000 · 不满足边界条件</div>
+  <script>
+    (() => {
+      const root = document.getElementById('box-boundary-energy-demo');
+      const element = id => root.querySelector('#' + id);
+      const control = element('bbe-energy');
+      const svg = element('bbe-chart');
+      const namespace = 'http://www.w3.org/2000/svg';
+      const support = Array.from({ length: 241 }, (_, i) => i / 240);
+      const referenceRange = [-1, 1];
+      const low = Math.min(...referenceRange);
+      const high = Math.max(...referenceRange);
+      const padding = (high - low) * .12;
+      const domain = [low - padding, high + padding];
+      const choices = [{ id: 'bbe-one', ratio: 1 }, { id: 'bbe-four', ratio: 4 }, { id: 'bbe-nine', ratio: 9 }];
+      let ratio = 2.25;
+      let animation = null;
+      function add(group, tag, attributes, text) {
+        const item = document.createElementNS(namespace, tag);
+        Object.entries(attributes).forEach(([key, value]) => item.setAttribute(key, value));
+        if (text !== undefined) item.textContent = text;
+        group.appendChild(item);
+        return item;
+      }
+      function coordinates(line, x1, y1, x2, y2) {
+        line.setAttribute('x1', x1);
+        line.setAttribute('y1', y1);
+        line.setAttribute('x2', x2);
+        line.setAttribute('y2', y2);
+      }
+      function fitLabels(width) {
+        svg.querySelectorAll('text').forEach(item => {
+          if (typeof item.getBBox !== 'function') return;
+          const box = item.getBBox();
+          const x = Number(item.getAttribute('x'));
+          if (box.x < 4) item.setAttribute('x', x + 4 - box.x);
+          else if (box.x + box.width > width - 4) item.setAttribute('x', x - (box.x + box.width - width + 4));
+        });
+      }
+      function draw() {
+        const width = Math.max(280, Math.round(root.getBoundingClientRect().width));
+        const height = 252;
+        const left = width < 420 ? 34 : 48;
+        const right = width - 14;
+        const top = 54;
+        const bottom = height - 48;
+        const x = u => left + 6 + u * (right - left - 12);
+        const y = psi => bottom - (psi - domain[0]) * (bottom - top) / (domain[1] - domain[0]);
+        const endpoint = Math.sin(Math.PI * Math.sqrt(ratio));
+        const matched = Math.abs(endpoint) < 1e-9;
+        const displayedEndpoint = matched ? '0.000' : (endpoint < 0 ? '−' : '+') + Math.abs(endpoint).toFixed(3);
+        svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        svg.setAttribute('height', height);
+        const frame = element('bbe-frame');
+        frame.setAttribute('x', left);
+        frame.setAttribute('y', top);
+        frame.setAttribute('width', right - left);
+        frame.setAttribute('height', bottom - top);
+        const axes = element('bbe-axes');
+        axes.replaceChildren();
+        [-1, 0, 1].forEach(tick => add(axes, 'text', { x: left - 10, y: y(tick) + 4, 'text-anchor': 'end', class: 'tabular-nums' }, tick));
+        const ticks = width < 420 ? [0, .5, 1] : [0, .25, .5, .75, 1];
+        ticks.forEach((tick, index) => {
+          add(axes, 'line', { x1: x(tick), y1: bottom, x2: x(tick), y2: bottom + 4, stroke: 'var(--border)', 'stroke-width': 1 });
+          add(axes, 'text', { x: x(tick), y: bottom + 18, 'text-anchor': index === 0 ? 'start' : index === ticks.length - 1 ? 'end' : 'middle', class: 'tabular-nums' }, tick);
+        });
+        add(axes, 'text', { x: left, y: 16, class: 'axis-title', 'data-axis': 'y', 'text-anchor': 'start' }, '试射波形 ψ（未归一化）');
+        add(axes, 'text', { x: (left + right) / 2, y: height - 5, class: 'axis-title', 'data-axis': 'x', 'text-anchor': 'middle' }, '位置 x/L');
+        add(axes, 'text', { x: x(0), y: top - 12, 'text-anchor': 'start' }, '左墙：ψ = 0');
+        add(axes, 'text', { x: x(1), y: top - 12, 'text-anchor': 'end' }, '右墙：ψ = 0');
+        coordinates(element('bbe-zero'), left + 2, y(0), right - 2, y(0));
+        coordinates(element('bbe-left-wall'), x(0), top + 1, x(0), bottom - 1);
+        coordinates(element('bbe-right-wall'), x(1), top + 1, x(1), bottom - 1);
+        const path = support.map((u, index) => `${index ? 'L' : 'M'}${x(u).toFixed(2)},${y(Math.sin(Math.PI * Math.sqrt(ratio) * u)).toFixed(2)}`).join(' ');
+        element('bbe-wave').setAttribute('d', path);
+        element('bbe-right-target').setAttribute('cx', x(1));
+        element('bbe-right-target').setAttribute('cy', y(0));
+        element('bbe-endpoint').setAttribute('cx', x(1));
+        element('bbe-endpoint').setAttribute('cy', y(matched ? 0 : endpoint));
+        element('bbe-endpoint').setAttribute('fill', matched ? 'var(--green)' : 'var(--red)');
+        element('bbe-energy-value').value = ratio.toFixed(2);
+        control.setAttribute('aria-valuetext', ratio.toFixed(2));
+        choices.forEach(choice => element(choice.id).setAttribute('aria-pressed', Math.abs(ratio - choice.ratio) < 1e-9 ? 'true' : 'false'));
+        element('bbe-result').textContent = `右墙 ψ(L) = ${displayedEndpoint} · ${matched ? '满足' : '不满足'}边界条件`;
+        element('bbe-chart-desc').textContent = `未归一化试射波形。能量比为${ratio.toFixed(2)}。左墙波函数等于零；右墙波函数等于${displayedEndpoint}，${matched ? '满足' : '不满足'}两端硬墙边界条件。`;
+        fitLabels(width);
+      }
+      control.addEventListener('input', () => {
+        if (animation !== null) cancelAnimationFrame(animation);
+        animation = null;
+        ratio = Number(control.value);
+        draw();
+      });
+      choices.forEach(choice => element(choice.id).addEventListener('click', () => {
+        if (animation !== null) cancelAnimationFrame(animation);
+        control.value = String(choice.ratio);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          ratio = choice.ratio;
+          animation = null;
+          draw();
+          return;
+        }
+        const startRatio = ratio;
+        const start = performance.now();
+        function advance(time) {
+          const progress = Math.min(1, (time - start) / 180);
+          ratio = startRatio + (choice.ratio - startRatio) * (1 - Math.pow(1 - progress, 3));
+          draw();
+          if (progress < 1) animation = requestAnimationFrame(advance);
+          else animation = null;
+        }
+        animation = requestAnimationFrame(advance);
+      }));
+      let lastWidth = root.getBoundingClientRect().width;
+      new ResizeObserver(([entry]) => {
+        const width = entry.contentRect.width;
+        if (width !== lastWidth && width > 0) { lastWidth = width; draw() }
+      }).observe(root);
+      draw();
+    })();
+  </script>
+</div>
+<script>
+(() => {
+  if (parent === window) return;
+  let previous = 0;
+  const report = () => {
+    const size = document.body.offsetHeight;
+    if (size > 0 && size !== previous) {
+      previous = size;
+      parent.postMessage({size}, '*');
+    }
+  };
+  new ResizeObserver(report).observe(document.body);
+  report();
+})();
+</script>
+</body>
+</html>

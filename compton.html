@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>光子散射与电子反冲</title>
+<script>
+if (new URLSearchParams(location.search).get('theme') === 'light') document.documentElement.dataset.theme = 'light';
+if (parent !== window) document.documentElement.dataset.embedded = '';
+</script>
+<style>
+:root{
+  color-scheme:dark;--background:#0b0e0e;--foreground:#e8ebe8;--accent:#83f49f;
+  --card:#161b1b;--muted:#323b39;--hint:#a3afaa;--border:#46534e;
+  --green:var(--accent);--red:#ff9175;--viz-series-1:var(--accent);--viz-series-2:#ffa57d;
+  --viz-series-3:#82c3ff;--viz-series-4:#c49bff;--viz-series-6:#62d697;
+  --font-size-base:14px;accent-color:var(--accent);background:var(--background);color:var(--foreground);
+  font:var(--font-size-base)/1.65 "SFMono-Regular",Consolas,"Liberation Mono",Menlo,"PingFang SC","Microsoft YaHei",monospace;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;font-variant-numeric:tabular-nums
+}
+:root[data-theme=light]{
+  color-scheme:light;--background:#f8faf8;--foreground:#16241b;--accent:#08753e;--card:#f0f4f1;
+  --muted:#dbe5e0;--hint:#51615b;--border:#9aafa3;--red:#b03619;
+  --viz-series-2:#bf4b22;--viz-series-3:#1262b2;--viz-series-4:#7c31bc;--viz-series-6:#178351
+}
+:root[data-embedded]{overflow:hidden}
+*{box-sizing:border-box}
+body{display:flow-root;margin:0;padding:clamp(10px,2vw,16px);min-width:0}
+h3{margin:0 0 8px;line-height:1.55;font-size:16px;font-weight:600;text-wrap:pretty}
+button,select,input{font:inherit;color:inherit;min-width:0;max-width:100%;margin:0}
+button,select{cursor:pointer;background:var(--card);border:1px solid var(--border);padding:5px 12px;border-radius:4px;line-height:1.4;min-height:36px}
+button:hover,select:hover{border-color:var(--accent)}
+button[aria-pressed=true]{color:var(--background);background:var(--accent);border-color:var(--accent);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+select{display:block;width:100%}
+input[type=range]{display:block;width:100%;height:34px;cursor:pointer}
+output{color:var(--accent);white-space:nowrap}
+.tabular-nums{font-variant-numeric:tabular-nums}
+.text-small{font-size:12px}
+.text-muted{color:var(--hint)}
+svg{max-width:100%}
+svg text{user-select:none}
+@media(max-width:420px){
+  :root{--font-size-base:13px}
+  h3{font-size:15px}
+  button{padding-inline:9px}
+  select{padding-inline:5px;font-size:16px}
+}
+#compton-scattering-demo { color: var(--foreground); }
+    #compton-scattering-demo .cs-control { max-width: 32rem; margin: 1rem 0 0; }
+    #compton-scattering-demo .cs-label { display: flex; justify-content: space-between; gap: 1rem; }
+    #compton-scattering-demo .cs-diagram { width: 100%; display: block; overflow: visible; }
+    #compton-scattering-demo .cs-diagram text { fill: var(--foreground); font-weight: 400; }
+    #compton-scattering-demo .cs-details { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+    #compton-scattering-demo .cs-photon { stroke: var(--viz-series-1); }
+    #compton-scattering-demo .cs-electron { stroke: var(--viz-series-2); }
+    #compton-scattering-demo .cs-path { fill: none; stroke-width: 2.5; }
+    #compton-scattering-demo .cs-axis { fill: none; stroke: var(--border); stroke-width: 1; }
+#compton-scattering-demo .cs-details{font-size:13px}
+#cs-wavelength,#cs-shift{color:var(--accent)}
+</style>
+</head>
+<body>
+<div id="compton-scattering-demo">
+  
+  <h3>光子散射与电子反冲</h3>
+  <div class="text-small text-muted">初始静止的自由电子 · 入射波长 70.900 pm · 方向示意，箭长不表示动量</div>
+  <div class="cs-control">
+    <div class="cs-label"><label for="cs-angle" class="form-label">光子散射角 θ</label><output id="cs-angle-value" class="tabular-nums" for="cs-angle">90°</output></div>
+    <input id="cs-angle" class="form-range" type="range" min="0" max="180" step="1" value="90" aria-label="光子散射角，单位度">
+  </div>
+  <svg id="cs-svg" class="cs-diagram" role="img" aria-labelledby="cs-title cs-desc">
+    <title id="cs-title">光子与自由电子散射的方向和能量</title>
+    <desc id="cs-desc">改变光子散射角可以看到散射光子能量、电子反冲方向及波长变化。</desc>
+    <defs>
+      <marker id="cs-photon-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="var(--viz-series-1)"></path></marker>
+      <marker id="cs-electron-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="var(--viz-series-2)"></path></marker>
+    </defs>
+    <path id="cs-axis" class="cs-axis"></path>
+    <path id="cs-incoming" class="cs-path cs-photon" marker-end="url(#cs-photon-head)"></path>
+    <path id="cs-outgoing" class="cs-path cs-photon" marker-end="url(#cs-photon-head)"></path>
+    <path id="cs-recoil" class="cs-path cs-electron" marker-end="url(#cs-electron-head)"></path>
+    <path id="cs-angle-arc" class="cs-axis"></path>
+    <circle id="cs-electron-dot" r="5" fill="var(--viz-series-2)"></circle>
+    <text id="cs-incoming-label" class="text-small"></text>
+    <text id="cs-outgoing-label" class="text-small"></text>
+    <text id="cs-recoil-label" class="text-small"></text>
+    <text id="cs-theta-label" class="text-small"></text>
+  </svg>
+  <div class="cs-details tabular-nums" aria-live="polite" aria-atomic="true">
+    <span>散射波长 <span id="cs-wavelength">73.326</span> pm</span>
+    <span>波长增加 <span id="cs-shift">2.426</span> pm</span>
+  </div>
+  <script>
+    (() => {
+      const root = document.getElementById('compton-scattering-demo');
+      const get = id => root.querySelector('#' + id);
+      const svg = get('cs-svg');
+      const slider = get('cs-angle');
+      const initialWavelength = 70.9;
+      const electronComptonWavelength = 2.42631023538;
+      const hcKeVPm = 1239.841984332;
+      const initialEnergy = hcKeVPm / initialWavelength;
+      function setPath(id, path) { get(id).setAttribute('d', path); }
+      function label(id, x, y, line1, line2, anchor) {
+        const el = get(id);
+        el.setAttribute('x', x);
+        el.setAttribute('y', y);
+        el.setAttribute('text-anchor', anchor || 'middle');
+        el.replaceChildren();
+        [line1, line2].filter(Boolean).forEach((value, index) => {
+          const span = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+          span.setAttribute('x', x);
+          if (index) span.setAttribute('dy', '1.4em');
+          span.textContent = value;
+          el.appendChild(span);
+        });
+      }
+      function draw() {
+        const width = Math.max(280, Math.round(root.getBoundingClientRect().width));
+        const height = 322;
+        svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        svg.setAttribute('height', height);
+        const degrees = Number(slider.value);
+        const theta = degrees * Math.PI / 180;
+        const shift = electronComptonWavelength * (1 - Math.cos(theta));
+        const wavelength = initialWavelength + shift;
+        const finalEnergy = hcKeVPm / wavelength;
+        const kineticEnergy = initialEnergy - finalEnergy;
+        const ratio = finalEnergy / initialEnergy;
+        const electronX = 1 - ratio * Math.cos(theta);
+        const electronY = ratio * Math.sin(theta);
+        const recoilAngle = Math.atan2(electronY, electronX);
+        const ox = width * .48;
+        const oy = 154;
+        const length = Math.min(102, width * .235);
+        const px = ox + length * Math.cos(theta);
+        const py = oy - length * Math.sin(theta);
+        const ex = ox + length * Math.cos(recoilAngle);
+        const ey = oy + length * Math.sin(recoilAngle);
+        setPath('cs-axis', `M ${ox} ${oy} L ${ox + length + 18} ${oy}`);
+        setPath('cs-incoming', `M ${ox - length - 18} ${oy + 5} L ${ox - 9} ${oy + 5}`);
+        setPath('cs-outgoing', `M ${ox} ${oy} L ${px} ${py}`);
+        setPath('cs-recoil', degrees === 0 ? '' : `M ${ox} ${oy} L ${ex} ${ey}`);
+        const r = 31;
+        setPath('cs-angle-arc', degrees === 0 ? '' : `M ${ox + r} ${oy} A ${r} ${r} 0 0 0 ${ox + r * Math.cos(theta)} ${oy - r * Math.sin(theta)}`);
+        get('cs-electron-dot').setAttribute('cx', ox);
+        get('cs-electron-dot').setAttribute('cy', oy);
+        label('cs-incoming-label', Math.max(62, ox - length * .7), oy + 34, '入射光子', `${initialEnergy.toFixed(3)} keV`);
+        label('cs-outgoing-label', Math.max(57, Math.min(width - 57, px)), py - 36, '散射光子', `${finalEnergy.toFixed(3)} keV`);
+        if (degrees === 0) {
+          label('cs-recoil-label', ox + 45, oy + 88, '电子保持静止', '动能 0.000 keV');
+        } else {
+          label('cs-recoil-label', Math.max(68, Math.min(width - 68, ex + 12)), ey + 26, '反冲电子', `动能 ${kineticEnergy.toFixed(3)} keV`);
+        }
+        label('cs-theta-label', ox + 48 * Math.cos(theta / 2), oy - 48 * Math.sin(theta / 2) - 4, degrees > 0 ? 'θ' : '', '');
+        get('cs-angle-value').value = `${degrees}°`;
+        get('cs-wavelength').textContent = wavelength.toFixed(3);
+        get('cs-shift').textContent = shift.toFixed(3);
+        get('cs-desc').textContent = `光子散射角${degrees}度。入射光子能量${initialEnergy.toFixed(3)} keV，散射光子能量${finalEnergy.toFixed(3)} keV，电子获得动能${kineticEnergy.toFixed(3)} keV。波长从70.900 pm增加至${wavelength.toFixed(3)} pm。`;
+      }
+      slider.addEventListener('input', draw);
+      let lastWidth = root.getBoundingClientRect().width;
+      new ResizeObserver(([entry]) => {
+        const width = entry.contentRect.width;
+        if (width !== lastWidth && width > 0) { lastWidth = width; draw() }
+      }).observe(root);
+      draw();
+    })();
+  </script>
+</div>
+<script>
+(() => {
+  if (parent === window) return;
+  let previous = 0;
+  const report = () => {
+    const size = document.body.offsetHeight;
+    if (size > 0 && size !== previous) {
+      previous = size;
+      parent.postMessage({size}, '*');
+    }
+  };
+  new ResizeObserver(report).observe(document.body);
+  report();
+})();
+</script>
+</body>
+</html>

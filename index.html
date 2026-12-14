@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wenhao’s Notes · 学习笔记</title>
+<meta name="description" content="Wenhao 的个人学习笔记。MIT 8.04 量子力学逐讲梳理、推导和交互演示。">
+<meta name="theme-color" content="#0b0e0e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{if(localStorage.getItem('wn-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+<link rel="preload" href="notes.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#home" aria-label="Wenhao 的笔记首页"><svg viewBox="0 0 32 24" width="31" height="23" stroke="currentColor" stroke-linecap="square" stroke-width="3.3" fill="none" aria-hidden="true"><path d="M3 4l8 8-8 8M15 20h13"/></svg><span>wenhao<span>.notes</span></span></a>
+<nav aria-label="主导航"><a href="#home">概览</a><a href="#notes">笔记库</a><a href="#saved">收藏</a></nav>
+<div class="tools">
+<button id="search" aria-label="搜索笔记" title="搜索笔记（/ 或 ⌘ K）"><i data-icon="search"></i><span>搜索笔记</span><kbd>⌘ K</kbd></button>
+<button id="theme" class="icon" aria-label="切换配色"></button>
+<a class="icon" href="https://github.com/luowh35/luowh35.github.io" target="_blank" rel="noopener" aria-label="GitHub 代码仓库" title="GitHub"><i data-icon="github"></i></a>
+</div></div></header>
+<main id="root" class="wrap"><p class="loading">正在读取笔记…</p><noscript>请启用 JavaScript 后阅读笔记。</noscript></main>
+<footer class="wrap"><span>© Wenhao Luo</span><button id="up">回到顶部 ↑</button></footer>
+<dialog id="finder" aria-label="搜索笔记"><div class="query"><i data-icon="search"></i><input id="query" type="search" autocomplete="off" placeholder="搜索标题、讲次或正文" aria-label="关键词"><button id="cancel" aria-label="关闭搜索">Esc</button></div><div id="results"></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>
