@@ -33,10 +33,10 @@
   ],
   "positions": {
     "qm": {
-      "lesson": "21.3",
-      "title": "径向方程与有效势",
-      "subtitle": "The radial equation and the effective potential",
-      "note": "qm-21-3",
+      "lesson": "22",
+      "title": "氢原子的尺度与能量量子化",
+      "subtitle": "Hydrogen scales and energy quantization",
+      "note": "lec-22",
       "date": "2026-12-14"
     }
   },
