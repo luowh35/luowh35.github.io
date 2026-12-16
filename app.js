@@ -25,7 +25,7 @@ const esc=s=>String(s??'').replace(/[<>"'&]/g,c=>({'<':'&lt;','>':'&gt;','"':'&q
 const read=k=>{try{return localStorage.getItem('wn-'+k)}catch{return null}};
 function persist(k,v){try{localStorage.setItem('wn-'+k,v);return true}catch{return false}}
 const requestedLang=new URLSearchParams(location.search).get('lang');
-let english=(['en','zh'].includes(requestedLang)?requestedLang:read('lang'))==='en';
+let english=(['en','zh'].includes(requestedLang)?requestedLang:read('lang'))!=='zh';
 const language=()=>english?'en':'zh';
 const localTitle=item=>english&&item.titleEn?item.titleEn:item.title;
 function languageURL(){
