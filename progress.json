@@ -1,5 +1,5 @@
 {
-  "active": "qm",
+  "active": "qm2",
   "courses": [
     {
       "id": "qm",
@@ -29,18 +29,63 @@
         }
       ],
       "titleEn": "Quantum Physics I"
+    },
+    {
+      "id": "qm2",
+      "code": "MIT 8.05",
+      "title": "量子力学 II",
+      "term": "Fall 2013",
+      "teacher": "Barton Zwiebach",
+      "total": 26,
+      "titleEn": "Quantum Physics II"
     }
   ],
   "positions": {
     "qm": {
-      "lesson": "22",
-      "title": "氢原子的尺度与能量量子化",
-      "subtitle": "Hydrogen scales and energy quantization",
-      "note": "lec-22",
-      "date": "2026-12-14"
+      "lesson": "24",
+      "title": "量子力学 I · 已看完",
+      "subtitle": "Quantum Physics I · Completed",
+      "note": "lec-24",
+      "date": "2026-12-16",
+      "completed": true
+    },
+    "qm2": {
+      "lesson": "1",
+      "title": "波动力学 · 开课起点",
+      "subtitle": "Wave Mechanics · Starting point",
+      "note": "qm2-lec-01",
+      "date": "2026-12-16"
     }
   },
-  "updates": [],
+  "updates": [
+    {
+      "type": "note",
+      "id": "qm2-lec-01",
+      "course": "qm2",
+      "lesson": "1",
+      "title": "波动力学与定态",
+      "summary": "定态的波函数一直在变，为什么位置概率密度却保持不变？",
+      "date": "2026-12-16",
+      "rank": 1,
+      "source": "https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/resources/lecture-1-wave-mechanics/",
+      "sections": [
+        {
+          "no": "1",
+          "name": "波动力学",
+          "url": "https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/resources/lecture-1-wave-mechanics/"
+        }
+      ],
+      "body": "## 波函数的哪一部分在变化？\n\n考虑不显含时间的哈密顿量 $\\hat H$。如果空间波函数 $\\phi_n(x)$ 满足 $\\hat H\\phi_n=E_n\\phi_n$，试着把 $\\Psi_n(x,t)=\\phi_n(x)f(t)$ 代入含时薛定谔方程。\n\n$$\ni\\hbar\\partial_t\\Psi_n=\\hat H\\Psi_n\n\\quad\\Longrightarrow\\quad i\\hbar f'(t)=E_nf(t).\n$$\n\n取 $f(0)=1$，解得 $f(t)=e^{-iE_nt/\\hbar}$。每个位置的振幅都乘上同一个相位。相位的模为一，所以 $|\\Psi_n(x,t)|^2=|\\phi_n(x)|^2$。这就是定态（stationary state）。\n\n## 两个定态叠加会怎样？\n\n取两个正交归一的能量本征函数，令初态为 $(\\phi_1+\\phi_2)/\\sqrt2$。演化时每个分量获得自己的相位。提出共同相位后，\n\n$$\n\\Psi(x,t)=\\frac{e^{-iE_1t/\\hbar}}{\\sqrt2}\\left[\\phi_1(x)+e^{-i(E_2-E_1)t/\\hbar}\\phi_2(x)\\right].\n$$\n\n记 $\\Delta E=E_2-E_1$。位置概率密度中的干涉项为 $\\operatorname{Re}[\\phi_1^*\\phi_2e^{-i\\Delta E t/\\hbar}]$。当 $\\Delta E\\ne0$ 时，两者在空间上重叠的地方可以出现振荡。对全空间积分时，正交性让干涉项消失，总概率仍为一。\n\n## 能量测量和位置测量\n\n若 $E_1\\ne E_2$，任意时刻测量能量，两个结果各占一半。平均能量 $(E_1+E_2)/2$ 保持不变，位置分布却可以变化。若两态简并，它们的相对相位不随时间改变，叠加后仍是定态。",
+      "en": {
+        "title": "Wave mechanics and stationary states",
+        "summary": "How can a wavefunction change in time while its position density stays fixed?",
+        "sections": [
+          "Wave Mechanics"
+        ],
+        "body": "## What changes in a stationary state?\n\nFor a time-independent Hamiltonian, let $\\hat H\\phi_n=E_n\\phi_n$ and substitute $\\Psi_n(x,t)=\\phi_n(x)f(t)$ into the Schrödinger equation.\n\n$$\ni\\hbar\\partial_t\\Psi_n=\\hat H\\Psi_n\n\\quad\\Longrightarrow\\quad i\\hbar f'(t)=E_nf(t).\n$$\n\nWith $f(0)=1$, the solution is $f(t)=e^{-iE_nt/\\hbar}$. Every point acquires the same phase. Its modulus is one, so $|\\Psi_n(x,t)|^2=|\\phi_n(x)|^2$.\n\n## Superposing two stationary states\n\nStart with $(\\phi_1+\\phi_2)/\\sqrt2$ for two orthonormal energy eigenfunctions. Evolve each component separately and factor out the common phase.\n\n$$\n\\Psi(x,t)=\\frac{e^{-iE_1t/\\hbar}}{\\sqrt2}\\left[\\phi_1(x)+e^{-i(E_2-E_1)t/\\hbar}\\phi_2(x)\\right].\n$$\n\nWrite $\\Delta E=E_2-E_1$. The interference term in the position density is $\\operatorname{Re}[\\phi_1^*\\phi_2e^{-i\\Delta E t/\\hbar}]$. For distinct energies the density can oscillate wherever the two functions overlap. Orthogonality makes this term integrate to zero, preserving the total probability.\n\n## Measuring energy or position\n\nFor distinct energies, either energy occurs with probability one half at all times. The mean energy stays at $(E_1+E_2)/2$ even as the position density changes. If the two energies coincide, the relative phase stays fixed and the superposition is stationary."
+      }
+    }
+  ],
   "published": {
     "lec-22": "2026-12-14",
     "lec-23": "2026-12-15",
