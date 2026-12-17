@@ -50,11 +50,11 @@
       "completed": true
     },
     "qm2": {
-      "lesson": "1",
-      "title": "波动力学 · 开课起点",
-      "subtitle": "Wave Mechanics · Starting point",
-      "note": "qm2-lec-01",
-      "date": "2026-12-16"
+      "lesson": "2",
+      "title": "一维能谱与变分原理 · 观看中",
+      "subtitle": "One-dimensional spectra and the variational principle · In progress",
+      "note": "qm2-lec-02",
+      "date": "2026-12-17"
     }
   },
   "updates": [
@@ -84,12 +84,40 @@
         ],
         "body": "## What changes in a stationary state?\n\nFor a time-independent Hamiltonian, let $\\hat H\\phi_n=E_n\\phi_n$ and substitute $\\Psi_n(x,t)=\\phi_n(x)f(t)$ into the Schrödinger equation.\n\n$$\ni\\hbar\\partial_t\\Psi_n=\\hat H\\Psi_n\n\\quad\\Longrightarrow\\quad i\\hbar f'(t)=E_nf(t).\n$$\n\nWith $f(0)=1$, the solution is $f(t)=e^{-iE_nt/\\hbar}$. Every point acquires the same phase. Its modulus is one, so $|\\Psi_n(x,t)|^2=|\\phi_n(x)|^2$.\n\n## Superposing two stationary states\n\nStart with $(\\phi_1+\\phi_2)/\\sqrt2$ for two orthonormal energy eigenfunctions. Evolve each component separately and factor out the common phase.\n\n$$\n\\Psi(x,t)=\\frac{e^{-iE_1t/\\hbar}}{\\sqrt2}\\left[\\phi_1(x)+e^{-i(E_2-E_1)t/\\hbar}\\phi_2(x)\\right].\n$$\n\nWrite $\\Delta E=E_2-E_1$. The interference term in the position density is $\\operatorname{Re}[\\phi_1^*\\phi_2e^{-i\\Delta E t/\\hbar}]$. For distinct energies the density can oscillate wherever the two functions overlap. Orthogonality makes this term integrate to zero, preserving the total probability.\n\n## Measuring energy or position\n\nFor distinct energies, either energy occurs with probability one half at all times. The mean energy stays at $(E_1+E_2)/2$ even as the position density changes. If the two energies coincide, the relative phase stays fixed and the superposition is stationary."
       }
+    },
+    {
+      "type": "note",
+      "id": "qm2-lec-02",
+      "course": "qm2",
+      "lesson": "2",
+      "title": "一维束缚态、能谱与变分原理",
+      "summary": "为什么一维势阱只允许某些束缚能量？用一个宽度可调的高斯波函数，能对真正的基态能量下什么结论？",
+      "date": "2026-12-17",
+      "rank": 2,
+      "source": "https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/resources/lecture-2-wave-mechanics-cont/",
+      "sections": [
+        {
+          "no": "2",
+          "name": "波动力学（续）",
+          "url": "https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/resources/lecture-2-wave-mechanics-cont/"
+        }
+      ],
+      "body": "## 两端的边界条件如何筛选能量\n\n考虑实的、与时间无关的一维势 $V(x)$，粒子在连通的整条直线上运动。设左右远处势能分别趋于常数 $V_L,V_R$。定态方程可改写为\n\n$$\n\\psi''(x)=\\frac{2m}{\\hbar^2}[V(x)-E]\\psi(x).\n$$\n\n在远处若 $E<V$，波函数有增长和衰减两支。令它从左端衰减的那一支出发，往右求解。到达右端时一般会混入增长项。只有特别的 $E$ 能使该项系数为零，这才得到可归一化的束缚态。若至少一端 $E$ 高于渐近势能，该端存在振荡波，通常进入连续谱。阈值处要单独判断。\n\n固定束缚能量，左端的衰减条件已经把解确定到只差一个常数倍。所以普通一维束缚态不简并。实势下取复共轭仍是同能量的解，可以选实的空间波函数。若 $V(-x)=V(x)$，反射也保持能量，反射两次等于原态，因此波函数只能是偶函数或奇函数。\n\n## 节点给出能级的次序\n\n一维节点定理指出，按能量从低到高，基态、第一激发态和第二激发态分别有零、一、两个内部节点。对称势阱中它们依次为偶、奇、偶。这里数的是波函数在区间内部的零点，边界不计入。节点让波函数在附近改变符号，通常意味着更大的梯度代价。\n\n## 从能量期望到变分上界\n\n对满足边界条件且能量有限的非零试探波函数，定义能量泛函\n\n$$\nF[\\psi]=\\frac{\\langle\\psi|\\hat H|\\psi\\rangle}{\\langle\\psi|\\psi\\rangle}.\n$$\n\n沿用上一讲的正交归一展开。若 $\\psi=\\sum_n c_n\\phi_n$，$\\hat H\\phi_n=E_n\\phi_n$，则\n\n$$\nF[\\psi]-E_0=\\frac{\\sum_n|c_n|^2(E_n-E_0)}{\\sum_n|c_n|^2}\\geq0.\n$$\n\n有连续谱时还要加入相应积分。每个能量都不低于基态，只有态完全落在基态子空间时才取等号。限制试探函数的形状后，优化只能找到这一类函数给出的最低上界。\n\n## 高斯函数试探吸引型 δ 势阱\n\n取 $V(x)=-\\alpha\\delta(x)$，$\\alpha>0$。选 $\\psi_\\beta(x)=e^{-\\beta^2x^2/2}$，其中 $\\beta>0$ 是宽度的倒数尺度。归一化积分为 $N=\\sqrt{\\pi}/\\beta$。势能只取决于原点密度，动能分部积分后只含一阶导数。\n\n$$\nF(\\beta)=\\frac{\\hbar^2}{2mN}\\int|\\psi_\\beta'|^2dx-\\frac{\\alpha|\\psi_\\beta(0)|^2}{N}=\\frac{\\hbar^2\\beta^2}{4m}-\\frac{\\alpha\\beta}{\\sqrt{\\pi}}.\n$$\n\n波函数变窄时，势能线性下降，动能二次上升。令导数为零得到\n\n$$\n\\beta_*=\\frac{2m\\alpha}{\\sqrt{\\pi}\\hbar^2},\\qquad F(\\beta_*)=-\\frac{m\\alpha^2}{\\pi\\hbar^2}.\n$$\n\n精确值 $E_0=-m\\alpha^2/(2\\hbar^2)$ 更负。真实基态正比于 $e^{-m\\alpha|x|/\\hbar^2}$，原点有尖点。无论怎样调宽度，单个高斯函数在原点的斜率始终为零。这也解释了为什么参数已经最优，能量仍有误差。",
+      "en": {
+        "title": "One-dimensional bound states and the variational principle",
+        "summary": "How do boundary conditions select bound-state energies? How much can a single Gaussian tell us about the ground state?",
+        "sections": [
+          "Wave Mechanics (cont.)"
+        ],
+        "body": "## How boundary conditions select energies\n\nConsider a real, time-independent potential on a connected line, approaching constants $V_L$ and $V_R$ on the left and right. The stationary Schrödinger equation reads\n\n$$\n\\psi''(x)=\\frac{2m}{\\hbar^2}[V(x)-E]\\psi(x).\n$$\n\nBelow both asymptotic potentials, the tails have growing and decaying solutions. Start with the solution that decays on the left and integrate to the right. It generally picks up a growing component there. Only special energies eliminate that component and yield a normalizable bound state. Above at least one asymptotic potential, an oscillatory channel opens and the spectrum is typically continuous. Thresholds require separate analysis.\n\nAt fixed bound-state energy, decay on the left fixes the solution up to an overall factor. This explains nondegeneracy in ordinary one-dimensional wells. Complex conjugation preserves the energy for a real potential, so the spatial eigenfunction can be chosen real. In an even potential, reflection also preserves the energy. Since reflecting twice restores the state, each bound eigenfunction has even or odd parity.\n\n## Nodes order the levels\n\nThe one-dimensional node theorem gives zero, one and two interior nodes for the ground state and the first two excited states, respectively. Their parities in a symmetric well are even, odd and even. Boundary zeros do not count. A change of sign near a node typically costs gradient energy.\n\n## Why the energy is an upper bound\n\nFor an admissible nonzero trial function of finite energy, define\n\n$$\nF[\\psi]=\\frac{\\langle\\psi|\\hat H|\\psi\\rangle}{\\langle\\psi|\\psi\\rangle}.\n$$\n\nExpand $\\psi=\\sum_n c_n\\phi_n$ in orthonormal energy eigenstates with $\\hat H\\phi_n=E_n\\phi_n$. Then\n\n$$\nF[\\psi]-E_0=\\frac{\\sum_n |c_n|^2(E_n-E_0)}{\\sum_n |c_n|^2}\\geq0.\n$$\n\nInclude the corresponding integrals for a continuous spectrum. Equality requires the state to lie entirely in the ground eigenspace. Minimizing over a restricted family gives the lowest upper bound available within that family.\n\n## A Gaussian in an attractive delta well\n\nTake $V(x)=-\\alpha\\delta(x)$ with $\\alpha>0$. Let $\\psi_\\beta(x)=e^{-\\beta^2x^2/2}$ with inverse width $\\beta>0$. Its squared norm is $N=\\sqrt{\\pi}/\\beta$. The potential samples the density at the origin. Integration by parts gives the kinetic term.\n\n$$\nF(\\beta)=\\frac{\\hbar^2}{2mN}\\int|\\psi_\\beta'|^2dx-\\frac{\\alpha|\\psi_\\beta(0)|^2}{N}=\\frac{\\hbar^2\\beta^2}{4m}-\\frac{\\alpha\\beta}{\\sqrt{\\pi}}.\n$$\n\nNarrowing the state lowers the potential energy linearly in $\\beta$ and raises the kinetic energy quadratically. The minimum occurs at\n\n$$\n\\beta_*=\\frac{2m\\alpha}{\\sqrt{\\pi}\\hbar^2},\\qquad F(\\beta_*)=-\\frac{m\\alpha^2}{\\pi\\hbar^2}.\n$$\n\nThe exact energy $E_0=-m\\alpha^2/(2\\hbar^2)$ lies lower. The exact ground state is proportional to $e^{-m\\alpha|x|/\\hbar^2}$ and has a cusp at the origin. Every Gaussian in this family has zero slope there, even at the optimal width."
+      }
     }
   ],
   "published": {
     "lec-22": "2026-12-14",
     "lec-23": "2026-12-15",
     "lec-24": "2026-12-16",
-    "qm2-lec-01": "2026-12-17"
+    "qm2-lec-01": "2026-12-17",
+    "qm2-lec-02": "2026-12-17"
   }
 }
