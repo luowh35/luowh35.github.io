@@ -50,11 +50,12 @@
       "completed": true
     },
     "qm2": {
-      "lesson": "2",
-      "title": "一维能谱与变分原理 · 观看中",
-      "subtitle": "One-dimensional spectra and the variational principle · In progress",
-      "note": "qm2-lec-02",
-      "date": "2026-12-17"
+      "lesson": "3",
+      "title": "位置、动量与自旋 · 待看",
+      "subtitle": "Position, momentum and spin · Up next",
+      "note": "qm2-lec-03",
+      "date": "2026-12-17",
+      "completedThrough": "2"
     }
   },
   "updates": [
@@ -111,6 +112,33 @@
         ],
         "body": "## How boundary conditions select energies\n\nConsider a real, time-independent potential on a connected line, approaching constants $V_L$ and $V_R$ on the left and right. The stationary Schrödinger equation reads\n\n$$\n\\psi''(x)=\\frac{2m}{\\hbar^2}[V(x)-E]\\psi(x).\n$$\n\nBelow both asymptotic potentials, the tails have growing and decaying solutions. Start with the solution that decays on the left and integrate to the right. It generally picks up a growing component there. Only special energies eliminate that component and yield a normalizable bound state. Above at least one asymptotic potential, an oscillatory channel opens and the spectrum is typically continuous. Thresholds require separate analysis.\n\nAt fixed bound-state energy, decay on the left fixes the solution up to an overall factor. This explains nondegeneracy in ordinary one-dimensional wells. Complex conjugation preserves the energy for a real potential, so the spatial eigenfunction can be chosen real. In an even potential, reflection also preserves the energy. Since reflecting twice restores the state, each bound eigenfunction has even or odd parity.\n\n## Nodes order the levels\n\nThe one-dimensional node theorem gives zero, one and two interior nodes for the ground state and the first two excited states, respectively. Their parities in a symmetric well are even, odd and even. Boundary zeros do not count. A change of sign near a node typically costs gradient energy.\n\n## Why the energy is an upper bound\n\nFor an admissible nonzero trial function of finite energy, define\n\n$$\nF[\\psi]=\\frac{\\langle\\psi|\\hat H|\\psi\\rangle}{\\langle\\psi|\\psi\\rangle}.\n$$\n\nExpand $\\psi=\\sum_n c_n\\phi_n$ in orthonormal energy eigenstates with $\\hat H\\phi_n=E_n\\phi_n$. Then\n\n$$\nF[\\psi]-E_0=\\frac{\\sum_n |c_n|^2(E_n-E_0)}{\\sum_n |c_n|^2}\\geq0.\n$$\n\nInclude the corresponding integrals for a continuous spectrum. Equality requires the state to lie entirely in the ground eigenspace. Minimizing over a restricted family gives the lowest upper bound available within that family.\n\n## A Gaussian in an attractive delta well\n\nTake $V(x)=-\\alpha\\delta(x)$ with $\\alpha>0$. Let $\\psi_\\beta(x)=e^{-\\beta^2x^2/2}$ with inverse width $\\beta>0$. Its squared norm is $N=\\sqrt{\\pi}/\\beta$. The potential samples the density at the origin. Integration by parts gives the kinetic term.\n\n$$\nF(\\beta)=\\frac{\\hbar^2}{2mN}\\int|\\psi_\\beta'|^2dx-\\frac{\\alpha|\\psi_\\beta(0)|^2}{N}=\\frac{\\hbar^2\\beta^2}{4m}-\\frac{\\alpha\\beta}{\\sqrt{\\pi}}.\n$$\n\nNarrowing the state lowers the potential energy linearly in $\\beta$ and raises the kinetic energy quadratically. The minimum occurs at\n\n$$\n\\beta_*=\\frac{2m\\alpha}{\\sqrt{\\pi}\\hbar^2},\\qquad F(\\beta_*)=-\\frac{m\\alpha^2}{\\pi\\hbar^2}.\n$$\n\nThe exact energy $E_0=-m\\alpha^2/(2\\hbar^2)$ lies lower. The exact ground state is proportional to $e^{-m\\alpha|x|/\\hbar^2}$ and has a cusp at the origin. Every Gaussian in this family has zero slope there, even at the optimal width."
       }
+    },
+    {
+      "type": "note",
+      "id": "qm2-lec-03",
+      "course": "qm2",
+      "lesson": "3",
+      "title": "位置、动量与斯特恩–盖拉赫实验",
+      "summary": "沿 z 方向筛出的银原子束，经过 x 方向筛选后再测 z，为什么会重新分成两束？",
+      "date": "2026-12-17",
+      "rank": 3,
+      "source": "https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/resources/lecture-3-wave-mechanics-cont/",
+      "sections": [
+        {
+          "no": "3",
+          "name": "波动力学（续）与斯特恩–盖拉赫实验",
+          "url": "https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/resources/lecture-3-wave-mechanics-cont/"
+        }
+      ],
+      "body": "## 同一个态的两种表示\n\n上一讲把试探波函数展开在能量本征态上。现在换成动量本征态。位置表象中 $\\hat x$ 乘以 $x$，$\\hat p=-i\\hbar\\,d/dx$。把两个算符按不同次序作用在同一个函数上，乘积求导会多出一项。\n\n$$\n[\\hat x,\\hat p]\\psi=-i\\hbar x\\psi'+i\\hbar(x\\psi)'=i\\hbar\\psi.\n$$\n\n位置本征值 $x_0$ 对应 $\\delta(x-x_0)$，动量本征值 $p$ 对应 $e^{ipx/\\hbar}/\\sqrt{2\\pi\\hbar}$。它们都是连续谱的广义本征函数。投影到后一组基底上，就是傅里叶变换。\n\n$$\n\\tilde\\psi(p)=\\frac{1}{\\sqrt{2\\pi\\hbar}}\\int e^{-ipx/\\hbar}\\psi(x)\\,dx.\n$$\n\n$|\\psi(x)|^2dx$ 和 $|\\tilde\\psi(p)|^2dp$ 分别给出位置和动量落在相应小区间的概率。动量表象中 $\\hat p$ 乘以 $p$，$\\hat x=i\\hbar\\,d/dp$。变换前后指的是同一时刻的同一个态。若给波包乘上空间相位 $e^{ip_0x/\\hbar}$，位置密度不变，动量分布整体平移 $p_0$。\n\n## 磁场梯度把磁矩投影转成空间偏移\n\n基态银原子的闭壳层电子总角动量为零，最外层 $5s$ 电子的轨道角动量也为零。忽略核磁矩等小修正，磁矩主要来自这个电子的自旋。磁偶极能量为 $U=-\\boldsymbol\\mu\\cdot\\mathbf B$。在束流附近取主场沿 $z$，则\n\n$$\nF_z\\simeq\\mu_z\\frac{\\partial B_z}{\\partial z},\\qquad \\mu_z=-g_s\\mu_B\\frac{S_z}{\\hbar}.\n$$\n\n其中 $\\mu_B=e\\hbar/(2m_e)$ 为玻尔磁子，$e>0$，$g_s\\simeq2$。均匀场可使自旋进动，分束需要梯度。经典随机取向给出连续的投影，实验看到两个分支，对应 $S_z=\\pm\\hbar/2$。电子的磁矩与自旋方向相反，哪束朝上还取决于梯度符号。\n\n## 依次测 z、x、z\n\n先筛出 $|+z\\rangle$。立刻沿同一方向再测，必得 $+z$。改沿 $x$ 测，两个结果各占一半。只让 $|-x\\rangle$ 这一束通过，再测 $z$，两个结果又各占一半。以下用二分量表示复核最后一步。\n\n$$\n|-x\\rangle=\\frac{|+z\\rangle-|-z\\rangle}{\\sqrt2},\\qquad P(+z\\mid-x)=|\\langle+z|-x\\rangle|^2=\\frac12.\n$$\n\n若从已经制备好的 $100$ 个 $+z$ 原子开始，平均有 $50$ 个通过 $-x$ 筛选，最后两个出口各约 $25$ 个。这里的二分之一以通过中间筛选的原子为分母。\n\n## 换基与筛选的区别\n\n把 $|+z\\rangle$ 写成 $(|+x\\rangle+|-x\\rangle)/\\sqrt2$ 时，两项的相对相位仍然保留。投影到 $|-z\\rangle$ 的两条振幅恰好相消。挡住一个分支后，留下的态只有 $|-x\\rangle$，相消条件消失。此时 $\\langle S_z\\rangle=0$，每次测量仍然只得到 $\\pm\\hbar/2$。空间里垂直的两根测量轴，对应的自旋向上态有非零重叠。",
+      "en": {
+        "title": "Position, momentum and the Stern–Gerlach experiment",
+        "summary": "Why does a beam prepared with positive z spin split again after filtering along x and measuring z a second time?",
+        "sections": [
+          "Wave Mechanics (cont.) and Stern–Gerlach Experiment"
+        ],
+        "body": "## Two representations of one state\n\nThe variational argument expanded a trial state in energy eigenstates. Now use momentum eigenstates. In position space $\\hat x$ multiplies by $x$ and $\\hat p=-i\\hbar\\,d/dx$. Applying them in opposite orders leaves one term from the product rule.\n\n$$\n[\\hat x,\\hat p]\\psi=-i\\hbar x\\psi'+i\\hbar(x\\psi)'=i\\hbar\\psi.\n$$\n\nThe position eigenvalue $x_0$ corresponds to $\\delta(x-x_0)$ and the momentum eigenvalue $p$ to $e^{ipx/\\hbar}/\\sqrt{2\\pi\\hbar}$. Both are generalized eigenfunctions of continuous spectra. Projecting onto the momentum basis gives the Fourier transform.\n\n$$\n\\tilde\\psi(p)=\\frac{1}{\\sqrt{2\\pi\\hbar}}\\int e^{-ipx/\\hbar}\\psi(x)\\,dx.\n$$\n\n$|\\psi(x)|^2dx$ and $|\\tilde\\psi(p)|^2dp$ give probabilities in small position and momentum intervals. In momentum space $\\hat p$ multiplies by $p$ and $\\hat x=i\\hbar\\,d/dp$. These are descriptions of one state at the same instant. Multiplying a packet by the spatial phase $e^{ip_0x/\\hbar}$ preserves its position density and shifts its momentum distribution by $p_0$.\n\n## How a field gradient separates the beam\n\nThe filled shells of a ground-state silver atom carry zero total angular momentum. The outer $5s$ electron has zero orbital angular momentum. Neglecting the nuclear moment and small corrections, its spin accounts for the magnetic moment. The dipole energy is $U=-\\boldsymbol\\mu\\cdot\\mathbf B$. With a dominant field along $z$ near the beam,\n\n$$\nF_z\\simeq\\mu_z\\frac{\\partial B_z}{\\partial z},\\qquad \\mu_z=-g_s\\mu_B\\frac{S_z}{\\hbar}.\n$$\n\nHere $\\mu_B=e\\hbar/(2m_e)$ is the Bohr magneton, $e>0$ and $g_s\\simeq2$. A uniform field can cause precession. Spatial separation requires a gradient. Random classical orientations predict a continuum of projections. The two observed branches correspond to $S_z=\\pm\\hbar/2$. Which branch deflects upward depends on the gradient and the negative sign of the electron moment relative to its spin.\n\n## Successive measurements along z, x and z\n\nPrepare $|+z\\rangle$. Repeating the measurement along $z$ gives $+z$ with certainty. Measuring along $x$ instead gives equal probabilities. Transmit only $|-x\\rangle$ and measure $z$ again. The two outcomes are equally likely, as the two-component description confirms.\n\n$$\n|-x\\rangle=\\frac{|+z\\rangle-|-z\\rangle}{\\sqrt2},\\qquad P(+z\\mid-x)=|\\langle+z|-x\\rangle|^2=\\frac12.\n$$\n\nOf 100 atoms already prepared in $+z$, about 50 pass the $-x$ filter and about 25 reach each final output. The final probability of one half is conditional on transmission through the middle filter.\n\n## Changing basis and filtering\n\nWriting $|+z\\rangle=(|+x\\rangle+|-x\\rangle)/\\sqrt2$ preserves the relative phase. The two amplitudes for $|-z\\rangle$ cancel. Blocking one branch leaves $|-x\\rangle$ and removes that cancellation. The expectation $\\langle S_z\\rangle$ is then zero, while each measurement gives $\\pm\\hbar/2$. Perpendicular measurement axes in space correspond to spin-up states with nonzero overlap."
+      }
     }
   ],
   "published": {
@@ -118,6 +146,7 @@
     "lec-23": "2026-12-15",
     "lec-24": "2026-12-16",
     "qm2-lec-01": "2026-12-17",
-    "qm2-lec-02": "2026-12-17"
+    "qm2-lec-02": "2026-12-17",
+    "qm2-lec-03": "2026-12-17"
   }
 }
