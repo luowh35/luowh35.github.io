@@ -531,3 +531,14 @@ body:has(.reading) #water-field{mask-image:linear-gradient(to right,#000,rgba(0,
  .course-card>span{font-size:10px}
  .bio .discipline{letter-spacing:.05em}
 }
+
+/* Interfacial water */
+.brand svg{height:auto}
+.sculpture{isolation:isolate;position:relative;padding-left:4%}
+.sculpture:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 53% 52%,rgba(35,164,203,.14),transparent 69%);pointer-events:none}
+@media(max-width:650px){
+ .identity{padding-bottom:18px}
+ .sculpture{position:relative;inset:auto;width:100%;max-width:380px;margin:17px auto 0;padding:0}
+ #cluster{height:clamp(197px,60vw,252px)}
+ .brand svg{width:29px}
+}
