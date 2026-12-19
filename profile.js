@@ -40,12 +40,12 @@ const experiments=[
  {id:'ring',lesson:10,name:['圆环上的定态','Stationary states on a ring'],desc:['改变时间，比较波函数实部和概率密度。','Change the time to compare the real part of a wavefunction with its probability density.']},
  {id:'compton',lesson:3,name:['康普顿散射','Compton scattering'],desc:['改变光子的散射角，观察电子如何反冲。','Change the photon scattering angle to see how the electron recoils.']}
 ];
-const labels={home:['首页','Home'],research:['研究','Research'],projects:['项目','Projects'],study:['学习笔记','Notes'],about:['关于','About'],lab:['交互实验室','Physics lab'],notes:['笔记库','Library'],saved:['收藏','Bookmarks']};
+const labels={home:['首页','Home'],research:['研究','Research'],projects:['项目','Projects'],study:['学习笔记','Notes'],about:['关于','About'],lab:['交互实验室','Physics lab'],notes:['课程目录','Courses'],saved:['收藏','Bookmarks']};
 const titleOf=k=>tr(...labels[k]);
 function ext(url,label,icon='out'){return `<a class="external" href="${url}" target="_blank" rel="noopener noreferrer">${label} ${svg(icon,15)}</a>`}
 function more(path,label){return `<a class="more" href="#${path}">${label} ${svg('arrow',15)}</a>`}
 function pageIntro(id,desc=''){
- return `<div class="page-intro"><div class="path"><a href="#home">~</a> / ${id}</div><h1>${titleOf(id)}</h1>${desc?'<p>'+desc+'</p>':''}</div>`
+ return `<div class="page-intro"><h1>${titleOf(id)}</h1>${desc?'<p>'+desc+'</p>':''}</div>`
 }
 function locationText(){
  return position&&active?esc([active.code,position.lesson,english&&position.subtitle?position.subtitle:position.title].filter(Boolean).join(' · ')):tr('课程笔记与公式推导','Lecture notes and derivations')
@@ -61,16 +61,16 @@ function landing(){
  <strong lang="en">${esc(p.title)}</strong>${svg('arrow',17)}</a>`).join('');
  return `<div class="landing">
  <section class="identity"><div class="bio">
- <div class="prompt"><span>$</span> whoami</div>
- <h1>Wenhao Luo<i class="cursor" aria-hidden="true"></i></h1>
- <p class="role">${tr('博士生','PhD student')} <span>@</span> <a href="${links.ens}" target="_blank" rel="noopener">ENS Paris</a></p>
+ <div class="discipline">${tr('理论化学','Theoretical chemistry')}</div>
+ <h1>Wenhao Luo</h1>
+ <p class="role">${tr('博士生','PhD student')} <span>·</span> <a href="${links.ens}" target="_blank" rel="noopener">ENS Paris</a></p>
  <p class="bio-copy">${tr(bioZh,bioEn.join(' '))}</p>
  <div class="net"><a href="${links.github}" target="_blank" rel="noopener">${svg('github',18)} GitHub ${svg('out',14)}</a><a href="${links.ens}" target="_blank" rel="noopener">${svg('university',18)} ${tr('ENS 主页','ENS profile')} ${svg('out',14)}</a></div>
- </div><div class="sculpture"><canvas id="knot" width="460" height="330" tabindex="0" role="img" aria-label="${tr('三叶结。拖动或按方向键旋转，双击或按 Home 键复位。','Trefoil knot. Drag or use arrow keys to rotate. Double-click or press Home to reset.')}"></canvas></div></section>
+ </div><div class="sculpture"><canvas id="cluster" width="460" height="330" tabindex="0" role="img" aria-label="${tr('环状水六聚体示意图。拖动或按方向键旋转，双击或按 Home 键复位。','Cyclic water hexamer, schematic. Drag or use arrow keys to rotate. Double-click or press Home to reset.')}"></canvas></div></section>
  <div class="landing-lists">
  <section>${sectionTitle(tr('代表论文','Selected publications'),more('research',tr('全部论文','View all')))}${features}</section>
  <section>${sectionTitle(tr('项目与笔记','Projects & notes'))}
- ${shortcut('code','GPUMD',tr('开源分子动力学软件','Molecular dynamics on GPUs'),'projects')}
+ ${shortcut('molecule','GPUMD',tr('开源分子动力学软件','Molecular dynamics on GPUs'),'projects')}
  ${shortcut('trace',titleOf('lab'),tr('5 个物理演示','5 interactive demonstrations'),'lab')}
  ${shortcut('book',titleOf('study'),locationText(),'study')}</section>
  </div></div>`
@@ -109,6 +109,6 @@ function about(){
  return `<div class="page portfolio about">${pageIntro('about')}
  <p>${tr(bioZh,bioEn.join('</p><p>'))}</p>
  ${sectionTitle(tr('找到我','Find me'))}
- <div class="contact-list">${ext(links.ens,tr('ENS Paris · 个人主页与联系方式','ENS Paris · Profile and contact'))}${ext(links.group,tr('巴黎高师理论化学组','Theoretical chemistry group'))}${ext(links.github,'GitHub · @luowh35')}</div>
+ <div class="contact-list">${ext(links.ens,tr('ENS Paris · 个人主页与联系方式','ENS Paris · Profile and contact'))}${ext(links.group,tr('巴黎高师理论化学组','Theoretical chemistry group'))}${ext(links.github,'GitHub · luowh35')}</div>
  </div>`
 }

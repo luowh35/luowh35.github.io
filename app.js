@@ -1,7 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s), root=$('#root'), finder=$('#finder');
 const paths={
- code:'<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',
+ molecule:'<circle cx="12" cy="8" r="4"/><circle cx="4" cy="17" r="2.5"/><circle cx="20" cy="17" r="2.5"/><path d="m6 15 3.3-4m5.4 0 3.3 4"/>',
  trace:'<path d="M2 12h4.5L9 4l5 16 3-10 1.5 2H22"/>',
  book:'<path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/>',
  university:'<path d="M2 8l10-5 10 5H2Zm3 3v6m4.7-6v6m4.6-6v6m4.7-6v6M3 20h18"/>',
@@ -35,7 +35,7 @@ function languageURL(){
 }
 const tr=(zh,en)=>english?en:zh;
 const saved=new Set((read('saved')||'').split(',').filter(Boolean));
-let notes=[],courses=[],progress,active,position,main,topics,course,part='all',mode='lecture',notice,texLoaded;
+let notes=[],courses=[],progress,active,position,main,topics,notice,texLoaded;
 const get=id=>notes.find(n=>n.id===id);
 const getCourse=id=>courses.find(c=>c.id===id);
 const openNote=n=>'#note/'+n.id;
@@ -64,7 +64,7 @@ function drawWave(){
  const cv=$('#wave');if(!cv||!cv.offsetWidth)return;
  const W=cv.width=Math.round(cv.offsetWidth*Math.min(devicePixelRatio||1,2)),H=cv.height=Math.round(W*.51),g=cv.getContext('2d');
  g.scale(W/540,H/275.4);g.lineJoin='round';g.lineWidth=.98;
- const col=light()?'27,132,72':'111,247,146';
+ const col=light()?'25,126,139':'102,207,220';
  const bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
  const project=(u,v)=>{
    const x=u*.84-v*.54,y=u*.54+v*.84,r=Math.sqrt(x*x+y*y),k=1+.025*y;
@@ -86,10 +86,10 @@ function drawWave(){
  const mask=g.createRadialGradient(0,0,45,0,0,257);mask.addColorStop(0,'#000');mask.addColorStop(.52,'rgba(0,0,0,.8)');mask.addColorStop(1,'transparent');g.fillStyle=mask;g.fillRect(-280,-280,560,560)
 }
 let af;window.addEventListener('resize',()=>{cancelAnimationFrame(af);af=requestAnimationFrame(drawWave)});
-function sectionTitle(label,extra=''){return `<div class="section-title"><h2><b>#</b> ${label}</h2>${extra}</div>`}
+function sectionTitle(label,extra=''){return `<div class="section-title"><h2>${label}</h2>${extra}</div>`}
 function row(n){
  const c=getCourse(n.course),p=level(n)>level(progress.positions[n.course]||{lesson:'0'});
- return `<div class="note-row"><a href="${openNote(n)}"><span class="doc">${svg('file',20)}</span><span class="note-desc"><strong>${esc(n.title)}</strong><small>${esc(c.code)} <span>/</span> Lecture ${esc(n.lesson)}</small></span><time>${n.date?esc(n.date.replaceAll('-','.')):p?tr('预习','Preview'):n.sections?tr('整讲','Lecture'):tr('专题','Topic')}</time></a>${star(n)}</div>`
+ return `<div class="note-row"><a href="${openNote(n)}"><span class="doc">${svg('file',20)}</span><span class="note-desc"><strong>${esc(n.title)}</strong><small>${esc(c.code)} <span>·</span> Lecture ${esc(n.lesson)}</small></span><time>${n.date?esc(n.date.replaceAll('-','.')):p?tr('预习','Preview'):n.sections?tr('整讲','Lecture'):tr('专题','Topic')}</time></a>${star(n)}</div>`
 }
 function home(){
  const n=get(position.note)||main.find(x=>x.course===active.id&&level(x)===level(position)),L=level(position);
@@ -98,7 +98,7 @@ function home(){
  const nearby=main.filter(x=>x.course===active.id&&level(x)>=before&&level(x)<before+5);
  return `<section class="hero"><div class="intro">
  <div class="eyebrow"><em>${tr('正在学习','Studying')}</em><span>/</span> ${esc(active.code)} · ${esc(localTitle(active))}</div>
- <h1>${esc(english&&position.subtitle?position.subtitle:position.title)}<i class="cursor" aria-hidden="true"></i></h1>
+ <h1>${esc(english&&position.subtitle?position.subtitle:position.title)}</h1>
  <p>Lecture ${esc(position.lesson)}${!english&&position.subtitle?' <span>·</span> '+esc(position.subtitle):''}</p>
  <div class="actions"><a class="btn primary" href="${n?openNote(n):'#notes'}">${tr('继续学习','Continue')} ${svg('arrow',17)}</a><a class="btn" href="#notes">${svg('list',16)} ${tr('课程目录','Course index')}</a></div>
  </div><canvas id="wave" width="540" height="275" aria-hidden="true"></canvas></section>
@@ -111,26 +111,138 @@ function home(){
  </aside></div>`
 }
 
+// Course illustrations share the thin wireframe style of the home page.
+function courseMark(id){
+ let figure='';
+ if(id==='qm2'){
+  for(let i=1;i<=5;i++)figure+='<ellipse cx="60" cy="60" rx="'+(i*7)+'" ry="41"/>';
+  for(let i=-3;i<=3;i++)figure+='<ellipse cx="60" cy="'+(60+i*10)+'" rx="'+Math.sqrt(41**2-(i*10)**2).toFixed(2)+'" ry="8"/>';
+  figure='<g transform="rotate(18 60 60)" opacity=".53">'+figure+'<circle cx="60" cy="60" r="41"/><path d="M60 4v112 M6 60h108" stroke-dasharray="3 4"/></g><path stroke-width="2" d="M60 60 99 23l-4 12m4-12-12 3"/><circle fill="currentColor" cx="60" cy="60" r="3"/>';
+ }else if(id==='gt'){
+  for(let i=0;i<8;i++)figure+='<path opacity="'+(i===0?1:.45)+'" transform="rotate('+i*7.5+' 60 60)" d="M60 13 101 36.5v47L60 107 19 83.5v-47Z"/>';
+  figure+='<path d="M60 13v94M19 36.5l82 47M19 83.5l82-47M60 13l41 70.5H19ZM60 107l41-70.5H19Z"/>';
+ }else{
+  for(let i=-10;i<=10;i++){
+   let line='';
+   for(let j=-22;j<=22;j++){
+    const x=j*2.7,y=i*2.7,v=59+y*.94+Math.cos(x*.13+y*.066)*Math.exp(-x*x/1500-y*y/1000)*33;
+    line+=(j===-22?'M':' ')+(60+x).toFixed(1)+' '+v.toFixed(1);
+   }
+   figure+='<path d="'+line+'"/>';
+  }
+  figure='<g transform="rotate(-18 60 60)">'+figure+'</g>';
+ }
+ return '<svg class="course-art" aria-hidden="true" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width=".92">'+figure+'</svg>'
+}
+// Reading groups, independent of the number of source videos in a lecture.
+const qm2Parts=[
+ [1,2,'波动力学','Wave mechanics'],[3,4,'斯特恩–盖拉赫实验与自旋','Stern–Gerlach and spin'],
+ [5,11,'向量空间、算符与测量','Vector spaces, operators and measurement'],
+ [12,17,'动力学与二能级系统','Dynamics and two-level systems'],
+ [18,20,'多粒子与张量积','Many particles and tensor products'],
+ [21,26,'角动量与耦合','Angular momentum and coupling']
+].map(([from,to,title,titleEn])=>({from,to,title,titleEn}));
+const courseURL=(id,tab='lecture')=>'#notes/'+encodeURIComponent(id)+(tab==='topics'?'/topics':'');
+let filterText='',filterKey='';
 function library(){
- const c=getCourse(course),lectures=main.filter(n=>n.course===course),extras=topics.filter(n=>n.course===course),here=progress.positions[course];
- const parts=c.parts||[{from:1,to:c.total,title:c.title}];
- const groups=parts.flatMap((p,i)=>{
- if(part!=='all'&&Number(part)!==i)return [];
- const arr=lectures.filter(n=>level(n)>=p.from&&level(n)<=p.to);
- if(!arr.length)return [];
- return `<section class="group"><h2><b>Part ${i+1}</b> ${esc(localTitle(p))}</h2>${arr.map(n=>`<div class="lecture"><a href="${openNote(n)}"><span>L${number(n.lesson)}</span><strong>${esc(n.title)}${here&&level(n)===level(here)?'<em>'+tr('当前','Current')+'</em>':here&&level(n)>level(here)?'<small>'+tr('预习','Preview')+'</small>':''}</strong><small>${n.sections.length} ${tr('节','sections')}</small></a>${star(n)}</div>`).join('')}</section>`
+ const [,id,kind]=current().split('/');
+ const c=courses.find(x=>encodeURIComponent(x.id)===id)||active;
+ const tab=kind==='topics'?'topics':'lecture',spot=progress.positions[c.id];
+ const lectures=main.filter(n=>n.course===c.id),extras=topics.filter(n=>n.course===c.id);
+ const focus=spot&&get(spot.note),complete=!!spot?.completed;
+ // A published note or a planned lesson never counts as watched.
+ const done=complete?Number(c.total):Number(spot?.completedThrough);
+ const tally=Number.isFinite(done)&&c.total>0;
+ const parts=c.parts?.length?c.parts:c.id==='qm2'?qm2Parts:[];
+ const key=c.id;
+ if(filterKey!==key){filterKey=key;filterText=''}
+ const cards=courses.map(item=>{
+  const count=main.filter(n=>n.course===item.id).length;
+  return `<a class="course-card" aria-label="${esc(item.code+' · '+localTitle(item))}" href="${courseURL(item.id)}" ${item===c?'aria-current="true"':''}>
+   ${courseMark(item.id)}<span>${esc(item.code)}</span><strong>${esc(localTitle(item))}</strong>
+   <small>${tr(count+' 篇整讲',count+(count===1?' lecture':' lectures'))}</small></a>`
  }).join('');
- const tab=(v,s)=>`<button data-mode="${v}" aria-pressed="${mode===v}">${s}</button>`;
- return `<div class="page listpage"><div class="crumb"><a href="#study">${titleOf('study')}</a> / ${titleOf('notes')}</div>
- <div class="titleline"><h1>${esc(localTitle(c))}</h1>${courses.length>1?'<select id="course" aria-label="'+tr('选择课程','Choose a course')+'">'+courses.map(x=>`<option value="${x.id}" ${course===x.id?'selected':''}>${esc(x.code||localTitle(x))}</option>`).join('')+'</select>':''}</div>
- <p class="meta">${[c.code,c.term,c.teacher].filter(Boolean).map(esc).join(' · ')}</p>
- <div class="filters">${tab('lecture',tr('整讲笔记 ','Lectures ')+lectures.length)}${tab('topics',tr('专题笔记 ','Topics ')+extras.length)}
- ${mode==='lecture'&&parts.length>1?`<select aria-label="${tr('按课程部分筛选','Filter by course part')}" id="part"><option value="all">${tr('全部章节','All parts')}</option>${parts.map((p,i)=>`<option value="${i}" ${String(i)===part?'selected':''}>Part ${i+1} · ${esc(localTitle(p))}</option>`).join('')}</select>`:''}</div>
- ${mode==='lecture'?groups||'<p class="empty">'+tr('暂时没有整讲笔记。','No lecture notes yet.')+'</p>':extras.map(row).join('')||'<p class="empty">'+tr('暂无专题笔记。','No topic notes yet.')+'</p>'}</div>`
+ const item=n=>{
+  const isTopic=!n.sections,now=!complete&&spot?.note===n.id;
+  const seen=!isTopic&&tally&&(complete||level(n)<=done);
+  const numberText=isTopic?n.lesson:number(n.lesson);
+  const label=now?tr('学习位置','Current'):seen?tr('已看','Watched'):'';
+  const size=n.sections?.length;
+  return `<div class="entry${now?' at-position':''}" data-entry="${esc(n.id)}">
+   <a href="${openNote(n)}"><span class="entry-no">L${esc(numberText)}</span>
+    <span class="entry-title"><strong>${esc(n.title)}</strong>
+    ${label?`<small class="entry-status">${seen?'✓ ':''}${label}</small>`:''}</span>
+    ${demos[n.id]?'<span class="has-lab" title="'+tr('含互动演示','Interactive demo')+'">'+svg('trace',18)+'</span>':''}
+    ${size>1?'<small class="size">'+size+tr(' 节',' sections')+'</small>':''}
+   </a>${star(n)}</div>`
+ };
+ const remaining=new Set(lectures);
+ const groups=parts.map((p,i)=>{
+  const arr=lectures.filter(n=>remaining.has(n)&&level(n)>=p.from&&level(n)<=p.to);
+  arr.forEach(n=>remaining.delete(n));
+  if(!arr.length)return '';
+  return `<details class="unit" open><summary><span>${number(i+1)}</span><strong>${esc(localTitle(p))}</strong>${svg('next',16)}</summary>${arr.map(item).join('')}</details>`
+ }).join('')+[...remaining].map(item).join('');
+ const button=(which,title,count)=>`<a data-scope="${which}" href="${courseURL(c.id,which)}" ${tab===which?'aria-current="page"':''}>${title} <span>${count}</span></a>`;
+ const searchLabel=tr('搜索本课笔记','Search this course');
+ const list=tab==='lecture'?groups:extras.map(item).join('');
+ return `<div class="catalog">
+  <div class="catalog-heading"><h1>${tr('课程目录','Course index')}</h1>
+   <label class="catalog-search">${svg('search',16)}<input type="search" id="catalog-query" autocomplete="off" placeholder="${searchLabel}" aria-label="${searchLabel}" value="${esc(filterText)}"></label></div>
+  <div class="course-shelf">${cards}</div>
+  <div class="catalog-layout" data-course="${esc(c.id)}">
+   <aside class="course-info">
+    <div class="course-context">${esc(localTitle(c))}</div>
+    <div class="course-by">${[c.teacher,c.term].filter(Boolean).map(esc).join(' · ')}</div>
+    ${spot?`<div class="course-progress">
+     <div>${complete?tr('已学完','Completed'):tally?tr('已看完','Watched'):tr('学习位置','Position')}<b>${tally?done+' / '+c.total:'L'+esc(number(spot.lesson))}</b></div>
+     ${tally?`<div class="segments" aria-hidden="true">${Array.from({length:Math.min(100,c.total)},(_,i)=>'<i class="'+(i<done?'filled':'')+'"></i>').join('')}</div>`:''}
+    </div>`:''}
+    ${focus?`<a class="resume" href="${openNote(focus)}">${complete?tr('回顾','Review'):tr('继续学习','Continue')} · L${esc(number(focus.lesson))} ${svg('arrow',16)}</a>`:''}
+   </aside>
+   <section class="course-entries">
+    <div class="catalog-tabs">${button('lecture',tr('整讲笔记','Lectures'),lectures.length)}${button('topics',tr('专题答疑','Topics'),extras.length)}
+     ${tab==='lecture'&&groups.includes('<details')?`<button id="fold-units"></button>`:''}</div>
+    <div id="catalog-list">${list}</div>
+    <p id="catalog-empty" role="status" hidden></p>
+   </section>
+  </div></div>`
+}
+function initLibrary(){
+ const field=$('#catalog-query'),empty=$('#catalog-empty'),fold=$('#fold-units');
+ const groups=[...root.querySelectorAll('.unit')];
+ const id=$('.catalog-layout').dataset.course;
+ const scopes=[...root.querySelectorAll('[data-scope]')].map(el=>[el.querySelector('span'),(el.dataset.scope==='lecture'?main:topics).filter(n=>n.course===id)]);
+ const rows=[...root.querySelectorAll('[data-entry]')].map(el=>[el,get(el.dataset.entry)]);
+ const updateFold=()=>{
+  if(!fold)return;
+  fold.hidden=!groups.some(g=>!g.hidden);
+  fold.textContent=groups.some(g=>!g.hidden&&g.open)?tr('全部收起','Collapse all'):tr('全部展开','Expand all')
+ };
+ if(fold)fold.onclick=()=>{
+  const open=!groups.some(g=>!g.hidden&&g.open);
+  groups.forEach(g=>{if(!g.hidden)g.open=open});updateFold()
+ };
+ groups.forEach(g=>g.ontoggle=updateFold);
+ function filter(){
+  filterText=field.value;
+  const terms=filterText.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const matches=n=>terms.every(t=>/^l0?\d+(?:\.\d+)?$/.test(t)?Number(t.slice(1))===Number(n.lesson):n.text.includes(t));
+  for(const [el,n] of rows)el.hidden=!matches(n);
+  for(const [badge,items] of scopes)badge.textContent=items.filter(matches).length;
+  for(const g of groups){
+   g.hidden=!g.querySelector('[data-entry]:not([hidden])');
+   if(terms.length&&!g.hidden)g.open=true
+  }
+  empty.hidden=rows.some(([el])=>!el.hidden);
+  empty.textContent=rows.length?tr('未找到匹配的笔记，试试其他关键词。','No matches. Try another keyword.'):tr('此栏暂时没有笔记。','No notes in this section yet.');
+  updateFold()
+ }
+ field.oninput=filter;filter()
 }
 function favorites(){
  const arr=notes.filter(n=>saved.has(n.id));
- return `<section class="page listpage"><div class="crumb"><a href="#study">${titleOf('study')}</a> / ${titleOf('saved')}</div><h1>${tr('我的收藏','Bookmarks')}</h1><p class="meta">${tr('共 '+arr.length+' 篇',arr.length+(arr.length===1?' note':' notes'))} · ${tr('仅保存在当前浏览器','Saved in this browser only')}</p>${arr.map(row).join('')||'<p class="empty">'+tr('点击笔记旁的书签，即可在这里找到它。','Use the bookmark icon next to a note to save it here.')+'</p><a class="btn" href="#notes">'+tr('浏览笔记库','Browse notes')+' '+svg('arrow')+'</a>'}</section>`
+ return `<section class="page listpage"><div class="crumb"><a href="#study">${titleOf('study')}</a> · ${titleOf('saved')}</div><h1>${tr('我的收藏','Bookmarks')}</h1><p class="meta">${tr('共 '+arr.length+' 篇',arr.length+(arr.length===1?' note':' notes'))} · ${tr('仅保存在当前浏览器','Saved in this browser only')}</p>${arr.map(row).join('')||'<p class="empty">'+tr('点击笔记旁的书签，即可在这里找到它。','Use the bookmark icon next to a note to save it here.')+'</p><a class="btn" href="#notes">'+tr('浏览笔记库','Browse notes')+' '+svg('arrow')+'</a>'}</section>`
 }
 const demos={
  'gt-lec-00':['rotations','交换两次旋转的顺序，比较空间方向与自旋态','Swap two rotations and explore a spin-½ state'],
@@ -183,9 +295,9 @@ function reader(n){
  const toc=`<div class="toc"><h3>${tr('本篇目录','On this page')}</h3>${headings.map((txt,i)=>`<button data-go="s${i}">${inline(txt)}</button>`).join('')}</div>`;
  const title=whole?c.code+tr('｜Lecture '+n.lesson+' 知识梳理',' · Lecture '+n.lesson):c.code+' / Lecture '+n.lesson;
  const shareLabel=tr('复制笔记链接','Copy note link'),downloadLabel=tr('下载 Markdown','Download Markdown');
- return `<div class="page reading"><div class="crumb"><a href="#study">${titleOf('study')}</a> / <a href="#notes" data-catalog="${whole?'lecture':'topics'}">${titleOf('notes')}</a> / ${esc(localTitle(c))}</div>
+ return `<div class="page reading"><div class="crumb"><a href="#study">${titleOf('study')}</a> · <a href="${courseURL(n.course,whole?'lecture':'topics')}">${titleOf('notes')}</a> · ${esc(localTitle(c))}</div>
  <div class="readgrid"><article><div class="articlelabel">${esc(title)}${p&&level(n)>level(p)?tr(' · 预习',' · Preview'):''}</div><h1>${esc(n.title)}</h1>
- <div class="articleactions"><span>${whole?n.sections.length+tr(' 个小节',' sections'):tr('专题笔记','Topic note')}${n.date?' · '+esc(n.date):''}</span>
+ <div class="articleactions"><span>${whole?n.sections.length+tr(' 个小节',n.sections.length===1?' section':' sections'):tr('专题笔记','Topic note')}${n.date?' · '+esc(n.date):''}</span>
  ${star(n)}<button class="icon" id="share" aria-label="${shareLabel}" title="${shareLabel}">${svg('link')}</button><button class="icon" id="download" aria-label="${downloadLabel}" title="${downloadLabel}">${svg('download')}</button></div>
  ${n.originalOnly?'<p class="meta">This note is available in Chinese.</p>':''}
  <p class="lead" lang="${n.originalOnly?'zh-CN':root.lang}">${inline(n.summary)}</p>
@@ -195,7 +307,7 @@ function reader(n){
  <section class="resources">${sectionTitle(resourceTitle(n))}${resources(n)}</section>
  ${related.length?`<section class="resources">${sectionTitle(tr('同讲笔记','Related notes'))}${related.sort(cmp).map(x=>`<a href="${openNote(x)}"><span>${esc(x.lesson)}</span>${esc(x.title)} ${svg('arrow',15)}</a>`).join('')}</section>`:''}
  <div class="neighbors">${prev?`<a href="${openNote(prev)}">← ${esc(prev.lesson)}<strong>${esc(prev.title)}</strong></a>`:'<span></span>'}${next?`<a href="${openNote(next)}">${esc(next.lesson)} →<strong>${esc(next.title)}</strong></a>`:''}</div></article>
- <aside>${toc}<a class="toc-video" href="#notes" data-catalog="lecture">${svg('list',15)} ${tr('课程目录','Course index')}</a></aside></div></div>`
+ <aside>${toc}<a class="toc-video" href="${courseURL(n.course)}">${svg('list',15)} ${tr('课程目录','Course index')}</a></aside></div></div>`
 }
 
 function initReader(n){
@@ -218,7 +330,7 @@ function current(){return location.hash.slice(1)||'home'}
 function here(){return current().startsWith('note/')?get(current().slice(5)):undefined}
 let artist=null, loadingNotes, loadError=false;
 const progressReady=fetchJSON('progress.json',{cache:'no-cache'}).then(data=>{
- courses=data.courses;progress=data;course=data.active;active=getCourse(course);position=data.positions[course];
+ courses=data.courses;progress=data;active=getCourse(data.active);position=data.positions[data.active];
  const spot=$('#spot');if(spot)spot.textContent=locationText()
 }).catch(()=>{progress=null});
 // Keep links, publication dates, progress and bookmark IDs common to both languages.
@@ -253,7 +365,7 @@ function needNotes(){
  if(!loadingNotes)loadingNotes=Promise.all([fetchJSON('notes.json'),fetchJSON('notes.en.json').catch(()=>null),progressReady]).then(async ([base,translations])=>{
   if(!progress){
    const data=await fetchJSON('progress.json',{cache:'reload'});
-   courses=data.courses;progress=data;course=data.active;active=getCourse(course);position=data.positions[course]
+   courses=data.courses;progress=data;active=getCourse(data.active);position=data.positions[data.active]
   }
   if(!translations&&english)throw Error('English notes unavailable');
   indexNotes(base,translations);
@@ -306,10 +418,11 @@ function render(reset=true){
  else page=`<div class="page"><h1>404</h1><a href="#home">← ${titleOf('home')}</a></div>`;
  root.innerHTML=page;
  if(n)initReader(n);
+ if(key==='notes')initLibrary();
  if(key==='study')drawWave();
  if(key==='home'){
-   const canvas=$('#knot');canvas.title=canvas.getAttribute('aria-label');
-   artist=mountKnot(canvas)
+   const canvas=$('#cluster');canvas.title=canvas.getAttribute('aria-label');
+   artist=mountCluster(canvas)
  }
  if(key==='projects'&&id){
    const item=[...document.querySelectorAll('.module')].find(x=>x.dataset.code.replaceAll(' ','-')===id);
@@ -334,8 +447,6 @@ window.addEventListener('hashchange',()=>render());
 document.addEventListener('click',e=>{
  const link=e.target.closest('a'),b=e.target.closest('button');
  if(link){
-  if(link.dataset.catalog){mode=link.dataset.catalog;course=here()?.course||course;part='all'}
-  else if(link.hash==='#notes'&&!link.dataset.catalog){part='all';mode='lecture';course=active?.id}
   if(link.hash&&link.hash===location.hash){finder.close();render()}
  }
  if(!b)return;
@@ -347,12 +458,8 @@ document.addEventListener('click',e=>{
   else{b.outerHTML=star(get(id));root.querySelector('[data-save="'+id+'"]')?.focus({preventScroll:true})}
   notify(ok?(saved.has(id)?tr('已收藏到当前浏览器','Bookmark saved'):tr('已取消收藏','Bookmark removed')):tr('仅本次打开有效，浏览器禁用了本地存储','Storage disabled. Saved for this session only.'))
  }
- if(b.dataset.mode){mode=b.dataset.mode;part='all';render(false)}
+
  if(b.dataset.go){$('.mobiletoc').open=false;document.getElementById(b.dataset.go)?.scrollIntoView()}
-});
-document.addEventListener('change',e=>{
- if(e.target.id==='part'){part=e.target.value;render(false)}
- if(e.target.id==='course'){course=e.target.value;part='all';mode='lecture';render(false)}
 });
 let selected=0;
 function search(){
@@ -387,8 +494,14 @@ document.addEventListener('keydown',e=>{
   }
   return
  }
+ if(e.target.id==='catalog-query'&&!(e.metaKey||e.ctrlKey)){
+  if(e.key==='Escape'){e.preventDefault();e.target.value='';e.target.oninput()}
+  return
+ }
  if(e.key==='/'||(e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey))){e.preventDefault();showSearch()}
- else if(e.key==='Escape'&&here()){location.hash='notes'}
+ else if(e.key==='Escape'&&here()){location.hash=courseURL(here().course,here().sections?'lecture':'topics')}
 });
 async function fetchJSON(url,options){const res=await fetch(url,options);if(!res.ok)throw Error(tr('读取失败','Could not load data'));return res.json()}
 chromeText();theme(false);render();
+
+mountWater();
