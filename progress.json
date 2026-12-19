@@ -38,6 +38,22 @@
       "teacher": "Barton Zwiebach",
       "total": 26,
       "titleEn": "Quantum Physics II"
+    },
+    {
+      "id": "gt",
+      "code": "Group Theory",
+      "title": "物理群论",
+      "titleEn": "Group Theory for Physicists",
+      "term": "2026",
+      "total": 24,
+      "parts": [
+        {
+          "title": "对称性与旋转",
+          "titleEn": "Symmetry and rotations",
+          "from": 0,
+          "to": 24
+        }
+      ]
     }
   ],
   "positions": {
@@ -56,6 +72,13 @@
       "note": "qm2-lec-03",
       "date": "2026-12-17",
       "completedThrough": "2"
+    },
+    "gt": {
+      "lesson": "0",
+      "title": "三维旋转为什么不一定对易？",
+      "subtitle": "Why does the order of rotations matter in 3D?",
+      "note": "gt-lec-00",
+      "date": "2026-12-19"
     }
   },
   "updates": [
@@ -166,6 +189,79 @@
         ],
         "body": "## Two outputs and two complex amplitudes\n\nPrepare $|+z\\rangle$ and orient a second analyzer along the unit vector $\\mathbf n$. Its two outputs correspond to $S_{\\mathbf n}=\\pm\\hbar/2$. Turning the analyzer changes the proportions at the outputs.\n\nIn the orthonormal $S_z$ basis, a ket is represented by a column and the corresponding bra by its conjugate transpose.\n\n$$\n|\\psi\\rangle=a|+z\\rangle+b|-z\\rangle\\ \\longleftrightarrow\\ \\begin{pmatrix}a\\\\b\\end{pmatrix},\\qquad \\langle\\psi|\\ \\longleftrightarrow\\ (a^*,b^*).\n$$\n\nThe inner product $\\langle+z|\\psi\\rangle=a$ is an amplitude and $|a|^2$ is a probability. The outer product $P_{+z}=|+z\\rangle\\langle+z|$ is a projector. It returns $a|+z\\rangle$, whose squared norm is the transmission probability. If this branch is selected, normalize the nonzero result to obtain the transmitted state.\n\n## From eigenvalues to the Pauli matrices\n\nThe action of $S_z$ on the basis kets determines its two columns. Weighting each output projector by its eigenvalue gives $S_z=(\\hbar/2)(P_{+z}-P_{-z})$. With the usual phase convention, write $S_i=\\hbar\\sigma_i/2$.\n\n$$\n\\sigma_x=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\quad\n\\sigma_y=\\begin{pmatrix}0&-i\\\\i&0\\end{pmatrix},\\quad\n\\sigma_z=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}.\n$$\n\nIn index notation the Pauli matrices satisfy\n\n$$\n\\sigma_i\\sigma_j=\\delta_{ij}I+i\\sum_k\\varepsilon_{ijk}\\sigma_k.\n$$\n\nEqual indices give $I$. In cyclic order $\\sigma_x\\sigma_y=i\\sigma_z$, and reversing the order flips the sign. Hence $[S_x,S_y]=i\\hbar S_z$ and $S^2=3\\hbar^2 I/4$.\n\n## Where the half-angle comes from\n\nLet $\\theta$ be the angle from $+z$ and $\\phi$ the azimuth. The spin component along the analyzer axis is\n\n$$\nS_{\\mathbf n}=\\mathbf n\\cdot\\mathbf S=\\frac{\\hbar}{2}\\begin{pmatrix}\\cos\\theta&e^{-i\\phi}\\sin\\theta\\\\e^{i\\phi}\\sin\\theta&-\\cos\\theta\\end{pmatrix}.\n$$\n\nFor the positive eigenstate, the first row gives $(1-\\cos\\theta)a=e^{-i\\phi}\\sin\\theta\\, b$. For $0<\\theta<\\pi$, the half-angle identity gives $b/a=e^{i\\phi}\\tan(\\theta/2)$. Normalize and choose an overall phase to obtain\n\n$$\n|+\\mathbf n\\rangle=\\cos(\\theta/2)|+z\\rangle+e^{i\\phi}\\sin(\\theta/2)|-z\\rangle.\n$$\n\nTake limits at the poles. For a $|+z\\rangle$ input,\n\n$$\nP(+\\mathbf n\\mid+z)=|\\langle+\\mathbf n|+z\\rangle|^2=\\cos^2(\\theta/2)=\\frac{1+\\cos\\theta}{2}.\n$$\n\nThe mean reading offers another way to see the half-angle. In $|+z\\rangle$ the two transverse components have zero expectation, so the mean along $\\mathbf n$ is $(\\hbar/2)\\cos\\theta$. If the positive output has probability $p$, weighting the two possible readings gives\n\n$\n\\frac{\\hbar}{2}\\cos\\theta=\\frac{\\hbar}{2}p-\\frac{\\hbar}{2}(1-p).\n$\n\nThus $\\cos\\theta$ measures the difference $2p-1$ between the output probabilities. Solving for $p$ gives the half-angle rule.\n\nAt $60^\\circ$ the output ratio is $3:1$. The mean is $\\hbar/4$, while each reading is $\\pm\\hbar/2$. At $90^\\circ$ the outputs are equally likely. The positive eigenstates become orthogonal at $180^\\circ$.\n\n## A phase invisible to one analyzer\n\nIn the $z$ basis, $|+x\\rangle$ and $|+y\\rangle$ have coordinates $(1,1)^T/\\sqrt2$ and $(1,i)^T/\\sqrt2$. Both give equal probabilities for $S_z$. Measuring $S_x$ gives the positive result with certainty for the first state and with probability $|(1+i)/2|^2=1/2$ for the second. The relative phase fixes the transverse direction. A common phase leaves every probability unchanged."
       }
+    },
+    {
+      "type": "note",
+      "id": "gt-lec-00",
+      "course": "gt",
+      "lesson": "0",
+      "title": "三维旋转为什么不一定对易？",
+      "summary": "让一支箭头沿着 z 轴，先绕 x 轴转 90°，再绕 y 轴转 90°。把顺序倒过来，箭头会指向哪里？",
+      "date": "2026-12-19",
+      "rank": 0,
+      "source": "https://www.feynmanlectures.caltech.edu/I_11.html",
+      "sections": [
+        {
+          "no": "0.1",
+          "name": "先把旋转限制在纸面上"
+        },
+        {
+          "no": "0.2",
+          "name": "三维里，交换顺序会怎样？"
+        },
+        {
+          "no": "0.3",
+          "name": "对易子到底在比较什么？"
+        },
+        {
+          "no": "0.4",
+          "name": "把整盒水转一下"
+        },
+        {
+          "no": "0.5",
+          "name": "再多走一步，旋转一个自旋态"
+        }
+      ],
+      "readings": [
+        {
+          "no": "1",
+          "name": "Feynman · The Feynman Lectures on Physics, I, §11–1",
+          "url": "https://www.feynmanlectures.caltech.edu/I_11.html"
+        },
+        {
+          "no": "2",
+          "name": "Smidt · Symm4ML, §§8.2–8.6",
+          "url": "https://symm4ml.mit.edu/symm4ml_s26/tutorials/aps-tutorial-2026"
+        },
+        {
+          "no": "3",
+          "name": "MIT Symm4ML · Decomposition and Products, §6",
+          "url": "https://symm4ml.mit.edu/symm4ml_s26/notes/decomposition-and-products"
+        },
+        {
+          "no": "4",
+          "name": "Batzner et al. · E(3)-Equivariant Graph Neural Networks for Data-Efficient and Accurate Interatomic Potentials",
+          "url": "https://arxiv.org/abs/2101.03164"
+        },
+        {
+          "no": "5",
+          "name": "Littlejohn · Rotations on Spin-½ Systems, Notes 12, §2",
+          "url": "https://bohr.physics.berkeley.edu/classes/221/1011/notes/spinrot.pdf"
+        }
+      ],
+      "body": "## 先把旋转限制在纸面上\n\n在纸上画一支箭头，绕原点逆时针转 $30^\\circ$，再转 $60^\\circ$。交换这两步，箭头还是转了 $90^\\circ$。要判断两次旋转是否对易（commute），可以先看一个具体例子，但要证明平面上**任意**两次绕原点的旋转都对易，还得把角度换成任意的 $\\alpha$ 和 $\\beta$。\n\n把向量写成列向量。旋转矩阵的两列分别是单位向量 $\\mathbf e_x$ 和 $\\mathbf e_y$ 旋转后的坐标。\n\n$$\nR(\\theta)=\\begin{pmatrix}\n\\cos\\theta&-\\sin\\theta\\\\\n\\sin\\theta&\\cos\\theta\n\\end{pmatrix}.\n$$\n\n先转 $\\alpha$，再转 $\\beta$，作用在向量上就是 $R(\\beta)[R(\\alpha)\\mathbf v]$。所以**先做的操作写在右边**。把两个矩阵相乘，用三角函数的和角公式就得到\n\n$$\n\\begin{aligned}\nR(\\beta)R(\\alpha)&=R(\\alpha+\\beta)\\\\\n&=R(\\beta+\\alpha)\\\\\n&=R(\\alpha)R(\\beta).\n\\end{aligned}\n$$\n\n这些旋转可以复合，合成后仍是绕原点的旋转。转零度是恒等操作，转 $-\\theta$ 可以撤销转 $\\theta$，矩阵乘法又满足结合律。这四条性质让它们构成一个群（group）。其中任意两个元素都对易，所以这个群是阿贝尔群（Abelian group）。\n\n## 三维里，交换顺序会怎样？\n\n让箭头一开始沿 $+z$ 方向。固定实验室的坐标轴，按右手定则转动箭头。记 $A=R_x(90^\\circ)$，$B=R_y(90^\\circ)$。先在脑中试一次，再看下面两行。\n\n$$\n\\begin{aligned}\n\\mathbf e_z&\\xrightarrow{A}-\\mathbf e_y\\xrightarrow{B}-\\mathbf e_y,\\\\\n\\mathbf e_z&\\xrightarrow{B}\\phantom{-}\\mathbf e_x\\xrightarrow{A}\\phantom{-}\\mathbf e_x.\n\\end{aligned}\n$$\n\n为什么两行的第二步都没有改变箭头？第一行转完后，箭头已经沿着 $y$ 轴，绕 $y$ 轴转多少度都不动。第二行同理，只是这次它沿着 $x$ 轴。于是\n\n$$\nBA\\,\\mathbf e_z=-\\mathbf e_y,\\qquad\nAB\\,\\mathbf e_z=\\mathbf e_x.\n$$\n\n两个矩阵如果相同，作用在每个向量上的结果就必须相同。这里只试了一个向量，就足以断定 $AB\\ne BA$。所以三维旋转群 $SO(3)$ 是**非阿贝尔群**（non-Abelian group）。只要存在一对不对易的元素就够了。绕同一根轴的旋转依然对易。\n\n## 对易子到底在比较什么？\n\n对矩阵可以直接相减，定义对易子（commutator）$[A,B]=AB-BA$。沿用上面的例子，\n\n$$\n[A,B]\\mathbf e_z=\\mathbf e_x+\\mathbf e_y.\n$$\n\n右边是两种顺序所得向量的差，长度为 $\\sqrt{2}$。旋转会保持长度，所以这个对易子本身并不是旋转矩阵。\n\n可以在演示里把两个角都改成 $180^\\circ$。此时绕 $x$ 轴转半圈只会让 $y,z$ 分量变号，绕 $y$ 轴转半圈只会让 $x,z$ 分量变号。两个操作都是对角矩阵，这次对任意向量都有\n\n$$\nR_x(\\pi)R_y(\\pi)=R_y(\\pi)R_x(\\pi)=R_z(\\pi).\n$$\n\n量子力学里的 $[L_x,L_y]=i\\hbar L_z$ 也和旋转顺序有关。这里要区分有限角度的旋转矩阵和产生旋转的生成元（generator）。比如对轨道波函数，绕 $x$ 轴旋转的算符为 $\\exp(-i\\theta L_x/\\hbar)$。要从几何上得到角动量的对易关系，需要比较两个无穷小旋转，并保留两个小角度乘积那一阶。\n\n## 把整盒水转一下\n\n费曼在《费曼物理学讲义》第一卷 §11–1 转述了 Hermann Weyl 的定义 [1]。\n\n“a thing is symmetrical if one can subject it to a certain operation and it appears exactly the same after the operation.”\n\n做完某个操作，看起来和之前完全一样，就具有这种对称性。用在分子模拟里，我得先说清楚，究竟要让什么保持不变？\n\n单个平衡水分子只有少数操作能使原子位置与原来重合，允许两个氢互换时得到点群 $C_{2v}$。但把一帧液态水连同周期性盒子一起转过任意角度，通常没有哪颗原子还在原处，体系的势能却应该保持不变。这里假定没有固定方向的外场。\n\n从长度不变出发，$\\lVert Q\\mathbf r\\rVert^2=\\mathbf r^TQ^TQ\\mathbf r$ 对所有实向量都等于 $\\lVert\\mathbf r\\rVert^2$，所以 $Q^TQ=I$。取行列式得 $(\\det Q)^2=1$。这些条件正好解释了群名中的字母 [2, 3]。\n\n- **O** 代表 orthogonal（正交）。$O(3)$ 里既有旋转，也有镜面反射。\n- **S** 代表 special。加上 $\\det Q=+1$，就得到只含旋转的 $SO(3)$。括号里的 3 是坐标的维数，平面上的情形就是 $SO(2)$。\n- **E** 代表 Euclidean（欧氏）。允许再做一次平移 $\\mathbf r_i'=Q\\mathbf r_i+\\mathbf t$，便得到 $E(3)$。若同时要求 $\\det Q=+1$，就是 $SE(3)$。\n\n这也给出了检验机器学习势的一种办法 [4]。用 $X$ 表示整帧构型，$gX$ 表示整体变换后的构型。能量是标量，力是矢量。\n\n$$\nE(gX)=E(X),\\qquad \\mathbf F_i(gX)=Q\\mathbf F_i(X).\n$$\n\n前者叫不变性（invariance），后者叫等变性（equivariance）。例如，原来沿 $+x$ 的力，绕 $z$ 轴正转 $90^\\circ$ 后就该沿 $+y$。如果两次计算输出的三个力分量原封不动，反而值得检查。\n\n## 再多走一步，旋转一个自旋态\n\nRobert Littlejohn 在讲义第 12 篇 §2 问道，“What does it mean physically to rotate a quantum state?” [5] 从物理上说，旋转一个量子态是什么意思？\n\n取自旋 $1/2$ 的 $S_z$ 基底，一个态由两个复振幅 $(a,b)^T$ 描述。要求线性变换对所有态都保持 $|a|^2+|b|^2$，就得到 $U^\\dagger U=I$。这类矩阵组成酉群（unitary group）$U(2)$。这里的 2 数的是两个复振幅。若只有一个复数分量，保模的变换就是乘相位 $e^{i\\phi}$，它们组成 $U(1)$。\n\n再要求 $\\det U=1$，便得到 $SU(2)$。从 $|+z\\rangle$ 出发绕 $y$ 轴旋转 $\\theta$，在通常的相位约定下，两振幅恰好都是实数。\n\n$$\n|\\psi(\\theta)\\rangle=\n\\begin{pmatrix}\\cos(\\theta/2)\\\\ \\sin(\\theta/2)\\end{pmatrix}.\n$$\n\n这两个数怎样给出空间中的方向？由泡利矩阵可算出 $2\\langle S_x\\rangle/\\hbar=2ab$，$2\\langle S_z\\rangle/\\hbar=a^2-b^2$。代入上式，用倍角公式得到\n\n$$\n\\frac{2}{\\hbar}\\langle\\mathbf S\\rangle\n=(\\sin\\theta,0,\\cos\\theta).\n$$\n\n转一圈后，自旋的期望值回到了原方向，两个振幅却同时变号。再转一圈，态矢量才完全复原。单独测量这个态看不到整体负号，若只旋转干涉仪中的一条路径，它就能成为两路之间可测的相对相位。每个空间旋转对应 $SU(2)$ 中的一对矩阵 $U$ 和 $-U$，这就是双覆盖（double cover）。",
+      "en": {
+        "title": "Why does the order of rotations matter in 3D?",
+        "summary": "Point an arrow along the z axis. Turn it 90° about x, then 90° about y. Where does it end up if we reverse the order?",
+        "sections": [
+          "Start with an arrow on paper",
+          "What changes in three dimensions?",
+          "What does the commutator measure?",
+          "Rotating a box of water",
+          "Rotating a spin state"
+        ],
+        "body": "## Start with an arrow on paper\n\nDraw an arrow from the origin. Turn it counterclockwise by $30^\\circ$, then by $60^\\circ$. Reverse the order and the arrow still turns through $90^\\circ$. This pair of rotations commutes. To see whether **every** pair of rotations about the origin commutes, replace the two angles by arbitrary angles $\\alpha$ and $\\beta$.\n\nUse column vectors. The two columns of the rotation matrix are the images of the unit vectors $\\mathbf e_x$ and $\\mathbf e_y$.\n\n$$\nR(\\theta)=\\begin{pmatrix}\n\\cos\\theta&-\\sin\\theta\\\\\n\\sin\\theta&\\cos\\theta\n\\end{pmatrix}.\n$$\n\nTurning the arrow through $\\alpha$ and then $\\beta$ gives $R(\\beta)[R(\\alpha)\\mathbf v]$. The **rightmost matrix acts first**. Multiply the matrices and use the angle addition formulas to get\n\n$$\n\\begin{aligned}\nR(\\beta)R(\\alpha)&=R(\\alpha+\\beta)\\\\\n&=R(\\beta+\\alpha)\\\\\n&=R(\\alpha)R(\\beta).\n\\end{aligned}\n$$\n\nComposing two rotations about the origin gives another such rotation. A turn through zero is the identity, a turn through $-\\theta$ undoes a turn through $\\theta$, and matrix multiplication is associative. These four properties make the rotations a group. Since every pair commutes, the group is Abelian.\n\n## What changes in three dimensions?\n\nStart with an arrow pointing along $+z$. Keep the laboratory axes fixed and turn the arrow according to the right-hand rule. Let $A=R_x(90^\\circ)$ and $B=R_y(90^\\circ)$. Try predicting the two final directions before following the arrows.\n\n$$\n\\begin{aligned}\n\\mathbf e_z&\\xrightarrow{A}-\\mathbf e_y\\xrightarrow{B}-\\mathbf e_y,\\\\\n\\mathbf e_z&\\xrightarrow{B}\\phantom{-}\\mathbf e_x\\xrightarrow{A}\\phantom{-}\\mathbf e_x.\n\\end{aligned}\n$$\n\nWhy does the second turn do nothing in either row? In the first row the arrow already lies along the $y$ axis after the first turn. Turning it about that axis leaves it there. The same argument applies to the $x$ axis in the second row. Thus\n\n$$\nBA\\,\\mathbf e_z=-\\mathbf e_y,\\qquad\nAB\\,\\mathbf e_z=\\mathbf e_x.\n$$\n\nEqual matrices must agree on every vector. A single vector on which they disagree proves $AB\\ne BA$. This one pair makes the three-dimensional rotation group $SO(3)$ **non-Abelian**. Plenty of pairs still commute, including any two rotations about the same axis.\n\n## What does the commutator measure?\n\nFor matrices we can subtract the two products. Their difference is the commutator $[A,B]=AB-BA$. In the example above,\n\n$$\n[A,B]\\mathbf e_z=\\mathbf e_x+\\mathbf e_y.\n$$\n\nThe result is the difference between the two final vectors. Its length is $\\sqrt{2}$. Since a rotation preserves length, this commutator cannot itself be a rotation matrix.\n\nTry setting both angles to $180^\\circ$ in the demo. A half-turn about $x$ flips the signs of the $y$ and $z$ components. A half-turn about $y$ flips the signs of $x$ and $z$. Both matrices are diagonal, and this time the products agree on every vector.\n\n$$\nR_x(\\pi)R_y(\\pi)=R_y(\\pi)R_x(\\pi)=R_z(\\pi).\n$$\n\nThe quantum relation $[L_x,L_y]=i\\hbar L_z$ also reflects the order of rotations. A finite rotation and its generator play different roles. For instance, the operator that rotates an orbital wavefunction through $\\theta$ about $x$ is $\\exp(-i\\theta L_x/\\hbar)$. To recover the angular momentum commutator from geometry, we need two infinitesimal rotations and must keep the term proportional to the product of their angles.\n\n## Rotating a box of water\n\nIn Volume I, §11–1 of The Feynman Lectures on Physics, Feynman gives Hermann Weyl’s definition of symmetry [1].\n\n“a thing is symmetrical if one can subject it to a certain operation and it appears exactly the same after the operation.”\n\nIn a molecular simulation, what exactly should look the same?\n\nOnly a few operations bring an isolated water molecule at equilibrium back into coincidence with itself. Allow the two hydrogens to exchange places and these operations form the point group $C_{2v}$. Now take a snapshot of liquid water and rotate the entire periodic cell along with the atoms. Almost every atom will move, yet the potential energy should stay the same in the absence of an external field that selects a direction.\n\nFor a real matrix $Q$ to preserve lengths, $\\lVert Q\\mathbf r\\rVert^2=\\mathbf r^TQ^TQ\\mathbf r$ must equal $\\lVert\\mathbf r\\rVert^2$ for every vector. Hence $Q^TQ=I$. Taking determinants gives $(\\det Q)^2=1$. These conditions explain the letters in the group names [2, 3].\n\n- **O** stands for orthogonal. $O(3)$ includes rotations and reflections.\n- **S** stands for special. Requiring $\\det Q=+1$ leaves the rotations, $SO(3)$. The 3 counts spatial coordinates. In the plane the corresponding group is $SO(2)$.\n- **E** stands for Euclidean. Allow a translation as well, $\\mathbf r_i'=Q\\mathbf r_i+\\mathbf t$, and we get $E(3)$. Requiring $\\det Q=+1$ gives $SE(3)$.\n\nThis gives a practical test for a machine-learned interatomic potential [4]. Let $X$ denote the entire configuration and $gX$ its transformed copy. Energy is a scalar and force is a vector.\n\n$$\nE(gX)=E(X),\\qquad \\mathbf F_i(gX)=Q\\mathbf F_i(X).\n$$\n\nThe first property is invariance, the second equivariance. A force initially pointing along $+x$ should point along $+y$ after a positive quarter-turn about $z$. Getting exactly the same three force components back would be a reason to check the model.\n\n## Rotating a spin state\n\nRobert Littlejohn asks in §2 of Notes 12, “What does it mean physically to rotate a quantum state?” [5]\n\nIn the $S_z$ basis a spin-½ state has two complex amplitudes $(a,b)^T$. Requiring a linear transformation to preserve $|a|^2+|b|^2$ for every state gives $U^\\dagger U=I$. These matrices form the unitary group $U(2)$. The 2 counts complex amplitudes. With a single complex component, the transformations that preserve its magnitude multiply it by a phase $e^{i\\phi}$ and form $U(1)$.\n\nImpose $\\det U=1$ as well and we get $SU(2)$. Start in $|+z\\rangle$ and rotate through $\\theta$ about $y$. In the usual phase convention both amplitudes happen to be real for this rotation.\n\n$$\n|\\psi(\\theta)\\rangle=\n\\begin{pmatrix}\\cos(\\theta/2)\\\\ \\sin(\\theta/2)\\end{pmatrix}.\n$$\n\nHow do these two numbers give a direction in space? For real amplitudes the Pauli matrices give $2\\langle S_x\\rangle/\\hbar=2ab$ and $2\\langle S_z\\rangle/\\hbar=a^2-b^2$. Substituting the amplitudes and using the double-angle identities gives\n\n$$\n\\frac{2}{\\hbar}\\langle\\mathbf S\\rangle\n=(\\sin\\theta,0,\\cos\\theta).\n$$\n\nAfter one turn the spin expectation points in its original direction, while both amplitudes have changed sign. A second turn restores the state vector. The overall sign has no effect on measurements of the isolated state. Rotate only one arm of an interferometer, however, and the sign becomes a measurable relative phase. Each spatial rotation corresponds to a pair of matrices $U$ and $-U$ in $SU(2)$. This is the double cover."
+      }
     }
   ],
   "published": {
@@ -175,6 +271,7 @@
     "qm2-lec-01": "2026-12-17",
     "qm2-lec-02": "2026-12-17",
     "qm2-lec-03": "2026-12-17",
-    "qm2-lec-04": "2026-12-18"
+    "qm2-lec-04": "2026-12-18",
+    "gt-lec-00": "2026-12-19"
   }
 }

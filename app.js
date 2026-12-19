@@ -133,6 +133,7 @@ function favorites(){
  return `<section class="page listpage"><div class="crumb"><a href="#study">${titleOf('study')}</a> / ${titleOf('saved')}</div><h1>${tr('我的收藏','Bookmarks')}</h1><p class="meta">${tr('共 '+arr.length+' 篇',arr.length+(arr.length===1?' note':' notes'))} · ${tr('仅保存在当前浏览器','Saved in this browser only')}</p>${arr.map(row).join('')||'<p class="empty">'+tr('点击笔记旁的书签，即可在这里找到它。','Use the bookmark icon next to a note to save it here.')+'</p><a class="btn" href="#notes">'+tr('浏览笔记库','Browse notes')+' '+svg('arrow')+'</a>'}</section>`
 }
 const demos={
+ 'gt-lec-00':['rotations','交换两次旋转的顺序，比较空间方向与自旋态','Swap two rotations and explore a spin-½ state'],
  'lec-03':['compton','调整散射角，观察光子与电子的动量变化','Change the scattering angle and follow the recoil'],
  'lec-10':['ring','圆环定态的相位与概率密度','Phase and probability density on a ring'],
  'lec-11':['box','移动能量，寻找满足边界条件的波','Find the energies that fit between the walls'],
@@ -167,6 +168,12 @@ function renderMath(){
  })}).catch(()=>notify(tr('公式加载失败，暂时显示 LaTeX 源码','Could not load equations. Showing LaTeX source.')))
 }
 function video(url,txt){return /^https:\/\/ocw\.mit\.edu\//.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener" title="${tr('在 MIT OCW 打开视频','Watch on MIT OCW')}">${txt} ${svg('out',15)}</a>`:''}
+const resourceTitle=n=>n.readings?tr('参考资料','References'):tr('原课视频','MIT lecture videos');
+function resources(n){
+ if(n.readings)return n.readings.filter(s=>/^https:\/\//.test(s.url)).map(s=>
+  `<a href="${esc(s.url)}" target="_blank" rel="noopener"><span>[${esc(s.no)}]</span>${esc(s.name)} ${svg('out',15)}</a>`).join('');
+ return n.sections?n.sections.map(s=>video(s.url,`<span>${esc(s.no)}</span>${esc(s.name)}`)).join(''):video(n.source,'MIT OCW · '+esc(n.lesson)+' '+esc(n.title))
+}
 function reader(n){
  const c=getCourse(n.course),whole=!!n.sections;
  const series=(whole?main:topics).filter(x=>x.course===n.course),index=series.indexOf(n),demo=demos[n.id];
@@ -185,7 +192,7 @@ function reader(n){
  <details class="mobiletoc"><summary>${tr('本篇目录','On this page')}</summary>${toc}</details>
  ${demo?`<details class="demo"><summary>${svg('next',16)} ${tr('互动演示','Interactive')} · ${tr(demo[1],demo[2])}</summary></details>`:''}
  <div class="prose" lang="${n.originalOnly?'zh-CN':root.lang}">${prose(n.body)}</div>
- <section class="resources">${sectionTitle(tr('原课视频','MIT lecture videos'))}${whole?n.sections.map(s=>video(s.url,`<span>${esc(s.no)}</span>${esc(s.name)}`)).join(''):video(n.source,'MIT OCW · '+esc(n.lesson)+' '+esc(n.title))}</section>
+ <section class="resources">${sectionTitle(resourceTitle(n))}${resources(n)}</section>
  ${related.length?`<section class="resources">${sectionTitle(tr('同讲笔记','Related notes'))}${related.sort(cmp).map(x=>`<a href="${openNote(x)}"><span>${esc(x.lesson)}</span>${esc(x.title)} ${svg('arrow',15)}</a>`).join('')}</section>`:''}
  <div class="neighbors">${prev?`<a href="${openNote(prev)}">← ${esc(prev.lesson)}<strong>${esc(prev.title)}</strong></a>`:'<span></span>'}${next?`<a href="${openNote(next)}">${esc(next.lesson)} →<strong>${esc(next.title)}</strong></a>`:''}</div></article>
  <aside>${toc}<a class="toc-video" href="#notes" data-catalog="lecture">${svg('list',15)} ${tr('课程目录','Course index')}</a></aside></div></div>`
@@ -194,7 +201,7 @@ function reader(n){
 function initReader(n){
  renderMath();
  $('#download').onclick=()=>{
-  const text='# '+n.title+'\n\n'+n.summary+'\n\n'+n.body+'\n\n## '+tr('原课视频','MIT lecture videos')+'\n\n'+(n.sections||[{no:n.lesson,name:n.title,url:n.source}]).map(s=>'- ['+s.no+' '+s.name+']('+s.url+')').join('\n')+'\n';
+  const text='# '+n.title+'\n\n'+n.summary+'\n\n'+n.body+'\n\n## '+resourceTitle(n)+'\n\n'+(n.readings||n.sections||[{no:n.lesson,name:n.title,url:n.source}]).map(s=>'- ['+s.no+' '+s.name+']('+s.url+')').join('\n')+'\n';
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));a.download=n.id+'-'+n.title.replace(/[\\/:*?"<>|]/g,'-')+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
  };
  $('#share').onclick=async()=>{try{await navigator.clipboard.writeText(languageURL());notify(tr('已复制笔记链接','Note link copied'))}catch{prompt(tr('复制笔记链接','Copy note link'),languageURL())}};

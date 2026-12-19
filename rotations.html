@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>旋转顺序与自旋态</title>
+<script>
+const useEnglish=new URLSearchParams(location.search).get("lang")!=="zh";
+const tr=(zh,en)=>useEnglish?en:zh;
+if(useEnglish){document.documentElement.lang="en";document.title="Rotation order and spin states"}
+if (new URLSearchParams(location.search).get('theme') === 'light') document.documentElement.dataset.theme = 'light';
+if (parent !== window) document.documentElement.dataset.embedded = '';
+</script>
+<style>
+:root{
+  color-scheme:dark;--background:#0b0e0e;--foreground:#e8ebe8;--accent:#83f49f;
+  --card:#161b1b;--muted:#323b39;--hint:#a3afaa;--border:#46534e;
+  --green:var(--accent);--red:#ff9175;--viz-series-1:var(--accent);--viz-series-2:#ffa57d;
+  --viz-series-3:#82c3ff;--viz-series-4:#c49bff;--viz-series-6:#62d697;
+  --font-size-base:14px;accent-color:var(--accent);background:var(--background);color:var(--foreground);
+  font:var(--font-size-base)/1.65 "SFMono-Regular",Consolas,"Liberation Mono",Menlo,"PingFang SC","Microsoft YaHei",monospace;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;font-variant-numeric:tabular-nums
+}
+:root[data-theme=light]{
+  color-scheme:light;--background:#f8faf8;--foreground:#16241b;--accent:#08753e;--card:#f0f4f1;
+  --muted:#dbe5e0;--hint:#51615b;--border:#9aafa3;--red:#b03619;
+  --viz-series-2:#bf4b22;--viz-series-3:#1262b2;--viz-series-4:#7c31bc;--viz-series-6:#178351
+}
+:root[data-embedded]{overflow:hidden}
+*{box-sizing:border-box}
+body{display:flow-root;margin:0;padding:clamp(10px,2vw,16px);min-width:0}
+h3{margin:0 0 8px;line-height:1.55;font-size:16px;font-weight:600;text-wrap:pretty}
+button,select,input{font:inherit;color:inherit;min-width:0;max-width:100%;margin:0}
+button,select{cursor:pointer;background:var(--card);border:1px solid var(--border);padding:5px 12px;border-radius:4px;line-height:1.4;min-height:36px}
+button:hover,select:hover{border-color:var(--accent)}
+button[aria-pressed=true]{color:var(--background);background:var(--accent);border-color:var(--accent);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+select{display:block;width:100%}
+input[type=range]{display:block;width:100%;height:34px;cursor:pointer}
+output{color:var(--accent);white-space:nowrap}
+.tabular-nums{font-variant-numeric:tabular-nums}
+.text-small{font-size:12px}
+.text-muted{color:var(--hint)}
+svg{max-width:100%}
+svg text{user-select:none}
+@media(max-width:420px){
+  :root{--font-size-base:13px}
+  h3{font-size:15px}
+  button{padding-inline:9px}
+  select{padding-inline:5px;font-size:16px}
+}
+.controls,.angles{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.controls button{flex:1}
+.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;text-align:center;margin:10px 0}
+figure{margin:0;min-width:0}
+figcaption{font-weight:600}
+svg{display:block;width:100%;margin:auto;max-width:246px;overflow:visible}
+svg text{font-family:inherit;fill:var(--hint);text-anchor:middle;dominant-baseline:central}
+.axes{stroke:var(--border);stroke-width:1.2;fill:none}
+.trail{stroke:var(--viz-series-3);stroke-width:2;fill:none;stroke-dasharray:4 4}
+.head{fill:var(--accent)}
+.state{display:block;color:var(--accent);font-size:13px;overflow-wrap:anywhere;white-space:normal}
+p{margin:10px 0;text-wrap:pretty}
+#hint{color:var(--hint);font:14px/1.6 system-ui,sans-serif}
+label{display:flex;gap:10px;justify-content:space-between}
+.angles button{min-width:45px;padding-inline:8px;flex:1}
+#result{font:14px/1.55 system-ui,sans-serif;margin-bottom:0}
+@media(max-width:390px){.state{font-size:12px}.plots{gap:0}button{padding-inline:6px}.angles{gap:4px}}
+@media(pointer:coarse){button{min-height:44px}}
+</style>
+</head>
+<body>
+<div class="controls">
+ <button type="button" id="order" aria-pressed="true"></button>
+ <button type="button" id="spin" aria-pressed="false"></button>
+</div>
+<p id="hint"></p>
+<div class="plots">
+ <figure><figcaption></figcaption><svg role="img"></svg><output class="state"></output></figure>
+ <figure><figcaption></figcaption><svg role="img"></svg><output class="state"></output></figure>
+</div>
+<label for="angle"><span id="label"></span><output id="deg" for="angle"></output></label>
+<input type="range" min="0" max="180" step="1" value="90" id="angle">
+<div class="angles"></div>
+<p id="result" aria-live="polite"></p>
+<script>
+'use strict';
+const $=q=>document.querySelector(q);
+const graphs=Array.from(document.querySelectorAll('figure'),el=>({
+  svg:el.querySelector('svg'), title:el.querySelector('figcaption'), value:el.querySelector('output')
+}));
+const slider=$('#angle'), presets=$('.angles');
+const rad=Math.PI/180;
+const fmt=x=>Math.abs(x)<.005?'0':(x<0?'−':'')+Number(Math.abs(x).toFixed(2));
+const tuple=v=>'('+v.map(fmt).join(', ')+')';
+const savedAngles=[90,90];
+let spin=false;
+$('#order').textContent=tr('旋转顺序','Rotation order');
+$('#spin').textContent=tr('自旋 ½','Spin ½');
+function rotate(v,axis,t){
+ const [x,y,z]=v,c=Math.cos(t),s=Math.sin(t);
+ return axis==='x'?[x,c*y-s*z,s*y+c*z]:[c*x+s*z,y,c*z-s*x];
+}
+function route(first,theta){
+ const last=first==='x'?'y':'x', start=[0,0,1], mid=rotate(start,first,theta);
+ const path=[start];
+ for(let i=1;i<=30;i++)path.push(rotate(start,first,theta*i/30));
+ for(let i=1;i<=30;i++)path.push(rotate(mid,last,theta*i/30));
+ return path;
+}
+function arrow(x,y){
+ const length=Math.hypot(x,y),angle=Math.atan2(y,x)/rad;
+ if(length<5)return '<circle class="head" r="4"/>';
+ const tip=Math.min(12,length*.65);
+ return '<g transform="rotate('+angle+')"><path class="head" d="M0 -1.7H'+(length-tip)+'V-5L'+length+' 0L'+(length-tip)+' 5V1.7H0Z"/><circle class="head" r="3.3"/></g>';
+}
+function plot(graph,i,d){
+ const {svg,title,value}=graph;
+ const w=svg.getBoundingClientRect().width||180,c=w/2,r=c-21;
+ const text=(x,y,s)=>'<text x="'+x+'" y="'+y+'">'+s+'</text>';
+ svg.setAttribute('viewBox',[-c,-c,w,w].join(' '));
+ let picture='';
+ if(!spin){
+   const proj=([x,y,z],k=r)=>[Math.sqrt(3)/2*(x+y)*k,((x-y)*.5-z)*k];
+   const axes=[[1,0,0],[0,1,0],[0,0,1]];
+   for(const [j,axis] of axes.entries()){
+     const [a,b]=proj(axis);
+     picture+='<path class="axes" d="M'+[-a,-b]+'L'+[a,b]+'"/>';
+     picture+=text(...proj(axis,r+12),'xyz'[j]);
+   }
+   picture+=text(...proj([0,-1,0],r+12),'−y');
+   const path=route(i?'y':'x',d*rad);
+   const v=path.at(-1), [mx,my]=proj(path[30]);
+   picture+='<path class="trail" d="M'+path.map(p=>proj(p).join(',')).join('L')+'"/>';
+   picture+='<circle cx="'+mx+'" cy="'+my+'" r="3.5" fill="var(--viz-series-3)"/>';
+   picture+=arrow(...proj(v));
+   value.textContent=tuple(v);
+ }else{
+   const t=d*rad/(i+1),x=Math.sin(t),y=Math.cos(t);
+   picture+='<circle class="axes" r="'+r+'"/><path class="axes" d="M0 '+(-r)+'V'+r+'M'+(-r)+' 0H'+r+'"/>';
+   picture+=text(0,-r-11,i?'a':'z')+text(r+11,0,i?'b':'x')+arrow(x*r,-y*r);
+   value.textContent=(i?'(a, b)':'(x, z)')+' = '+tuple(i?[y,x]:[x,y]);
+ }
+ svg.innerHTML=picture;
+ svg.setAttribute('aria-label',title.textContent+' '+value.textContent);
+}
+function draw(){
+ const d=Number(slider.value);
+ savedAngles[Number(spin)]=d;
+ $('#deg').textContent=d+'°';
+ slider.setAttribute('aria-valuetext',d+'°');
+ for(const b of presets.children)b.setAttribute('aria-pressed',String(+b.value===d));
+ graphs.forEach((g,i)=>plot(g,i,d));
+ let summary;
+ if(spin){
+   if(d===360)summary=tr('方向复原，态矢量整体变号。','The direction returns. The state vector changes sign.');
+   else if(d===720)summary=tr('旋转两圈后，态矢量也复原了。','After two turns the state vector also returns.');
+   else summary=tr('空间方向转过 '+d+'°，振幅平面中的箭头转过 '+d/2+'°。','The spin direction turns by '+d+'° and the amplitude pair by '+d/2+'°.');
+ }else{
+   if(d===90)summary=tr('先绕 x 得到 −y，先绕 y 得到 +x。两种顺序的结果互相垂直。','Starting about x gives −y. Starting about y gives +x. The final vectors are perpendicular.');
+   else if(d===180)summary=tr('两次半转都只改变分量的符号。交换顺序后，任意初始向量的结果都相同。','Both half-turns only flip signs. The two orders agree for every starting vector.');
+   else if(d===0)summary=tr('两支箭头都从 +z 出发。','Both arrows start along +z.');
+   else {
+     const a=route('x',d*rad).at(-1),b=route('y',d*rad).at(-1);
+     const delta=Math.hypot(...a.map((x,j)=>x-b[j]));
+     summary=tr('两支单位箭头的末端相距 ','Distance between the two arrow tips in units of arrow length · ')+(delta<.001?delta.toExponential(2):delta.toFixed(3));
+   }
+ }
+ $('#result').textContent=summary;
+}
+function choose(next){
+ spin=next;
+ $('#order').setAttribute('aria-pressed',String(!spin));
+ $('#spin').setAttribute('aria-pressed',String(spin));
+ $('#hint').textContent=spin?tr('从自旋向上态出发，绕 y 轴旋转。左图画自旋期望值的方向，右图画两个实振幅。','Start with spin up and rotate about y. Compare the spin direction with the two real amplitudes.'):tr('从 +z 出发，按右手定则绕两根固定轴各转相同角度。虚线是箭头末端的轨迹，坐标依次为 x、y、z。','Start at +z. Turn by the same angle about each fixed axis using the right-hand rule. Dashes trace the tip. Coordinates are ordered x, y, z.');
+ graphs[0].title.textContent=spin?tr('方向 · SO(3)','Direction · SO(3)'):tr('先 x，后 y','x then y');
+ graphs[1].title.textContent=spin?tr('振幅 · SU(2)','Spinor · SU(2)'):tr('先 y，后 x','y then x');
+ $('#label').textContent=spin?tr('绕 y 轴的角度','Rotation about y'):tr('每一步的角度','Angle per turn');
+ slider.max=spin?720:180;slider.value=savedAngles[Number(spin)];
+ presets.replaceChildren();
+ for(const angle of (spin?[0,90,180,360,720]:[0,45,90,135,180])){
+   const b=document.createElement('button');
+   b.type='button';b.value=String(angle);b.textContent=angle+'°';
+   b.onclick=()=>{slider.value=b.value;draw()};
+   presets.append(b);
+ }
+ draw();
+}
+$('#order').onclick=()=>choose(false);
+$('#spin').onclick=()=>choose(true);
+slider.addEventListener('input',draw);
+choose(false);
+window.addEventListener('resize',draw);
+</script>
+<script>
+(() => {
+  if (parent === window) return;
+  let previous = 0;
+  const report = () => {
+    const size = document.body.offsetHeight;
+    if (size > 0 && size !== previous) {
+      previous = size;
+      parent.postMessage({size}, '*');
+    }
+  };
+  new ResizeObserver(report).observe(document.body);
+  report();
+})();
+</script>
+</body>
+</html>
