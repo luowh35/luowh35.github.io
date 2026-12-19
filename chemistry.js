@@ -187,6 +187,67 @@ function interfaceModel(geometry){
  return {sites,links,mesh,rows,cols}
 }
 
+// Schematic of n(O) -> sigma*(O-H) donation, with the hydrogen bond
+// stretched for legibility. The contours are illustrative, not isosurfaces.
+function transferInset(atoms,W,H){
+ const r=Math.min(H*.066,W*.067),x=W/2-2.67*r,y=.169*H;
+ const sphere=(dx,dy,dz,radius)=>atoms.push({x:x+r*dx,y:y+r*dy,z:r*(4+dz),r:r*radius});
+ sphere(0,0,0,1);sphere(-.67,-.82,-.34,.61);sphere(-.65,.79,.43,.61);
+ sphere(5.34,0,0,1);sphere(4.21,0,.18,.61);sphere(5.60,-1.02,-.40,.61);
+ return {x,y,r}
+}
+function transferInk(g,detail,atoms,scale,dpr,dark,zh){
+ const {x,y,r}=detail;
+ const loss=dark?'#ffc280':'#9f4f09',gain=dark?'#70e6ec':'#007282';
+ const ink=dark?'#ddeef3':'#243e51';
+ const pi=Math.PI;
+ g.save();
+ // Track the O ... H-O pair (acceptor O 93, donor H 91) as the slab rotates.
+ const a=atoms[93],b=atoms[90],mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+ const rx=Math.hypot(a.x-b.x,a.y-b.y)*.5+scale*1.48,ry=scale*1.51;
+ g.lineWidth=2.1*dpr;g.strokeStyle=dark?'#09232d':'#fff';g.globalAlpha=.53;
+ g.beginPath();g.ellipse(mx,my,rx,ry,Math.atan2(b.y-a.y,b.x-a.x),0,pi*2);g.stroke();
+ g.lineWidth=.94*dpr;g.strokeStyle=ink;g.globalAlpha=.86;
+ g.beginPath();g.ellipse(mx,my,rx,ry,Math.atan2(b.y-a.y,b.x-a.x),0,pi*2);g.stroke();
+ g.beginPath();g.moveTo(x+2.67*r,y+1.02*r);
+ const elbow=y+2.35*r;
+ g.lineTo(x+2.67*r,elbow);g.bezierCurveTo(x+2.67*r,elbow+.84*r,mx,elbow-.22*r,mx,my-ry);g.setLineDash([2*dpr,3*dpr]);g.stroke();
+ g.setLineDash([]);g.globalAlpha=1;
+ g.translate(x,y);g.scale(r,r);
+ // Colored lobes and contours show the two ends of the donation.
+ function cloud(dx,width,height,color){
+  g.save();g.translate(dx,0);g.scale(width,height);
+  const c=g.createRadialGradient(.1,-.15,.02,0,0,1.04);
+  c.addColorStop(0,color+'9c');c.addColorStop(.59,color+'56');c.addColorStop(1,color+'00');
+  g.fillStyle=c;g.beginPath();g.arc(0,0,1.04,0,2*pi);g.fill();
+  g.strokeStyle=color;g.lineWidth=.04;
+  for(let i=0;i<3;i++){
+   g.globalAlpha=.80-i*.2;g.beginPath();g.ellipse(0,0,.53+.21*i,.50+.23*i,0,0,2*pi);g.stroke()
+  }
+  g.restore()
+ }
+ cloud(1.13,1.13,.77,loss);cloud(3.92,1.19,.84,gain);
+ g.fillStyle=ink;
+ for(let i=0;i<5;i++){
+  g.beginPath();g.arc(2.07+i*.29,0,.038,0,2*pi);g.fill()
+ }
+ const grad=g.createLinearGradient(1,0,4,0);grad.addColorStop(0,loss);grad.addColorStop(1,gain);
+ g.strokeStyle=grad;g.lineWidth=.075;g.lineCap='round';
+ g.beginPath();g.moveTo(1.02,-.83);g.bezierCurveTo(1.72,-1.91,3.3,-1.91,3.96,-.95);g.stroke();
+ g.fillStyle=gain;g.beginPath();g.moveTo(4.05,-.76);g.lineTo(3.60,-1.02);g.lineTo(3.93,-1.23);g.fill();
+ g.restore();
+ g.save();g.textAlign='center';g.textBaseline='middle';
+ const font=Math.max(11*dpr,Math.min(14*dpr,.65*r));
+ g.font='500 '+font+'px system-ui, sans-serif';
+ for(const [offset,color,label] of [[-.73,loss,zh?'电子密度降低':'Density loss'],[6.07,gain,zh?'电子密度升高':'Density gain']]){
+  g.fillStyle=color;g.fillText(label,x+offset*r,y+2.08*r,5.25*r)
+ }
+ g.font='italic '+Math.max(11*dpr,Math.min(16*dpr,.76*r))+'px Georgia, serif';
+ g.fillStyle=loss;g.fillText('n(O)',x-2.85*r,y+.14*r,2.1*r);
+ g.fillStyle=gain;g.fillText('σ*(O–H)',x+8.15*r,y+.14*r,3.54*r);
+ g.restore()
+}
+
 function mountCluster(canvas){
  const g=canvas.getContext('2d',{alpha:true});
  if(!g)return {draw(){},stop(){}};
@@ -194,6 +255,17 @@ function mountCluster(canvas){
  const {sites,links,mesh,rows,cols}=interfaceModel(waterCut);
  let ax=0,ay=0,drag,frame,settle,atlas,buffer,depth;
  const size=waterSize;
+ const buttons=canvas.parentElement?.querySelectorAll('[data-view]')||[];
+ const surface=canvas.getAttribute?.('aria-label')||'';
+ const zh=document.documentElement.lang?.startsWith('zh');
+ const liquid=sites.slice(0,waterCut.slab.length*3);
+ let transfer=false;
+ function select(button){
+  transfer=button.dataset.view==='transfer';
+  for(const item of buttons)item.setAttribute('aria-pressed',String(item===button));
+  canvas.title=[button.dataset.description,surface].filter(Boolean).join(' ');
+  canvas.setAttribute('aria-label',canvas.title)
+ }
  let disposed=false;
  function paint(fast=false){
   const w=canvas.clientWidth,h=canvas.clientHeight;
@@ -212,19 +284,20 @@ function mountCluster(canvas){
    const u=x*cy+z*sy,b=z*cy-x*sy,v=y*cx-b*sx,d=y*sx+b*cx,p=49/(49-d);
    return {x:u*p,y:v*p,z:d,r:i==null?0:(i%3?.63:1.04)*p}
   }
-  const atoms=sites.map(project),net=mesh.map(p=>project(p));
+  const atoms=(transfer?liquid:sites).map(project),net=mesh.map(p=>project(p));
   const all=atoms.concat(net);
   let l=Infinity,r=-Infinity,t=Infinity,b=-Infinity;
   for(const a of all){
    l=Math.min(l,a.x-a.r);r=Math.max(r,a.x+a.r);
    t=Math.min(t,a.y-a.r);b=Math.max(b,a.y+a.r)
   }
-  const scale=Math.min(.94*H/(b-t),.975*W/(r-l));
-  const ox=(W-scale*(l+r))/2,oy=(H-scale*(t+b))/2;
+  const scale=Math.min((transfer?.605:.94)*H/(b-t),.975*W/(r-l));
+  const ox=(W-scale*(l+r))/2,oy=(transfer?.678:.5)*H-scale*(t+b)/2;
   for(const a of all){
    a.x=ox+a.x*scale;a.y=oy+a.y*scale;a.z*=scale;a.r*=scale
   }
 
+  const detail=transfer&&transferInset(atoms,W,H);
   // Rasterize each sphere inside its own bounding box. The depth test also
   // handles partially buried H atoms when rotating through a grazing angle.
   const front=atoms.map((a,i)=>i).sort((a,b)=>atoms[b].z-atoms[a].z);
@@ -311,7 +384,12 @@ function mountCluster(canvas){
     g.beginPath();g.arc(x,y,Math.max(.7,.047*scale),0,Math.PI*2);g.fill()
    }
   }
-  g.globalAlpha=1
+  g.globalAlpha=1;
+  if(detail)transferInk(g,detail,atoms,scale,dpr,dark,zh)
+ }
+ for(const button of buttons){
+  if(button.getAttribute('aria-pressed')==='true')select(button);
+  button.onclick=()=>{select(button);draw()}
  }
  const draw=()=>{
   cancelAnimationFrame(frame);clearTimeout(settle);
@@ -345,7 +423,7 @@ function mountCluster(canvas){
   if(!disposed){atlas=data;draw()}
  });
  const observer=new ResizeObserver(draw);observer.observe(canvas);
- return {draw,stop:()=>{disposed=true;cancelAnimationFrame(frame);clearTimeout(settle);observer.disconnect()}}
+ return {draw,stop:()=>{disposed=true;for(const button of buttons)button.onclick=null;cancelAnimationFrame(frame);clearTimeout(settle);observer.disconnect()}}
 }
 
 

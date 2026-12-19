@@ -268,9 +268,11 @@ function inline(s){
   return w[0]==='*'?'<strong>'+esc(w.slice(2,-2))+'</strong>':'<code>'+esc(w.slice(1,-1))+'</code>'
  }).join('')
 }
+// Older notes sometimes put a single dollar sign on its own line.
+function displayMath(body){return body.replace(/^\$\r?$/gm,()=>'$$')}
 function prose(body){
  let i=0;
- return body.trim().split(/(\$\$[\s\S]+?\$\$)|\n\s*\n/).filter(Boolean).map(s=>{
+ return displayMath(body).trim().split(/(\$\$[\s\S]+?\$\$)|\n\s*\n/).filter(Boolean).map(s=>{
  const t=s.trim();if(!t)return '';
  if(t.startsWith('$$'))return '<div class="eq" data-tex>'+esc(t.slice(2,-2))+'</div>';
  if(/^#+\s/.test(t))return `<h2 id="s${i++}">${inline(t.replace(/^#+\s*/,''))}</h2>`;
@@ -321,7 +323,7 @@ function reader(n){
 function initReader(n){
  renderMath();
  $('#download').onclick=()=>{
-  const text='# '+n.title+'\n\n'+n.summary+'\n\n'+n.body+'\n\n## '+resourceTitle(n)+'\n\n'+(n.readings||n.sections||[{no:n.lesson,name:n.title,url:n.source}]).map(s=>'- ['+s.no+' '+s.name+']('+s.url+')').join('\n')+'\n';
+  const text='# '+n.title+'\n\n'+n.summary+'\n\n'+displayMath(n.body)+'\n\n## '+resourceTitle(n)+'\n\n'+(n.readings||n.sections||[{no:n.lesson,name:n.title,url:n.source}]).map(s=>'- ['+s.no+' '+s.name+']('+s.url+')').join('\n')+'\n';
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));a.download=n.id+'-'+n.title.replace(/[\\/:*?"<>|]/g,'-')+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
  };
  $('#share').onclick=async()=>{try{await navigator.clipboard.writeText(languageURL());notify(tr('笔记链接已复制','Note link copied'))}catch{prompt(tr('复制笔记链接','Copy note link'),languageURL())}};
@@ -370,7 +372,7 @@ function indexNotes(base,translations){
  selectEdition()
 }
 function needNotes(){
- if(!loadingNotes)loadingNotes=Promise.all([fetchJSON('notes.json'),fetchJSON('notes.en.json').catch(()=>null),progressReady]).then(async ([base,translations])=>{
+ if(!loadingNotes)loadingNotes=Promise.all([fetchJSON('notes.json',{cache:'no-cache'}),fetchJSON('notes.en.json').catch(()=>null),progressReady]).then(async ([base,translations])=>{
   if(!progress){
    const data=await fetchJSON('progress.json',{cache:'reload'});
    courses=data.courses;progress=data;active=getCourse(data.active);position=data.positions[data.active]
