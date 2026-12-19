@@ -55,7 +55,7 @@ function shortcut(icon,title,desc,path){
  return `<a class="shortcut" href="#${path}">${svg(icon,21)}<span><strong>${title}</strong><small ${path==='study'?'id="spot"':''}>${desc}</small></span>${svg('next',16)}</a>`
 }
 const bioZh = '我最近对界面水中的电荷转移很感兴趣。';
-const bioEn = 'I’m interested in charge transfer at aqueous interfaces.';
+const bioEn = 'I’m interested in charge transfer at water interfaces.';
 function landing(){
  const features=papers.slice(0,2).map(p=>`<a class="featured" href="#research/${p.id}">
  <span class="byline">${p.year}<i></i>${p.venue}</span>
