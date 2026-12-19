@@ -192,7 +192,7 @@ nav{gap:clamp(23px,2.8vw,40px)}
 #search:hover{background:var(--soft);color:var(--green)}
 #lang{font-weight:600;letter-spacing:-.4px;font-size:14px}
 #src{margin-left:auto;margin-right:28px}
-.identity{display:grid;grid-template-columns:55% 45%;align-items:center;padding:38px 0 42px;border-bottom:1px solid var(--border);min-height:402px}
+.identity{padding:clamp(38px,4.2vw,58px) 0;border-bottom:1px solid var(--border)}
 .role span,.path a,.byline span,.portfolio code,.labhead a{color:var(--green)}
 .identity h1{font-family:var(--cn);font-size:clamp(44px,5.25vw,69px);font-weight:700;letter-spacing:-.074em;line-height:1.13;margin:13px 0 14px}
 .bio .role{font:500 19px/1.6 var(--cn);color:var(--fg)}
@@ -202,10 +202,6 @@ nav{gap:clamp(23px,2.8vw,40px)}
 .net a{gap:9px;font-size:14px;height:40px;padding:0 14px;border:1px solid var(--border);border-radius:4px;color:var(--fg)}
 .net svg:last-child{color:var(--muted)}
 .net a:hover{border-color:var(--green);color:var(--green)}
-.sculpture{display:grid;place-items:center;min-width:0;padding-left:9%}
-#cluster{width:100%;height:clamp(275px,25.9vw,342px);display:block;cursor:grab;touch-action:pan-y;outline-offset:5px}
-#cluster:focus-visible{outline:1px dashed var(--dim)}
-#cluster:active{cursor:grabbing}
 .landing-lists{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,1fr);gap:clamp(48px,6.7vw,95px);padding:36px 0 58px}
 .featured{display:grid;grid-template-columns:minmax(0,1fr) 24px;align-items:center;gap:6px 14px;padding:16px 0;border-bottom:1px solid var(--border);min-height:114px}
 .byline{gap:11px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
@@ -260,40 +256,35 @@ nav{gap:clamp(23px,2.8vw,40px)}
 :root[lang=en] .bio-copy{font-size:16px;line-height:1.7}
 :root[lang=en] .landing .section-title h2{font-family:var(--cn);letter-spacing:-.9px}
 :root[lang=en] .shortcut small{font-size:12px}
-@media(min-width:1500px){.identity{padding:58px 0}}
 @media(max-width:980px){
- .bar{gap:42px}nav{gap:24px}.sculpture{padding-left:4%}
+ .bar{gap:42px}nav{gap:24px}
  .landing-lists{gap:40px;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
- .bio-copy{max-width:24em;font-size:15px}
- .identity{min-height:0}
+ .bio-copy{font-size:15px}
  .featured strong{font-size:17px}
  :root[lang=en] .landing .section-title h2{font-size:16px}
 }
 @media(max-width:840px){
  .bar{gap:24px}nav{gap:20px}.tools{gap:4px}
  .brand{gap:7px;font-size:20px}.brand svg{width:25px}nav a{font-size:14px}
- .identity{grid-template-columns:56% 44%}
- .role{font-size:17px}.bio-copy{max-width:22em}
+ .role{font-size:17px}
  .shortcut{gap:12px}.shortcut small{font-size:12px}
  .landing-lists{gap:30px}
  :root[lang=en] .landing .more{font-size:12px}
 }
 @media(min-width:651px) and (max-width:735px){
  nav{gap:16px}.bar{gap:21px}.tools{gap:0}
- .bio-copy{max-width:20em}.landing-lists{grid-template-columns:1fr}
+ .landing-lists{grid-template-columns:1fr}
  :root[lang=en] nav{gap:13px}:root[lang=en] nav a{font-size:13px}
 }
 @media(max-width:650px){
  .bar{gap:0}.tools{gap:7px}nav{gap:0;justify-content:space-between}
  #lang{margin-right:-5px}
- .identity{display:block;padding:36px 0 30px;position:relative}
+ .identity{padding:36px 0 30px}
  .identity h1{font-size:clamp(33px,8.9vw,47px);letter-spacing:-.07em;margin:12px 0}
  .bio .role{font-size:16px}
  .bio-copy{margin-top:12px;max-width:100%;font-size:15px}
  .net{margin-top:22px;gap:10px}
  .net a{height:38px;font-size:13px;padding:0 11px;gap:7px}
- .sculpture{position:absolute;top:24px;right:0;width:25%;max-width:120px;padding:0}
- #cluster{height:clamp(68px,21vw,110px)}
  .landing-lists{grid-template-columns:minmax(0,1fr);gap:32px;padding:29px 0 40px}
  .featured{padding:17px 0;min-height:0}
  .featured strong{font-size:16px}
@@ -315,7 +306,7 @@ nav{gap:clamp(23px,2.8vw,40px)}
  :root[lang=en] .bio-copy{font-size:15px}
 }
 @media(max-width:360px){
- .sculpture{width:22%}.identity h1{font-size:30px}
+ .identity h1{font-size:30px}
  :root[lang=en] nav a{font-size:12px}
  :root[lang=en] .bio .role{font-size:14px}
  .net a{font-size:12px}
@@ -531,30 +522,12 @@ body{isolation:isolate}
  .bio .discipline{letter-spacing:.05em}
 }
 
-/* The model sits above an independently switchable molecular field. */
+/* Molecular background */
 header{background:color-mix(in srgb,var(--bg) 88%,transparent)}
 #water-field[hidden]{display:none}
 body:has(.reading) #water-field{mask-image:linear-gradient(to right,#000,rgba(0,0,0,.2) 17% 83%,#000)}
 @media(max-width:700px){body:has(.reading) #water-field{opacity:.45}}
 
-.sculpture{isolation:isolate;position:relative;padding-left:4%}
-.sculpture:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 56%,color-mix(in srgb,var(--active) 70%,var(--bg)),transparent 71%);pointer-events:none}
-@media(max-width:650px){
- .identity{padding-bottom:18px}
- .sculpture{position:relative;inset:auto;width:100%;max-width:380px;margin:17px auto 0;padding:0}
- #cluster{height:clamp(197px,60vw,252px)}
-}
-
 .publication-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 20px}
 .publication-heading .external{color:var(--green)}
 .publication-heading .external:hover{text-decoration:underline;text-underline-offset:4px}
-.sculpture{grid-template-columns:minmax(0,1fr)}
-.water-views{display:flex;align-items:center;justify-content:center;gap:2px;border:1px solid var(--border);padding:2px;border-radius:20px;margin-top:8px;background:var(--bg);font:500 12px/1.35 var(--cn);color:var(--muted)}
-.water-views button{border-radius:16px;min-height:30px;padding:5px 13px}
-.water-views [aria-pressed=true]{color:var(--green);background:var(--active)}
-@media(max-width:850px){
- .water-views button{padding-inline:8px}
-}
-@media(max-width:650px){
- .water-views button{min-height:36px;padding-inline:12px}
-}

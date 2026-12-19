@@ -67,11 +67,7 @@ function landing(){
  <p class="role">${tr('博士生','PhD student')} <span>·</span> <a href="${links.ens}" target="_blank" rel="noopener">ENS Paris</a></p>
  <p class="bio-copy">${tr(bioZh,bioEn)}</p>
  <div class="net"><a href="${links.github}" target="_blank" rel="noopener">${svg('github',18)} GitHub ${svg('out',14)}</a><a href="${links.ens}" target="_blank" rel="noopener">${svg('university',18)} ${tr('ENS 个人主页','ENS profile')} ${svg('out',14)}</a></div>
- </div><div class="sculpture"><canvas id="cluster" width="460" height="330" tabindex="0" role="img" aria-label="${tr('水的气液界面。红球代表氧原子，白球代表氢原子，蓝色网格表示瞬时液面。拖动图形或按方向键旋转，双击或按 Home 键复位。','Liquid–vapor interface of water. Red oxygen and white hydrogen. The blue mesh marks the instantaneous interface. Drag or use arrow keys to rotate. Double-click or press Home to reset.')}"></canvas>
- <div class="water-views" role="group" aria-label="${tr('主图视图','Molecular view')}">
- <button type="button" aria-controls="cluster" aria-pressed="true" data-view="transfer" data-description="${tr('界面水分子间的电荷转移示意图。左侧氧原子的孤对电子向右侧水分子的 O–H 反键轨道贡献少量电子密度。','Schematic of charge transfer across one interfacial hydrogen bond. The oxygen lone pair on the left donates a small amount of electron density to the O–H antibonding orbital on the right.')}">${tr('电荷转移示意','Charge transfer diagram')}</button>
- <button type="button" aria-controls="cluster" aria-pressed="false" data-view="interface">${tr('气液界面','Interface')}</button>
- </div></div></section>
+ </div></section>
  <div class="landing-lists">
  <section>${sectionTitle(tr('代表性论文','Selected publications'),more('research',tr('全部论文','View all')))}${features}</section>
  <section>${sectionTitle(tr('项目与笔记','Projects & notes'))}

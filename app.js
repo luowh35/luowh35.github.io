@@ -61,7 +61,6 @@ const demoSrc=file=>file+'?theme='+(light()?'light':'dark')+'&lang='+language();
 function theme(redraw=true){
  const t=$('#theme');t.innerHTML=svg(light()?'moon':'sun',20);t.title=light()?tr('切换到深色','Dark mode'):tr('切换到浅色','Light mode');t.setAttribute('aria-label',t.title);
  if(!redraw)return;
- artist?.draw();
  document.querySelectorAll('iframe[data-demo]').forEach(i=>i.src=demoSrc(i.dataset.demo));
  drawWave();
 }
@@ -338,7 +337,7 @@ window.addEventListener('message',e=>{
 });
 function current(){return location.hash.slice(1)||'home'}
 function here(){return current().startsWith('note/')?get(current().slice(5)):undefined}
-let artist=null, loadingNotes, loadError=false;
+let loadingNotes, loadError=false;
 const progressReady=fetchJSON('progress.json',{cache:'no-cache'}).then(data=>{
  courses=data.courses;progress=data;active=getCourse(data.active);position=data.positions[data.active];
  const spot=$('#spot');if(spot)spot.textContent=locationText()
@@ -400,7 +399,6 @@ function chromeText(){
  document.querySelectorAll('nav a').forEach(a=>a.textContent=titleOf(a.hash.slice(1)));
 }
 function render(reset=true){
- if(artist){artist.stop();artist=null}
  finder.close();
  const p=current(),[key,id]=p.split('/'),isNotes=['note','study','saved','notes'].includes(key);
  const nav=isNotes?'study':key==='lab'?'projects':key;
@@ -430,10 +428,6 @@ function render(reset=true){
  if(n)initReader(n);
  if(key==='notes')initLibrary();
  if(key==='study')drawWave();
- if(key==='home'){
-   const canvas=$('#cluster');canvas.title=canvas.getAttribute('aria-label');
-   artist=mountCluster(canvas)
- }
  if(key==='projects'&&id){
    const item=[...document.querySelectorAll('.module')].find(x=>x.dataset.code.replaceAll(' ','-')===id);
    if(item){item.classList.add('focus-module');item.scrollIntoView({block:'center'})}
