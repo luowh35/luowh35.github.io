@@ -66,7 +66,7 @@ function landing(){
  <p class="role">${tr('博士生','PhD student')} <span>·</span> <a href="${links.ens}" target="_blank" rel="noopener">ENS Paris</a></p>
  <p class="bio-copy">${tr(bioZh,bioEn.join(' '))}</p>
  <div class="net"><a href="${links.github}" target="_blank" rel="noopener">${svg('github',18)} GitHub ${svg('out',14)}</a><a href="${links.ens}" target="_blank" rel="noopener">${svg('university',18)} ${tr('ENS 主页','ENS profile')} ${svg('out',14)}</a></div>
- </div><div class="sculpture"><canvas id="cluster" width="460" height="330" tabindex="0" role="img" aria-label="${tr('笼状水六聚体。蓝色为氧，银色为氢，点线表示氢键。拖动或按方向键旋转，双击或按 Home 键复位。','Water hexamer cage. Blue oxygen, silver hydrogen and dotted hydrogen bonds. Drag or use arrow keys to rotate. Double-click or press Home to reset.')}"></canvas></div></section>
+ </div><div class="sculpture"><canvas id="cluster" width="460" height="330" tabindex="0" role="img" aria-label="${tr('水的气液界面示意图。红色为氧，白色为氢，蓝色网面标出瞬时界面。拖动或按方向键旋转，双击或按 Home 键复位。','Liquid–vapor interface of water. Red oxygen and white hydrogen. The blue mesh marks the instantaneous interface. Drag or use arrow keys to rotate. Double-click or press Home to reset.')}"></canvas></div></section>
  <div class="landing-lists">
  <section>${sectionTitle(tr('代表论文','Selected publications'),more('research',tr('全部论文','View all')))}${features}</section>
  <section>${sectionTitle(tr('项目与笔记','Projects & notes'))}

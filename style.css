@@ -477,7 +477,6 @@ nav{gap:clamp(23px,2.8vw,40px)}
 /* The field stays behind the page and never receives input. */
 body{isolation:isolate}
 #water-field{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;user-select:none;contain:strict}
-body:has(.reading) #water-field{mask-image:linear-gradient(to right,#000,rgba(0,0,0,.4) 15% 85%,#000)}
 #water-toggle{margin-left:auto;margin-right:24px;color:var(--muted)}
 #water-toggle:hover{color:var(--green)}
 #water-toggle+#src{margin-left:0}
@@ -532,13 +531,16 @@ body:has(.reading) #water-field{mask-image:linear-gradient(to right,#000,rgba(0,
  .bio .discipline{letter-spacing:.05em}
 }
 
-/* Interfacial water */
-.brand svg{height:auto}
+/* The model sits above an independently switchable molecular field. */
+header{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+#water-field[hidden]{display:none}
+body:has(.reading) #water-field{mask-image:linear-gradient(to right,#000,rgba(0,0,0,.2) 17% 83%,#000)}
+@media(max-width:700px){body:has(.reading) #water-field{opacity:.45}}
+
 .sculpture{isolation:isolate;position:relative;padding-left:4%}
-.sculpture:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 53% 52%,rgba(35,164,203,.14),transparent 69%);pointer-events:none}
+.sculpture:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 56%,color-mix(in srgb,var(--active) 70%,var(--bg)),transparent 71%);pointer-events:none}
 @media(max-width:650px){
  .identity{padding-bottom:18px}
  .sculpture{position:relative;inset:auto;width:100%;max-width:380px;margin:17px auto 0;padding:0}
  #cluster{height:clamp(197px,60vw,252px)}
- .brand svg{width:29px}
 }
