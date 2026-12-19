@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>谐振子的试射法</title>
+<title>用打靶法求解谐振子能级</title>
 <script>
 const useEnglish=new URLSearchParams(location.search).get("lang")==="en";
 const tr=(zh,en)=>useEnglish?en:zh;
@@ -71,19 +71,19 @@ svg text{user-select:none}
 <body>
 <div id="lecture12-shooting-demo">
   
-  <h3 class="l12-heading" data-en="How does a small energy error change the tail?">试射：微小的能量偏差怎样改变尾部？</h3>
+  <h3 class="l12-heading" data-en="How does a small energy error change the tail?">能量稍有偏差，波函数在远处会怎样？</h3>
   <div class="l12-controls">
     <div class="l12-field">
       <div class="l12-label-row">
-        <label class="form-label" for="l12-energy-input" data-en="Trial energy E (dimensionless)">试射能量 E（无量纲）</label>
+        <label class="form-label" for="l12-energy-input" data-en="Trial energy E (dimensionless)">试探能量 E（无量纲）</label>
         <output id="l12-energy-value" class="tabular-nums" for="l12-energy-input" aria-live="polite">0.450</output>
       </div>
-      <input id="l12-energy-input" class="form-range" type="range" min="400" max="600" step="1" value="450" aria-label="试射能量，从零点四到零点六" data-label-en="Trial energy from 0.4 to 0.6" aria-valuetext="0.450">
+      <input id="l12-energy-input" class="form-range" type="range" min="400" max="600" step="1" value="450" aria-label="试探能量，从零点四到零点六" data-label-en="Trial energy from 0.4 to 0.6" aria-valuetext="0.450">
     </div>
     <div><button id="l12-exact-button" type="button" class="btn" data-en="Set E = 0.500">取 E = 0.500</button></div>
   </div>
   <svg id="l12-potential-chart" class="l12-chart" role="img" aria-labelledby="l12-potential-title l12-potential-desc">
-    <title id="l12-potential-title" data-en="Parabolic potential, trial energy and classical turning points">抛物线势能、试射能量与经典转折点</title>
+    <title id="l12-potential-title" data-en="Parabolic potential, trial energy and classical turning points">谐振子势能曲线、试探能量与经典转折点</title>
     <desc id="l12-potential-desc" data-en="The region between the turning points is classically allowed. Both outer regions are forbidden.">光滑偶势。两个转折点之间为经典允许区，两侧为经典禁阻区。</desc>
     <g id="l12-potential-regions"></g>
     <rect id="l12-potential-frame" class="l12-frame" data-chart-frame></rect>
@@ -94,14 +94,14 @@ svg text{user-select:none}
     <g id="l12-potential-labels"></g>
   </svg>
   <svg id="l12-wave-chart" class="l12-chart" role="img" aria-labelledby="l12-wave-title l12-wave-desc">
-    <title id="l12-wave-title" data-en="Unnormalized trial solution with even initial conditions">同一偶态初值产生的未归一化试射解</title>
-    <desc id="l12-wave-desc" data-en="Start with unit value and zero slope at the origin. Integrate to the right and reflect to the left.">波函数在原点取一，导数取零。向右积分并按偶对称延拓到左侧。图中展示的是未归一化试射解。</desc>
+    <title id="l12-wave-title" data-en="Unnormalized trial solution with even initial conditions">按偶对称条件求得的波函数（未归一化）</title>
+    <desc id="l12-wave-desc" data-en="Start with unit value and zero slope at the origin. Integrate to the right and reflect to the left.">取 ψ(0) = 1、ψ′(0) = 0，从原点向右积分，再利用偶对称性画出左半边。图中的波函数尚未归一化。</desc>
     <g id="l12-wave-regions"></g>
     <rect id="l12-wave-frame" class="l12-frame" data-chart-frame></rect>
     <g id="l12-wave-axes"></g>
     <path id="l12-wave-curve" class="l12-curve"></path>
   </svg>
-  <div class="l12-detail text-small tabular-nums" aria-live="polite"><span data-en="Endpoint ψ(3) = ">右端试射值 ψ(3)：</span><span id="l12-endpoint-value">+1.5255</span></div>
+  <div class="l12-detail text-small tabular-nums" aria-live="polite"><span data-en="Endpoint ψ(3) = ">右端点的函数值 ψ(3) = </span><span id="l12-endpoint-value">+1.5255</span></div>
   <script>
 if(useEnglish){
  document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset.en);
@@ -194,7 +194,7 @@ if(useEnglish){
         const wave = mirror(positive);
         const panels = [
           { name: 'potential', domain: potentialDomain, ticks: [0, 2, 4], title: tr('V、E（无量纲）',"V and E (dimensionless)") },
-          { name: 'wave', domain: waveDomain, ticks: [-2, 0, 1, 3], title: tr('偶态试射解 ψ（未归一化）',"Even trial ψ (unnormalized)") }
+          { name: 'wave', domain: waveDomain, ticks: [-2, 0, 1, 3], title: tr('偶对称解 ψ（未归一化）',"Even trial ψ (unnormalized)") }
         ];
         panels.forEach(panel => {
           const svg = element('l12-' + panel.name + '-chart');
@@ -248,8 +248,8 @@ if(useEnglish){
         element('l12-energy-value').value = currentEnergy.toFixed(3);
         control.setAttribute('aria-valuetext', currentEnergy.toFixed(3));
         element('l12-endpoint-value').textContent = signed(positive[positive.length - 1].psi);
-        element('l12-potential-desc').textContent = tr(`无量纲势能为位置平方的一半。试射能量为${currentEnergy.toFixed(3)}，经典转折点为正负${turning.toFixed(3)}。转折点之间是允许区，两侧是禁阻区。`,`The potential is half the squared position. For trial energy ${currentEnergy.toFixed(3)} the turning points are at ±${turning.toFixed(3)}. The region between them is allowed and the two outer regions are forbidden.`);
-        element('l12-wave-desc').textContent = tr(`同一偶态初值：波函数在零点为一、导数为零。未归一化试射解的显示范围为负三到三；右端值为${positive[positive.length - 1].psi.toFixed(4)}，右端斜率为${positive[positive.length - 1].slope.toFixed(4)}。`,`The even solution starts at one with zero slope at the origin. From −3 to 3, the unnormalized trial solution reaches ${positive[positive.length - 1].psi.toFixed(4)} at the right endpoint with slope ${positive[positive.length - 1].slope.toFixed(4)}.`);
+        element('l12-potential-desc').textContent = tr(`无量纲势能为 V(x) = x²/2。试探能量为 ${currentEnergy.toFixed(3)}，经典转折点为正负${turning.toFixed(3)}。转折点之间是允许区，两侧是禁阻区。`,`The potential is half the squared position. For trial energy ${currentEnergy.toFixed(3)} the turning points are at ±${turning.toFixed(3)}. The region between them is allowed and the two outer regions are forbidden.`);
+        element('l12-wave-desc').textContent = tr(`取 ψ(0) = 1、ψ′(0) = 0。图中显示的是从 x = −3 到 x = 3 的未归一化波函数。右端点的函数值为 ${positive[positive.length - 1].psi.toFixed(4)}，右端斜率为${positive[positive.length - 1].slope.toFixed(4)}。`,`The even solution starts at one with zero slope at the origin. From −3 to 3, the unnormalized trial solution reaches ${positive[positive.length - 1].psi.toFixed(4)} at the right endpoint with slope ${positive[positive.length - 1].slope.toFixed(4)}.`);
       }
       control.addEventListener('input', () => {
         if (animation !== null) cancelAnimationFrame(animation);

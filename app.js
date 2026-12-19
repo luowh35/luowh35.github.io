@@ -39,6 +39,14 @@ let notes=[],courses=[],progress,active,position,main,topics,notice,texLoaded;
 const get=id=>notes.find(n=>n.id===id);
 const getCourse=id=>courses.find(c=>c.id===id);
 const openNote=n=>'#note/'+n.id;
+function lessonLabel(value){
+ const n=String(value),parts=n.match(/^(\d+)\.(\d+)$/);
+ return tr(parts?'第 '+parts[1]+' 讲第 '+parts[2]+' 节':/^\d+$/.test(n)?'第 '+n+' 讲':n,'Lecture '+n)
+}
+function termLabel(term){
+ if(!term||english)return term;
+ return term.replace(/^(Spring|Fall) (\d{4})$/,(_,season,year)=>year+' 年'+(season==='Spring'?'春季':'秋季'))
+}
 const number=n=>String(n).padStart(2,'0');
 const level=n=>parseInt(n.lesson,10);
 const cmp=(a,b)=>a.lesson.localeCompare(b.lesson,'en',{numeric:true});
@@ -89,7 +97,7 @@ let af;window.addEventListener('resize',()=>{cancelAnimationFrame(af);af=request
 function sectionTitle(label,extra=''){return `<div class="section-title"><h2>${label}</h2>${extra}</div>`}
 function row(n){
  const c=getCourse(n.course),p=level(n)>level(progress.positions[n.course]||{lesson:'0'});
- return `<div class="note-row"><a href="${openNote(n)}"><span class="doc">${svg('file',20)}</span><span class="note-desc"><strong>${esc(n.title)}</strong><small>${esc(c.code)} <span>·</span> Lecture ${esc(n.lesson)}</small></span><time>${n.date?esc(n.date.replaceAll('-','.')):p?tr('预习','Preview'):n.sections?tr('整讲','Lecture'):tr('专题','Topic')}</time></a>${star(n)}</div>`
+ return `<div class="note-row"><a href="${openNote(n)}"><span class="doc">${svg('file',20)}</span><span class="note-desc"><strong>${esc(n.title)}</strong><small>${esc(c.code)} <span>·</span> ${esc(lessonLabel(n.lesson))}</small></span><time>${n.date?esc(n.date.replaceAll('-','.')):p?tr('预习','Preview'):n.sections?tr('课堂笔记','Lecture'):tr('专题','Topic')}</time></a>${star(n)}</div>`
 }
 function home(){
  const n=get(position.note)||main.find(x=>x.course===active.id&&level(x)===level(position)),L=level(position);
@@ -97,16 +105,16 @@ function home(){
  const before=Math.max(1,Math.min(L-1,active.total-4));
  const nearby=main.filter(x=>x.course===active.id&&level(x)>=before&&level(x)<before+5);
  return `<section class="hero"><div class="intro">
- <div class="eyebrow"><em>${tr('正在学习','Studying')}</em><span>/</span> ${esc(active.code)} · ${esc(localTitle(active))}</div>
+ <div class="eyebrow"><em>${tr('当前课程','Studying')}</em><span>/</span> ${esc(active.code)} · ${esc(localTitle(active))}</div>
  <h1>${esc(english&&position.subtitle?position.subtitle:position.title)}</h1>
- <p>Lecture ${esc(position.lesson)}${!english&&position.subtitle?' <span>·</span> '+esc(position.subtitle):''}</p>
+ <p>${esc(lessonLabel(position.lesson))}</p>
  <div class="actions"><a class="btn primary" href="${n?openNote(n):'#notes'}">${tr('继续学习','Continue')} ${svg('arrow',17)}</a><a class="btn" href="#notes">${svg('list',16)} ${tr('课程目录','Course index')}</a></div>
  </div><canvas id="wave" width="540" height="275" aria-hidden="true"></canvas></section>
  <div class="columns"><section>${sectionTitle(tr('最近笔记','Recent notes'),more('notes',tr('全部笔记','View all')))}
  ${recents.map(row).join('')}</section>
  <aside>${sectionTitle(tr('学习进度','Progress'))}
- <div class="meter"><div><strong>${esc(active.code)}</strong><span>Lecture <b>${L}</b> / ${active.total}</span></div>
- <div class="steps" role="img" aria-label="${tr(`当前学习位置第 ${L} 讲，共 ${active.total} 讲`,`Lecture ${L} of ${active.total}`)}">${Array.from({length:active.total},(_,i)=>`<i class="${i+1===L?'now':i<L?'past':''}"></i>`).join('')}</div></div>
+ <div class="meter"><div><strong>${esc(active.code)}</strong><span>${tr('第 <b>'+L+'</b> 讲，共 '+active.total+' 讲','Lecture <b>'+L+'</b> / '+active.total)}</span></div>
+ <div class="steps" role="img" aria-label="${tr(`当前进度为第 ${L} 讲，共 ${active.total} 讲`,`Lecture ${L} of ${active.total}`)}">${Array.from({length:active.total},(_,i)=>`<i class="${i+1===L?'now':i<L?'past':''}"></i>`).join('')}</div></div>
  <div class="nearby">${nearby.map(v=>`<a href="${openNote(v)}" class="${level(v)===L?'current':''}"><small>L${number(v.lesson)}</small><span>${esc(v.title)}</span>${level(v)===L?'<i></i>':svg('next',15)}</a>`).join('')}</div>
  </aside></div>`
 }
@@ -139,8 +147,8 @@ const qm2Parts=[
  [1,2,'波动力学','Wave mechanics'],[3,4,'斯特恩–盖拉赫实验与自旋','Stern–Gerlach and spin'],
  [5,11,'向量空间、算符与测量','Vector spaces, operators and measurement'],
  [12,17,'动力学与二能级系统','Dynamics and two-level systems'],
- [18,20,'多粒子与张量积','Many particles and tensor products'],
- [21,26,'角动量与耦合','Angular momentum and coupling']
+ [18,20,'多粒子系统与张量积','Many particles and tensor products'],
+ [21,26,'角动量及其耦合','Angular momentum and coupling']
 ].map(([from,to,title,titleEn])=>({from,to,title,titleEn}));
 const courseURL=(id,tab='lecture')=>'#notes/'+encodeURIComponent(id)+(tab==='topics'?'/topics':'');
 let filterText='',filterKey='';
@@ -160,13 +168,13 @@ function library(){
   const count=main.filter(n=>n.course===item.id).length;
   return `<a class="course-card" aria-label="${esc(item.code+' · '+localTitle(item))}" href="${courseURL(item.id)}" ${item===c?'aria-current="true"':''}>
    ${courseMark(item.id)}<span>${esc(item.code)}</span><strong>${esc(localTitle(item))}</strong>
-   <small>${tr(count+' 篇整讲',count+(count===1?' lecture':' lectures'))}</small></a>`
+   <small>${tr('已收录 '+count+' 讲',count+(count===1?' lecture':' lectures'))}</small></a>`
  }).join('');
  const item=n=>{
   const isTopic=!n.sections,now=!complete&&spot?.note===n.id;
   const seen=!isTopic&&tally&&(complete||level(n)<=done);
   const numberText=isTopic?n.lesson:number(n.lesson);
-  const label=now?tr('学习位置','Current'):seen?tr('已看','Watched'):'';
+  const label=now?tr(/待看$/.test(spot.title)?'下一讲':'当前进度','Current'):seen?tr('已看完','Watched'):'';
   const size=n.sections?.length;
   return `<div class="entry${now?' at-position':''}" data-entry="${esc(n.id)}">
    <a href="${openNote(n)}"><span class="entry-no">L${esc(numberText)}</span>
@@ -184,7 +192,7 @@ function library(){
   return `<details class="unit" open><summary><span>${number(i+1)}</span><strong>${esc(localTitle(p))}</strong>${svg('next',16)}</summary>${arr.map(item).join('')}</details>`
  }).join('')+[...remaining].map(item).join('');
  const button=(which,title,count)=>`<a data-scope="${which}" href="${courseURL(c.id,which)}" ${tab===which?'aria-current="page"':''}>${title} <span>${count}</span></a>`;
- const searchLabel=tr('搜索本课笔记','Search this course');
+ const searchLabel=tr('搜索本课程的笔记','Search this course');
  const list=tab==='lecture'?groups:extras.map(item).join('');
  return `<div class="catalog">
   <div class="catalog-heading"><h1>${tr('课程目录','Course index')}</h1>
@@ -193,15 +201,15 @@ function library(){
   <div class="catalog-layout" data-course="${esc(c.id)}">
    <aside class="course-info">
     <div class="course-context">${esc(localTitle(c))}</div>
-    <div class="course-by">${[c.teacher,c.term].filter(Boolean).map(esc).join(' · ')}</div>
+    <div class="course-by">${[c.teacher,termLabel(c.term)].filter(Boolean).map(esc).join(' · ')}</div>
     ${spot?`<div class="course-progress">
-     <div>${complete?tr('已学完','Completed'):tally?tr('已看完','Watched'):tr('学习位置','Position')}<b>${tally?done+' / '+c.total:'L'+esc(number(spot.lesson))}</b></div>
+     <div>${complete?tr('已学完','Completed'):tally?tr('已看完','Watched'):tr('当前进度','Position')}<b>${tally?done+' / '+c.total:'L'+esc(number(spot.lesson))}</b></div>
      ${tally?`<div class="segments" aria-hidden="true">${Array.from({length:Math.min(100,c.total)},(_,i)=>'<i class="'+(i<done?'filled':'')+'"></i>').join('')}</div>`:''}
     </div>`:''}
     ${focus?`<a class="resume" href="${openNote(focus)}">${complete?tr('回顾','Review'):tr('继续学习','Continue')} · L${esc(number(focus.lesson))} ${svg('arrow',16)}</a>`:''}
    </aside>
    <section class="course-entries">
-    <div class="catalog-tabs">${button('lecture',tr('整讲笔记','Lectures'),lectures.length)}${button('topics',tr('专题答疑','Topics'),extras.length)}
+    <div class="catalog-tabs">${button('lecture',tr('课程笔记','Lectures'),lectures.length)}${button('topics',tr('专题笔记','Topics'),extras.length)}
      ${tab==='lecture'&&groups.includes('<details')?`<button id="fold-units"></button>`:''}</div>
     <div id="catalog-list">${list}</div>
     <p id="catalog-empty" role="status" hidden></p>
@@ -235,22 +243,22 @@ function initLibrary(){
    if(terms.length&&!g.hidden)g.open=true
   }
   empty.hidden=rows.some(([el])=>!el.hidden);
-  empty.textContent=rows.length?tr('未找到匹配的笔记，试试其他关键词。','No matches. Try another keyword.'):tr('此栏暂时没有笔记。','No notes in this section yet.');
+  empty.textContent=rows.length?tr('没找到相关笔记，换个关键词试试。','No matches. Try another keyword.'):tr('这里还没有笔记。','No notes in this section yet.');
   updateFold()
  }
  field.oninput=filter;filter()
 }
 function favorites(){
  const arr=notes.filter(n=>saved.has(n.id));
- return `<section class="page listpage"><div class="crumb"><a href="#study">${titleOf('study')}</a> · ${titleOf('saved')}</div><h1>${tr('我的收藏','Bookmarks')}</h1><p class="meta">${tr('共 '+arr.length+' 篇',arr.length+(arr.length===1?' note':' notes'))} · ${tr('仅保存在当前浏览器','Saved in this browser only')}</p>${arr.map(row).join('')||'<p class="empty">'+tr('点击笔记旁的书签，即可在这里找到它。','Use the bookmark icon next to a note to save it here.')+'</p><a class="btn" href="#notes">'+tr('浏览笔记库','Browse notes')+' '+svg('arrow')+'</a>'}</section>`
+ return `<section class="page listpage"><div class="crumb"><a href="#study">${titleOf('study')}</a> · ${titleOf('saved')}</div><h1>${tr('我的收藏','Bookmarks')}</h1><p class="meta">${tr('共 '+arr.length+' 篇',arr.length+(arr.length===1?' note':' notes'))} · ${tr('仅保存在当前浏览器','Saved in this browser only')}</p>${arr.map(row).join('')||'<p class="empty">'+tr('点击笔记旁的书签图标，就能把笔记收藏到这里。','Use the bookmark icon next to a note to save it here.')+'</p><a class="btn" href="#notes">'+tr('浏览课程目录','Browse notes')+' '+svg('arrow')+'</a>'}</section>`
 }
 const demos={
- 'gt-lec-00':['rotations','交换两次旋转的顺序，比较空间方向与自旋态','Swap two rotations and explore a spin-½ state'],
- 'lec-03':['compton','调整散射角，观察光子与电子的动量变化','Change the scattering angle and follow the recoil'],
+ 'gt-lec-00':['rotations','旋转顺序与自旋态','Swap two rotations and explore a spin-½ state'],
+ 'lec-03':['compton','光子的散射角与电子的反冲方向','Change the scattering angle and follow the recoil'],
  'lec-10':['ring','圆环定态的相位与概率密度','Phase and probability density on a ring'],
- 'lec-11':['box','移动能量，寻找满足边界条件的波','Find the energies that fit between the walls'],
+ 'lec-11':['box','调节能量，观察波函数如何变化','Find the energies that fit between the walls'],
  'lec-12':['shooting','打靶法与无穷远处的边界条件','Vary the trial energy and watch the tail'],
- 'lec-21':['angular','旋转球谐函数，比较相位与角概率密度','Rotate a spherical harmonic and compare phase with density']
+ 'lec-21':['angular','球谐函数的相位与概率密度','Rotate a spherical harmonic and compare phase with density']
 };
 demos['qm-21-1']=demos['qm-21-2']=demos['lec-21'];demos['qm-03']=demos['lec-03'];
 function inline(s){
@@ -279,8 +287,8 @@ function renderMath(){
  try{window.katex.render(value,x,{displayMode:x.tagName==='DIV',strict:'ignore',throwOnError:false,trust:false,maxExpand:500,maxSize:10})}catch{x.textContent=value}
  })}).catch(()=>notify(tr('公式加载失败，暂时显示 LaTeX 源码','Could not load equations. Showing LaTeX source.')))
 }
-function video(url,txt){return /^https:\/\/ocw\.mit\.edu\//.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener" title="${tr('在 MIT OCW 打开视频','Watch on MIT OCW')}">${txt} ${svg('out',15)}</a>`:''}
-const resourceTitle=n=>n.readings?tr('参考资料','References'):tr('原课视频','MIT lecture videos');
+function video(url,txt){return /^https:\/\/ocw\.mit\.edu\//.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener" title="${tr('前往 MIT 公开课观看','Watch on MIT OCW')}">${txt} ${svg('out',15)}</a>`:''}
+const resourceTitle=n=>n.readings?tr('参考资料','References'):tr('课程视频','MIT lecture videos');
 function resources(n){
  if(n.readings)return n.readings.filter(s=>/^https:\/\//.test(s.url)).map(s=>
   `<a href="${esc(s.url)}" target="_blank" rel="noopener"><span>[${esc(s.no)}]</span>${esc(s.name)} ${svg('out',15)}</a>`).join('');
@@ -292,8 +300,8 @@ function reader(n){
  const related=notes.filter(x=>x.course===n.course&&level(x)===level(n)&&x!==n);
  const prev=series[index-1],next=series[index+1],p=progress.positions[n.course];
  const headings=[...n.body.matchAll(/^##\s+(.+)$/gm)].map(x=>x[1]);
- const toc=`<div class="toc"><h3>${tr('本篇目录','On this page')}</h3>${headings.map((txt,i)=>`<button data-go="s${i}">${inline(txt)}</button>`).join('')}</div>`;
- const title=whole?c.code+tr('｜Lecture '+n.lesson+' 知识梳理',' · Lecture '+n.lesson):c.code+' / Lecture '+n.lesson;
+ const toc=`<div class="toc"><h3>${tr('本页目录','On this page')}</h3>${headings.map((txt,i)=>`<button data-go="s${i}">${inline(txt)}</button>`).join('')}</div>`;
+ const title=whole?c.code+tr('｜Lecture '+n.lesson+' 知识梳理',' · Lecture '+n.lesson):c.code+tr('｜'+lessonLabel(n.lesson),' / Lecture '+n.lesson);
  const shareLabel=tr('复制笔记链接','Copy note link'),downloadLabel=tr('下载 Markdown','Download Markdown');
  return `<div class="page reading"><div class="crumb"><a href="#study">${titleOf('study')}</a> · <a href="${courseURL(n.course,whole?'lecture':'topics')}">${titleOf('notes')}</a> · ${esc(localTitle(c))}</div>
  <div class="readgrid"><article><div class="articlelabel">${esc(title)}${p&&level(n)>level(p)?tr(' · 预习',' · Preview'):''}</div><h1>${esc(n.title)}</h1>
@@ -301,11 +309,11 @@ function reader(n){
  ${star(n)}<button class="icon" id="share" aria-label="${shareLabel}" title="${shareLabel}">${svg('link')}</button><button class="icon" id="download" aria-label="${downloadLabel}" title="${downloadLabel}">${svg('download')}</button></div>
  ${n.originalOnly?'<p class="meta">This note is available in Chinese.</p>':''}
  <p class="lead" lang="${n.originalOnly?'zh-CN':root.lang}">${inline(n.summary)}</p>
- <details class="mobiletoc"><summary>${tr('本篇目录','On this page')}</summary>${toc}</details>
+ <details class="mobiletoc"><summary>${tr('本页目录','On this page')}</summary>${toc}</details>
  ${demo?`<details class="demo"><summary>${svg('next',16)} ${tr('互动演示','Interactive')} · ${tr(demo[1],demo[2])}</summary></details>`:''}
  <div class="prose" lang="${n.originalOnly?'zh-CN':root.lang}">${prose(n.body)}</div>
  <section class="resources">${sectionTitle(resourceTitle(n))}${resources(n)}</section>
- ${related.length?`<section class="resources">${sectionTitle(tr('同讲笔记','Related notes'))}${related.sort(cmp).map(x=>`<a href="${openNote(x)}"><span>${esc(x.lesson)}</span>${esc(x.title)} ${svg('arrow',15)}</a>`).join('')}</section>`:''}
+ ${related.length?`<section class="resources">${sectionTitle(tr('本讲相关笔记','Related notes'))}${related.sort(cmp).map(x=>`<a href="${openNote(x)}"><span>${esc(x.lesson)}</span>${esc(x.title)} ${svg('arrow',15)}</a>`).join('')}</section>`:''}
  <div class="neighbors">${prev?`<a href="${openNote(prev)}">← ${esc(prev.lesson)}<strong>${esc(prev.title)}</strong></a>`:'<span></span>'}${next?`<a href="${openNote(next)}">${esc(next.lesson)} →<strong>${esc(next.title)}</strong></a>`:''}</div></article>
  <aside>${toc}<a class="toc-video" href="${courseURL(n.course)}">${svg('list',15)} ${tr('课程目录','Course index')}</a></aside></div></div>`
 }
@@ -316,7 +324,7 @@ function initReader(n){
   const text='# '+n.title+'\n\n'+n.summary+'\n\n'+n.body+'\n\n## '+resourceTitle(n)+'\n\n'+(n.readings||n.sections||[{no:n.lesson,name:n.title,url:n.source}]).map(s=>'- ['+s.no+' '+s.name+']('+s.url+')').join('\n')+'\n';
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));a.download=n.id+'-'+n.title.replace(/[\\/:*?"<>|]/g,'-')+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
  };
- $('#share').onclick=async()=>{try{await navigator.clipboard.writeText(languageURL());notify(tr('已复制笔记链接','Note link copied'))}catch{prompt(tr('复制笔记链接','Copy note link'),languageURL())}};
+ $('#share').onclick=async()=>{try{await navigator.clipboard.writeText(languageURL());notify(tr('笔记链接已复制','Note link copied'))}catch{prompt(tr('复制笔记链接','Copy note link'),languageURL())}};
  const d=$('.demo');
  if(d)d.ontoggle=()=>{
    if(!d.open){d.querySelector('iframe')?.remove();return}
@@ -385,7 +393,7 @@ function chromeText(){
  $('#query').setAttribute('aria-label',tr('关键词','Keywords'));
  $('#finder').setAttribute('aria-label',tr('全站搜索','Search'));
  $('#cancel').setAttribute('aria-label',tr('关闭搜索','Close search'));
- $('#up').textContent=tr('回到顶部 ↑','Top ↑');$('#src').textContent=tr('网站源码 ↗','Source ↗');
+ $('#up').textContent=tr('回到顶部 ↑','Top ↑');$('#src').textContent=tr('本站源码 ↗','Source ↗');
  $('nav').setAttribute('aria-label',tr('主导航','Navigation'));
  document.querySelectorAll('nav a').forEach(a=>a.textContent=titleOf(a.hash.slice(1)));
 }
@@ -397,7 +405,7 @@ function render(reset=true){
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(reset)window.scrollTo(0,0);
  if(isNotes&&!main){
-   root.innerHTML=loadError?`<section class="page"><p>${tr('笔记暂时无法载入。','Could not load notes.')}</p><button class="btn" id="retry">${tr('重试','Retry')}</button></section>`:`<p class="loading">${tr('正在读取笔记…','Loading notes…')}</p>`;
+   root.innerHTML=loadError?`<section class="page"><p>${tr('暂时无法加载笔记。','Could not load notes.')}</p><button class="btn" id="retry">${tr('重试','Retry')}</button></section>`:`<p class="loading">${tr('正在加载笔记…','Loading notes…')}</p>`;
    if(loadError)$('#retry').onclick=()=>{loadError=false;render()};
    else needNotes().then(()=>{if(p===current())render(false)});
    return
@@ -456,7 +464,7 @@ document.addEventListener('click',e=>{
   const ok=persist('saved',[...saved].join(','));
   if(current()==='saved')render(false);
   else{b.outerHTML=star(get(id));root.querySelector('[data-save="'+id+'"]')?.focus({preventScroll:true})}
-  notify(ok?(saved.has(id)?tr('已收藏到当前浏览器','Bookmark saved'):tr('已取消收藏','Bookmark removed')):tr('仅本次打开有效，浏览器禁用了本地存储','Storage disabled. Saved for this session only.'))
+  notify(ok?(saved.has(id)?tr('已收藏','Bookmark saved'):tr('已取消收藏','Bookmark removed')):tr('浏览器已禁用本地存储，关闭页面后收藏将丢失。','Storage disabled. Saved for this session only.'))
  }
 
  if(b.dataset.go){$('.mobiletoc').open=false;document.getElementById(b.dataset.go)?.scrollIntoView()}
@@ -475,7 +483,7 @@ function search(){
  const matches=records.filter(x=>{const s=(x.label+' '+x.kind+' '+x.info).toLowerCase();return v.every(w=>s.includes(w))});
  const score=x=>v.reduce((r,w)=>r+Number(x.label.toLowerCase().includes(w)),0);
  if(v.length)matches.sort((a,b)=>score(b)-score(a));
- $('#results').innerHTML='<small>'+(v.length?matches.length+tr(' 条结果',matches.length===1?' result':' results'):tr('前往','Jump to'))+'</small>'+matches.slice(0,100).map(x=>`<a href="${esc(x.href)}"><span>${esc(x.label)}</span><small>${esc(x.kind)}</small></a>`).join('')+(v.length&&!main?`<small>${loadError?tr('笔记暂时无法加载','Notes unavailable'):tr('正在检索笔记…','Searching notes…')}</small>`:'');
+ $('#results').innerHTML='<small>'+(v.length?matches.length+tr(' 条结果',matches.length===1?' result':' results'):tr('快速访问','Jump to'))+'</small>'+matches.slice(0,100).map(x=>`<a href="${esc(x.href)}"><span>${esc(x.label)}</span><small>${esc(x.kind)}</small></a>`).join('')+(v.length&&!main?`<small>${loadError?tr('笔记暂时无法加载','Notes unavailable'):tr('正在搜索笔记…','Searching notes…')}</small>`:'');
  selected=0;selectMatch(0)
 }
 function selectMatch(delta){

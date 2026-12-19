@@ -117,12 +117,12 @@ const box=document.getElementById("angular-modes"),find=s=>box.querySelector(s),
 const {sin,cos,PI,abs,sqrt,round,min,max,ceil,floor,atan2}=Math;
 let mode="z",yaw=0.52,tilt=0.33,frame=0,grab=null;
 const labels={
- s:["0","0",tr("各个方向的波函数都相同，角概率密度是球形。","The wavefunction is constant in all directions. The angular density is spherical.")],
- z:["2ℏ²","0",tr("赤道为节点，南北两侧异号。角概率密度沿 z 轴成两瓣。","The equator is a node. The two hemispheres have opposite signs and the density has two lobes along z.")],
- x:["2ℏ²",tr("±ℏ 各 50%","±ℏ (50% each)"),tr("yz 平面为节点，角概率密度沿 x 轴成两瓣。","The yz plane is a node. The density has two lobes along x.")],
- p:["2ℏ²","+ℏ",tr("绕 z 轴沿方位角正向一圈相位增加二π，角概率密度在赤道最大。","The phase increases by 2π in one positive turn about z. Density is highest at the equator.")],
- m:["2ℏ²","−ℏ",tr("绕 z 轴沿方位角正向一圈相位减少二π，角概率密度与正一态相同。","The phase decreases by 2π in one positive turn about z. The density is identical to that for m = +1.")],
- d:["6ℏ²","0",tr("有两条纬线节点，角概率密度形成沿 z 轴的两瓣和赤道上的环。","Two nodal circles separate the lobes along z from a ring at the equator.")]
+ s:["0","0",tr("各个方向的波函数都相同，角概率密度的分布呈球对称。","The wavefunction is constant in all directions. The angular density is spherical.")],
+ z:["2ℏ²","0",tr("波函数在赤道上为零，在南北半球符号相反。角概率密度沿 z 轴成两瓣。","The equator is a node. The two hemispheres have opposite signs and the density has two lobes along z.")],
+ x:["2ℏ²",tr("±ℏ 各 50%","±ℏ (50% each)"),tr("yz 平面是节面，角概率密度沿 x 轴成两瓣。","The yz plane is a node. The density has two lobes along x.")],
+ p:["2ℏ²","+ℏ",tr("沿方位角增大的方向绕 z 轴一周，相位增加 2π。角概率密度在赤道处最大。","The phase increases by 2π in one positive turn about z. Density is highest at the equator.")],
+ m:["2ℏ²","−ℏ",tr("沿方位角增大的方向绕 z 轴一周，相位减少 2π。角概率密度与 m = +1 时相同。","The phase decreases by 2π in one positive turn about z. The density is identical to that for m = +1.")],
+ d:["6ℏ²","0",tr("波函数在两条纬线上为零。角概率密度沿 z 轴分成两瓣，赤道处还有一个圆环。","Two nodal circles separate the lobes along z from a ring at the equator.")]
 };
 const unit=document.createElement("canvas").getContext("2d");
 function rgb(v){
@@ -136,7 +136,7 @@ function setMode(k){
  legend.classList.toggle("am-ph",phase);
  const keys=phase?["0","π/2","π","3π/2","2π"]:[tr("负","−"),"0",tr("正","+")];
  find(".am-captions").replaceChildren(...keys.map(v=>{let s=document.createElement("span");s.textContent=v;return s}));
- legend.setAttribute("aria-label",phase?tr("相位，从零到二π","Phase from zero to 2π"):tr("带符号的角向振幅","Signed angular amplitude"));
+ legend.setAttribute("aria-label",phase?tr("相位从 0 到 2π","Phase from zero to 2π"):tr("带符号的角向振幅","Signed angular amplitude"));
  const [sq,pr,desc]=labels[k];
  const sub = document.createElement('sub'); sub.textContent = 'z';
  find(".am-result").replaceChildren(tr("测量结果  L² = ","Outcomes  L² = ") + sq + "  ·  L", sub, " = " + pr);

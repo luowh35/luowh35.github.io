@@ -68,7 +68,7 @@ svg text{user-select:none}
 <body>
 <div id="box-boundary-energy-demo">
   
-  <h3 class="bbe-heading" data-en="Does the wavefunction vanish at the right wall?">右墙处，波函数能否回到零？</h3>
+  <h3 class="bbe-heading" data-en="Does the wavefunction vanish at the right wall?">波函数在势阱右端也为零吗？</h3>
   <div class="bbe-label">
     <label class="form-label" for="bbe-energy" data-en="Energy ratio E/E₁">能量比 E/E₁</label>
     <output id="bbe-energy-value" class="tabular-nums" for="bbe-energy">2.25</output>
@@ -80,8 +80,8 @@ svg text{user-select:none}
     <button id="bbe-nine" class="btn" type="button" aria-pressed="false">E = 9E₁</button>
   </div>
   <svg id="bbe-chart" class="bbe-chart" role="img" aria-labelledby="bbe-chart-title bbe-chart-desc">
-    <title id="bbe-chart-title" data-en="Unnormalized trial wave in an infinite square well">无限深势阱内的未归一化试射波形</title>
-    <desc id="bbe-chart-desc" data-en="Both walls require zero amplitude. The initial energy ratio of 2.25 gives zero on the left and −1 on the right, missing the right boundary.">两端硬墙要求波函数为零。初始能量比为二点二五，波形在左墙为零，在右墙为负一，因此未满足右墙边界条件。</desc>
+    <title id="bbe-chart-title" data-en="Unnormalized trial wave in an infinite square well">无限深势阱中的波函数（未归一化）</title>
+    <desc id="bbe-chart-desc" data-en="Both walls require zero amplitude. The initial energy ratio of 2.25 gives zero on the left and −1 on the right, missing the right boundary.">波函数在势阱两端都应为零。能量取基态能量的 2.25 倍时，波函数在左端为零，在右端为 −1，不满足右端的边界条件。</desc>
     <rect id="bbe-frame" class="bbe-frame" data-chart-frame></rect>
     <g id="bbe-axes"></g>
     <line id="bbe-zero" class="bbe-zero"></line>
@@ -91,7 +91,7 @@ svg text{user-select:none}
     <circle id="bbe-right-target" r="5" fill="var(--background)" stroke="var(--foreground)" stroke-width="1"></circle>
     <circle id="bbe-endpoint" r="4" fill="var(--red)"></circle>
   </svg>
-  <div id="bbe-result" class="bbe-result tabular-nums" aria-live="polite" aria-atomic="true" data-en="Right wall ψ(L) = −1.000 · Condition unmet">右墙 ψ(L) = −1.000 · 不满足边界条件</div>
+  <div id="bbe-result" class="bbe-result tabular-nums" aria-live="polite" aria-atomic="true" data-en="Right wall ψ(L) = −1.000 · Condition unmet">右端 ψ(L) = −1.000 · 不满足边界条件</div>
   <script>
 if(useEnglish){
  document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset.en);
@@ -162,10 +162,10 @@ if(useEnglish){
           add(axes, 'line', { x1: x(tick), y1: bottom, x2: x(tick), y2: bottom + 4, stroke: 'var(--border)', 'stroke-width': 1 });
           add(axes, 'text', { x: x(tick), y: bottom + 18, 'text-anchor': index === 0 ? 'start' : index === ticks.length - 1 ? 'end' : 'middle', class: 'tabular-nums' }, tick);
         });
-        add(axes, 'text', { x: left, y: 16, class: 'axis-title', 'data-axis': 'y', 'text-anchor': 'start' }, tr('试射波形 ψ（未归一化）',"Trial ψ (unnormalized)"));
+        add(axes, 'text', { x: left, y: 16, class: 'axis-title', 'data-axis': 'y', 'text-anchor': 'start' }, tr('波函数 ψ（未归一化）',"Trial ψ (unnormalized)"));
         add(axes, 'text', { x: (left + right) / 2, y: height - 5, class: 'axis-title', 'data-axis': 'x', 'text-anchor': 'middle' }, tr('位置 x/L',"Position x/L"));
-        add(axes, 'text', { x: x(0), y: top - 12, 'text-anchor': 'start' }, tr('左墙：ψ = 0',"Left wall ψ = 0"));
-        add(axes, 'text', { x: x(1), y: top - 12, 'text-anchor': 'end' }, tr('右墙：ψ = 0',"Right wall ψ = 0"));
+        add(axes, 'text', { x: x(0), y: top - 12, 'text-anchor': 'start' }, tr('左端：ψ = 0',"Left wall ψ = 0"));
+        add(axes, 'text', { x: x(1), y: top - 12, 'text-anchor': 'end' }, tr('右端：ψ = 0',"Right wall ψ = 0"));
         coordinates(element('bbe-zero'), left + 2, y(0), right - 2, y(0));
         coordinates(element('bbe-left-wall'), x(0), top + 1, x(0), bottom - 1);
         coordinates(element('bbe-right-wall'), x(1), top + 1, x(1), bottom - 1);
@@ -179,8 +179,8 @@ if(useEnglish){
         element('bbe-energy-value').value = ratio.toFixed(2);
         control.setAttribute('aria-valuetext', ratio.toFixed(2));
         choices.forEach(choice => element(choice.id).setAttribute('aria-pressed', Math.abs(ratio - choice.ratio) < 1e-9 ? 'true' : 'false'));
-        element('bbe-result').textContent = tr(`右墙 ψ(L) = ${displayedEndpoint} · ${matched ? '满足' : '不满足'}边界条件`,`Right wall ψ(L) = ${displayedEndpoint} · ${matched ? 'Condition met' : 'Condition unmet'}`);
-        element('bbe-chart-desc').textContent = tr(`未归一化试射波形。能量比为${ratio.toFixed(2)}。左墙波函数等于零；右墙波函数等于${displayedEndpoint}，${matched ? '满足' : '不满足'}两端硬墙边界条件。`,`Unnormalized trial wave with energy ratio ${ratio.toFixed(2)}. The wavefunction is zero at the left wall and ${displayedEndpoint} at the right. The boundary conditions are ${matched ? 'satisfied' : 'unsatisfied'}.`);
+        element('bbe-result').textContent = tr(`右端 ψ(L) = ${displayedEndpoint} · ${matched ? '满足' : '不满足'}边界条件`,`Right wall ψ(L) = ${displayedEndpoint} · ${matched ? 'Condition met' : 'Condition unmet'}`);
+        element('bbe-chart-desc').textContent = tr(`能量取基态能量的 ${ratio.toFixed(2)} 倍时，未归一化的波函数在左端为零，在右端为 ${displayedEndpoint}，${matched ? '满足' : '不满足'}势阱两端的边界条件。`,`Unnormalized trial wave with energy ratio ${ratio.toFixed(2)}. The wavefunction is zero at the left wall and ${displayedEndpoint} at the right. The boundary conditions are ${matched ? 'satisfied' : 'unsatisfied'}.`);
         fitLabels(width);
       }
       control.addEventListener('input', () => {
