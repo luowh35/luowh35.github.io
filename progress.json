@@ -66,10 +66,10 @@
       "completed": true
     },
     "qm2": {
-      "lesson": "6",
-      "title": "线性算符、矩阵表示与换基 · 学习中",
-      "subtitle": "Linear operators, matrices and changes of basis · In progress",
-      "note": "qm2-lec-06",
+      "lesson": "7",
+      "title": "本征矢、复内积与左右矢 · 待学",
+      "subtitle": "Eigenvectors, complex inner products, bras and kets · Up next",
+      "note": "qm2-lec-07",
       "date": "2026-12-25",
       "completedThrough": "2"
     },
