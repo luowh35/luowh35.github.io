@@ -66,12 +66,12 @@
       "completed": true
     },
     "qm2": {
-      "lesson": "7",
-      "title": "G-S 正交化与希尔伯特空间 · 学习中",
-      "subtitle": "Gram–Schmidt orthogonalization and Hilbert spaces · In progress",
-      "note": "qm2-lec-07",
-      "date": "2026-12-25",
-      "completedThrough": "2"
+      "lesson": "8",
+      "title": "伴随、厄米与酉算符 · 已看完，复习物理意义",
+      "subtitle": "Adjoints, Hermitian and unitary operators · Lecture watched; reviewing motivation",
+      "note": "qm2-lec-08",
+      "date": "2026-12-27",
+      "completedThrough": "8"
     },
     "gt": {
       "lesson": "0",
@@ -437,6 +437,23 @@
         "title": "Understanding Hilbert space through the infinite square well",
         "summary": "Use familiar energy eigenfunctions and a convergent state expansion to distinguish configuration space, state space and completeness.",
         "body": "## What is a point in Hilbert space?\n\nFor a particle in a one-dimensional infinite square well, the position domain is $(0,L)$ and the state space is $L^2(0,L)$. Each state vector represents an entire square-integrable wavefunction; a position $x$ is merely the argument of that function. The energy eigenfunctions\n\n$$\n\\phi_n(x)=\\sqrt{\\frac{2}{L}}\\sin\\frac{n\\pi x}{L},\\qquad n=1,2,\\ldots\n$$\n\nform a complete orthonormal basis. A general state $\\psi(x)=\\sum_n c_n\\phi_n(x)$ has square-summable coefficients. For a normalized representative, $\\sum_n|c_n|^2=1$, and the probability of measuring the $n$th energy is $|c_n|^2$.\n\n## Completeness and truncation error\n\nChoose normalized coefficients $c_n=\\sqrt3\\,2^{-n}$. Define the partial sums $\\psi_N=\\sum_{n=1}^N c_n\\phi_n$ without renormalizing them. Orthonormality gives\n\n$$\n\\|\\psi_M-\\psi_N\\|^2=\\sum_{n=N+1}^{M}3\\,4^{-n}\\le 4^{-N}\\quad(M>N).\n$$\n\nThe change can be made arbitrarily small for every sufficiently large $N$, regardless of how many additional terms are included. Thus the partial sums form a Cauchy sequence. A space admitting only finite linear combinations would exclude its limit, since every $c_n$ is nonzero. The complete space $L^2(0,L)$ includes the limit $\\psi$, and\n\n$$\n\\|\\psi-\\psi_N\\|^2=4^{-N}.\n$$\n\nThis squared error is also the probability of observing an energy beyond the first $N$ levels in the original normalized state $\\psi$. Each fixed finite-dimensional truncation is itself complete but cannot represent this limit. Completing the union of all finite truncations in norm gives the full state space.\n\n## Gram–Schmidt and completeness\n\nGram–Schmidt changes the basis vectors while preserving their span. Completeness of a Hilbert space ensures that every Cauchy sequence has a norm limit within that space. The sine basis of the well is both orthonormal and complete, so expansion coefficients can be read directly from inner products."
+      }
+    },
+    {
+      "type": "note",
+      "id": "qm2-lec-08-physical-motivation",
+      "course": "qm2",
+      "lesson": "8",
+      "title": "第 8 讲的物理动机：从期望值重建算符",
+      "summary": "通过四种自旋态的期望值确定一个二阶厄米矩阵，理解复叠加态为何能揭示算符的全部信息，以及伴随、厄米性和酉性的物理联系。",
+      "body": "## 从测量数据反推一个算符\n\n第 8 讲的关键定理说明：在复内积空间中，如果对每个向量都有 $\\langle v|T|v\\rangle=0$，则 $T=0$。因此，在有限维量子力学中，若两个厄米可观测量在每个归一化态上的期望值相同，它们就是同一个算符。下面用自旋 $1/2$ 空间中的具体算例说明这种关系。\n\n取 $S_z$ 的正交归一基。设待确定的可观测量是一个一般的二阶厄米矩阵，其中 $a,b,x,y$ 均为实数。\n\n$$\nA=\\begin{pmatrix}a&x+iy\\\\x-iy&b\\end{pmatrix}.\n$$\n\n分别制备 $|+z\\rangle=(1,0)^T$、$|-z\\rangle=(0,1)^T$、$|+x\\rangle=(1,1)^T/\\sqrt2$ 和 $|+y\\rangle=(1,i)^T/\\sqrt2$。对每种制备重复进行同一个 $A$ 的测量，得到四组期望值 $m_s=\\langle s|A|s\\rangle$。\n\n$$\nm_{+z}=a,\\qquad m_{-z}=b,\\qquad\nm_{+x}=\\frac{a+b}{2}+x,\\qquad\nm_{+y}=\\frac{a+b}{2}-y.\n$$\n\n因此四组数据唯一确定四个实参数。前两组只告诉我们对角元，后两组利用相差 $\\pi/2$ 的叠加态获取非对角元。对于一般算符，期望型二次形式的信息也能确定算符，但可能给出复数，此时不能将其直接当成单个可观测量的实验读数。\n\n## 为什么要定义伴随？\n\n伴随算符以 $\\langle u|Av\\rangle=\\langle A^\\dagger u|v\\rangle$ 定义，允许使用同一内积比较作用在两个态上的结果。在正交归一基下它对应共轭转置。厄米条件 $A^\\dagger=A$ 保证所有期望值实数，使我们能使用实数的测量统计。本征值是可能读数，期望值是大量同样制备下测量的加权平均。单个态上的期望值等于零，不能推出算符为零。\n\n## 为什么酉算符与时间演化有关？\n\n在有限维封闭系统中，要求线性演化 $U$ 在每个态上保持范数，就有 $\\|U\\psi\\|^2-\\|\\psi\\|^2=\\langle\\psi|(U^\\dagger U-I)|\\psi\\rangle=0$。用同一个定理得到 $U^\\dagger U=I$，此时 $U$ 为酉算符。它保持总概率和任意两态之间的内积。后续量子动力学还会说明，时间无关的厄米哈密顿量 $H$ 产生酉演化 $U(t)=\\exp(-iHt/\\hbar)$。这是后续内容的动机；第 8 讲的视频结尾仅引出了保范与酉性的问题。",
+      "date": "2026-12-27",
+      "rank": 8.1,
+      "source": "https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/resources/lecture-8-linear-algebra-vector-spaces-and-operators-cont/",
+      "en": {
+        "title": "The physical motivation of Lecture 8: reconstructing an observable",
+        "summary": "Four spin preparations determine a two-dimensional Hermitian observable and reveal the connection between adjoints, measurement statistics and unitary evolution.",
+        "body": "## Reconstructing an operator from measurement data\n\nThe central theorem of Lecture 8 states that if $\\langle v|T|v\\rangle=0$ for every vector in a complex inner product space, then $T=0$. Thus in finite-dimensional quantum mechanics, two Hermitian observables with equal expectation values in every normalized state are the same operator. A spin-1/2 example makes the connection explicit.\n\nIn the orthonormal $S_z$ basis, consider a general two-dimensional Hermitian observable, where $a,b,x,y$ are real.\n\n$$\nA=\\begin{pmatrix}a&x+iy\\\\x-iy&b\\end{pmatrix}.\n$$\n\nPrepare $|+z\\rangle=(1,0)^T$, $|-z\\rangle=(0,1)^T$, $|+x\\rangle=(1,1)^T/\\sqrt2$ and $|+y\\rangle=(1,i)^T/\\sqrt2$. Repeated measurements of the same observable $A$ on each preparation give four expectation values $m_s=\\langle s|A|s\\rangle$.\n\n$$\nm_{+z}=a,\\qquad m_{-z}=b,\\qquad\nm_{+x}=\\frac{a+b}{2}+x,\\qquad\nm_{+y}=\\frac{a+b}{2}-y.\n$$\n\nThese four mean values determine all four real parameters. The first two reveal the diagonal entries, and the two superpositions with different relative phases reveal the off-diagonal entries. For a general operator, its quadratic form also determines the operator but can be complex, so it need not represent the readings of a single observable.\n\n## Why introduce the adjoint?\n\nThe adjoint is defined by $\\langle u|Av\\rangle=\\langle A^\\dagger u|v\\rangle$, allowing us to compare operator actions on either argument of the same inner product. In an orthonormal basis it is represented by the conjugate transpose. Hermiticity, $A^\\dagger=A$, guarantees real expectations. Eigenvalues are possible readings; the expectation is the weighted mean of repeated measurements on identically prepared systems. A zero expectation in one state does not imply a zero operator.\n\n## Why unitary operators matter for time evolution\n\nFor a finite-dimensional closed system, requiring a linear evolution $U$ to preserve the norm of every state gives $\\|U\\psi\\|^2-\\|\\psi\\|^2=\\langle\\psi|(U^\\dagger U-I)|\\psi\\rangle=0$. The same theorem implies $U^\\dagger U=I$, so $U$ is unitary. It preserves total probability and inner products between states. Later quantum dynamics shows that a time-independent Hermitian Hamiltonian $H$ generates unitary evolution $U(t)=\\exp(-iHt/\\hbar)$. This motivates the later material; Lecture 8 itself ends by introducing the norm-preservation question."
       }
     }
   ],
